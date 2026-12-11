@@ -1,0 +1,7292 @@
+{
+  "kind": "loo_citations",
+  "label": "campaign-20261208-tournament",
+  "primary_metric": "ndcg",
+  "primary_metric_name": "nDCG@k",
+  "top_k": 10,
+  "recall_k": 20,
+  "pipelines": [
+    "tfidf",
+    "sbert",
+    "tfidf_sbert",
+    "tfidf_metadata",
+    "sbert_metadata",
+    "tfidf_sbert_metadata"
+  ],
+  "n_queries": 126,
+  "dropped": [],
+  "min_refs": 3,
+  "seed": 1,
+  "verdict": {
+    "outcome": "tie",
+    "reason": "The top pipelines are not statistically separable.",
+    "winner": null,
+    "n_queries": 126,
+    "alpha": 0.05,
+    "ranking": [
+      {
+        "pipeline": "sbert_metadata",
+        "mean": 0.227170162199454,
+        "lo": 0.18782305787211642,
+        "hi": 0.26907098101529153,
+        "n": 126
+      },
+      {
+        "pipeline": "tfidf_sbert_metadata",
+        "mean": 0.2215938193510178,
+        "lo": 0.18265581099720896,
+        "hi": 0.26400009676845465,
+        "n": 126
+      },
+      {
+        "pipeline": "tfidf_sbert",
+        "mean": 0.2185920682420849,
+        "lo": 0.17919644890374575,
+        "hi": 0.26149196630510063,
+        "n": 126
+      },
+      {
+        "pipeline": "sbert",
+        "mean": 0.21807379808035446,
+        "lo": 0.17967877345647282,
+        "hi": 0.2586003078528918,
+        "n": 126
+      },
+      {
+        "pipeline": "tfidf_metadata",
+        "mean": 0.19262281437686624,
+        "lo": 0.15720654182439373,
+        "hi": 0.23104556679302427,
+        "n": 126
+      },
+      {
+        "pipeline": "tfidf",
+        "mean": 0.19102088691893793,
+        "lo": 0.1555895520979426,
+        "hi": 0.229611988894821,
+        "n": 126
+      }
+    ],
+    "tie_groups": [
+      [
+        "sbert_metadata",
+        "tfidf_sbert_metadata",
+        "tfidf_sbert",
+        "sbert"
+      ],
+      [
+        "tfidf_metadata",
+        "tfidf"
+      ]
+    ],
+    "top_group": [
+      "sbert_metadata",
+      "tfidf_sbert_metadata",
+      "tfidf_sbert",
+      "sbert"
+    ],
+    "omnibus": {
+      "statistic": 34.485268015619454,
+      "df": 5,
+      "p_value": 1.905878513085705e-06,
+      "n_queries": 126,
+      "mean_ranks": {
+        "tfidf": 3.9603174603174605,
+        "sbert": 3.3531746031746033,
+        "tfidf_sbert": 3.2936507936507935,
+        "tfidf_metadata": 3.9325396825396823,
+        "sbert_metadata": 3.1904761904761907,
+        "tfidf_sbert_metadata": 3.2698412698412698
+      }
+    },
+    "binary": false,
+    "pairwise_test": "Wilcoxon signed-rank",
+    "pairwise": [
+      {
+        "a": "sbert_metadata",
+        "b": "tfidf_sbert_metadata",
+        "mean_diff": 0.005576342848436207,
+        "lo": -0.0076323670591622855,
+        "hi": 0.018341090893326095,
+        "cliffs_delta": 0.020219198790627363,
+        "paired_delta": 0.047619047619047616,
+        "cohens_dz": 0.0735678134332702,
+        "test": "wilcoxon",
+        "p_value": 0.38866349452330823,
+        "effect_size": 0.047619047619047616,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "a": "sbert_metadata",
+        "b": "tfidf_sbert",
+        "mean_diff": 0.008578093957369087,
+        "lo": -0.002568225336606631,
+        "hi": 0.020278550536864275,
+        "cliffs_delta": 0.02947845804988662,
+        "paired_delta": 0.07936507936507936,
+        "cohens_dz": 0.12963318715277442,
+        "test": "wilcoxon",
+        "p_value": 0.1699522086343639,
+        "effect_size": 0.07936507936507936,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "a": "sbert_metadata",
+        "b": "sbert",
+        "mean_diff": 0.009096364119099599,
+        "lo": -0.00245536344036537,
+        "hi": 0.019916436195749943,
+        "cliffs_delta": 0.017951625094482237,
+        "paired_delta": 0.06349206349206349,
+        "cohens_dz": 0.14172134860492602,
+        "test": "wilcoxon",
+        "p_value": 0.1252405238460011,
+        "effect_size": 0.06349206349206349,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 0.8766836669220077,
+        "significant": false
+      },
+      {
+        "a": "sbert_metadata",
+        "b": "tfidf_metadata",
+        "mean_diff": 0.03454734782258782,
+        "lo": 0.013180151048458544,
+        "hi": 0.055890219420170396,
+        "cliffs_delta": 0.0808138070042832,
+        "paired_delta": 0.21428571428571427,
+        "cohens_dz": 0.28196423451307245,
+        "test": "wilcoxon",
+        "p_value": 0.0020469543623327226,
+        "effect_size": 0.21428571428571427,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.02251649798565995,
+        "significant": true
+      },
+      {
+        "a": "sbert_metadata",
+        "b": "tfidf",
+        "mean_diff": 0.03614927528051608,
+        "lo": 0.01410365231875827,
+        "hi": 0.05776866272491888,
+        "cliffs_delta": 0.0801209372637944,
+        "paired_delta": 0.21428571428571427,
+        "cohens_dz": 0.2848470307481775,
+        "test": "wilcoxon",
+        "p_value": 0.001836491832290488,
+        "effect_size": 0.21428571428571427,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.022037901987485856,
+        "significant": true
+      },
+      {
+        "a": "tfidf_sbert_metadata",
+        "b": "tfidf_sbert",
+        "mean_diff": 0.00300175110893288,
+        "lo": -0.0012416433276040255,
+        "hi": 0.007840747878882143,
+        "cliffs_delta": 0.010959939531368102,
+        "paired_delta": 0.007936507936507936,
+        "cohens_dz": 0.11247514383104862,
+        "test": "wilcoxon",
+        "p_value": 0.4160583997145295,
+        "effect_size": 0.007936507936507936,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "a": "tfidf_sbert_metadata",
+        "b": "sbert",
+        "mean_diff": 0.0035200212706633905,
+        "lo": -0.01723187888925709,
+        "hi": 0.02200941952741233,
+        "cliffs_delta": 0.0028974552784076595,
+        "paired_delta": -0.007936507936507936,
+        "cohens_dz": 0.030833139435960895,
+        "test": "wilcoxon",
+        "p_value": 0.6177226309247923,
+        "effect_size": -0.007936507936507936,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "a": "tfidf_sbert_metadata",
+        "b": "tfidf_metadata",
+        "mean_diff": 0.028971004974151605,
+        "lo": 0.013960780671116443,
+        "hi": 0.043900143478823705,
+        "cliffs_delta": 0.0653817082388511,
+        "paired_delta": 0.2619047619047619,
+        "cohens_dz": 0.3377880723874824,
+        "test": "wilcoxon",
+        "p_value": 0.00034496914938106035,
+        "effect_size": 0.2619047619047619,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.004829568091334845,
+        "significant": true
+      },
+      {
+        "a": "tfidf_sbert_metadata",
+        "b": "tfidf",
+        "mean_diff": 0.030572932432079866,
+        "lo": 0.015018636973178073,
+        "hi": 0.04536931787654994,
+        "cliffs_delta": 0.06676744771982868,
+        "paired_delta": 0.24603174603174602,
+        "cohens_dz": 0.348759400428829,
+        "test": "wilcoxon",
+        "p_value": 0.00010733497871499596,
+        "effect_size": 0.24603174603174602,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.0016100246807249394,
+        "significant": true
+      },
+      {
+        "a": "tfidf_sbert",
+        "b": "sbert",
+        "mean_diff": 0.0005182701617305102,
+        "lo": -0.019219626575453896,
+        "hi": 0.018175037905181907,
+        "cliffs_delta": -0.007306626354245402,
+        "paired_delta": -0.007936507936507936,
+        "cohens_dz": 0.004916951917176565,
+        "test": "wilcoxon",
+        "p_value": 0.8565069935865259,
+        "effect_size": -0.007936507936507936,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 1.0,
+        "significant": false
+      },
+      {
+        "a": "tfidf_sbert",
+        "b": "tfidf_metadata",
+        "mean_diff": 0.02596925386521873,
+        "lo": 0.01000749789830902,
+        "hi": 0.04183143393183469,
+        "cliffs_delta": 0.053791887125220456,
+        "paired_delta": 0.25396825396825395,
+        "cohens_dz": 0.28462345898282243,
+        "test": "wilcoxon",
+        "p_value": 0.00252960072132443,
+        "effect_size": 0.25396825396825395,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.025296007213244303,
+        "significant": true
+      },
+      {
+        "a": "tfidf_sbert",
+        "b": "tfidf",
+        "mean_diff": 0.02757118132314699,
+        "lo": 0.011243755253964316,
+        "hi": 0.04363501155275754,
+        "cliffs_delta": 0.05530360292265054,
+        "paired_delta": 0.25396825396825395,
+        "cohens_dz": 0.29701342082242993,
+        "test": "wilcoxon",
+        "p_value": 0.0006955517865138619,
+        "effect_size": 0.25396825396825395,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.009042173224680206,
+        "significant": true
+      },
+      {
+        "a": "sbert",
+        "b": "tfidf_metadata",
+        "mean_diff": 0.02545098370348822,
+        "lo": -0.0006111746205151757,
+        "hi": 0.051701910441834566,
+        "cliffs_delta": 0.06235827664399093,
+        "paired_delta": 0.1984126984126984,
+        "cohens_dz": 0.17118212642384206,
+        "test": "wilcoxon",
+        "p_value": 0.0707931973505364,
+        "effect_size": 0.1984126984126984,
+        "effect_kind": "delta",
+        "effect_label": "small",
+        "p_adjusted": 0.5663455788042911,
+        "significant": false
+      },
+      {
+        "a": "sbert",
+        "b": "tfidf",
+        "mean_diff": 0.027052911161416476,
+        "lo": 0.000986476436291381,
+        "hi": 0.0534617052329965,
+        "cliffs_delta": 0.06292517006802721,
+        "paired_delta": 0.14285714285714285,
+        "cohens_dz": 0.17648745703772978,
+        "test": "wilcoxon",
+        "p_value": 0.05004883705644434,
+        "effect_size": 0.14285714285714285,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 0.4504395335079991,
+        "significant": false
+      },
+      {
+        "a": "tfidf_metadata",
+        "b": "tfidf",
+        "mean_diff": 0.0016019274579282615,
+        "lo": -0.0030626191735944755,
+        "hi": 0.006155409081941688,
+        "cliffs_delta": 0.00163769211388259,
+        "paired_delta": 0.06349206349206349,
+        "cohens_dz": 0.0605832375485203,
+        "test": "wilcoxon",
+        "p_value": 0.31541601187018387,
+        "effect_size": 0.06349206349206349,
+        "effect_kind": "delta",
+        "effect_label": "negligible",
+        "p_adjusted": 1.0,
+        "significant": false
+      }
+    ],
+    "required_n": 19,
+    "detectable_gap": 0.01891821619042595,
+    "min_effect": 0.05,
+    "seed": 1,
+    "resamples": 2000
+  },
+  "secondary": {
+    "mrr": {
+      "tfidf": {
+        "mean": 0.33659297052154197,
+        "lo": 0.2702470710506425,
+        "hi": 0.4073592214663643,
+        "n": 126
+      },
+      "sbert": {
+        "mean": 0.3933453010833963,
+        "lo": 0.3244560972537163,
+        "hi": 0.46529415469891655,
+        "n": 126
+      },
+      "tfidf_sbert": {
+        "mean": 0.37734315948601665,
+        "lo": 0.3106096466364324,
+        "hi": 0.44962892101284957,
+        "n": 126
+      },
+      "tfidf_metadata": {
+        "mean": 0.33584341143864954,
+        "lo": 0.27080546107331827,
+        "hi": 0.4052308515998993,
+        "n": 126
+      },
+      "sbert_metadata": {
+        "mean": 0.4052091206853111,
+        "lo": 0.3352528974552784,
+        "hi": 0.47956939720332575,
+        "n": 126
+      },
+      "tfidf_sbert_metadata": {
+        "mean": 0.3847064751826656,
+        "lo": 0.3156963340891912,
+        "hi": 0.4584964726631393,
+        "n": 126
+      }
+    },
+    "recall": {
+      "tfidf": {
+        "mean": 0.2376948820189651,
+        "lo": 0.19723608073137308,
+        "hi": 0.28102190116051967,
+        "n": 126
+      },
+      "sbert": {
+        "mean": 0.26260280938198854,
+        "lo": 0.21667654380501852,
+        "hi": 0.3092995438722273,
+        "n": 126
+      },
+      "tfidf_sbert": {
+        "mean": 0.26778518704590604,
+        "lo": 0.22194273972279302,
+        "hi": 0.3142426819719817,
+        "n": 126
+      },
+      "tfidf_metadata": {
+        "mean": 0.23478482910891219,
+        "lo": 0.19394161615293995,
+        "hi": 0.27761498496482384,
+        "n": 126
+      },
+      "sbert_metadata": {
+        "mean": 0.2711325800380763,
+        "lo": 0.22514031289256486,
+        "hi": 0.317225072694168,
+        "n": 126
+      },
+      "tfidf_sbert_metadata": {
+        "mean": 0.26931445953139976,
+        "lo": 0.22331280200126036,
+        "hi": 0.3165307563570358,
+        "n": 126
+      }
+    },
+    "hit": {
+      "tfidf": {
+        "mean": 0.626984126984127,
+        "lo": 0.5396825396825397,
+        "hi": 0.7142857142857143,
+        "n": 126
+      },
+      "sbert": {
+        "mean": 0.6746031746031746,
+        "lo": 0.5952380952380952,
+        "hi": 0.753968253968254,
+        "n": 126
+      },
+      "tfidf_sbert": {
+        "mean": 0.6507936507936508,
+        "lo": 0.5634920634920635,
+        "hi": 0.7301587301587301,
+        "n": 126
+      },
+      "tfidf_metadata": {
+        "mean": 0.6190476190476191,
+        "lo": 0.5317460317460317,
+        "hi": 0.7063492063492064,
+        "n": 126
+      },
+      "sbert_metadata": {
+        "mean": 0.6904761904761905,
+        "lo": 0.6111111111111112,
+        "hi": 0.7698412698412699,
+        "n": 126
+      },
+      "tfidf_sbert_metadata": {
+        "mean": 0.6666666666666666,
+        "lo": 0.5793650793650794,
+        "hi": 0.746031746031746,
+        "n": 126
+      }
+    }
+  },
+  "run_id": 13,
+  "custom_weights": null,
+  "created_at": "2026-12-07T16:54:26.501332",
+  "query_scores": [
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 8,
+      "num_relevant": 7,
+      "ndcg": 0.9803771474638899,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 8,
+      "num_relevant": 7,
+      "ndcg": 0.9683310355387568,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 8,
+      "num_relevant": 7,
+      "ndcg": 0.8389711738179447,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 8,
+      "num_relevant": 7,
+      "ndcg": 0.8356822319453922,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 8,
+      "num_relevant": 7,
+      "ndcg": 0.9420189129756218,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 8,
+      "num_relevant": 7,
+      "ndcg": 0.8625618335428544,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 16,
+      "num_relevant": 5,
+      "ndcg": 0.6295516106099183,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 16,
+      "num_relevant": 5,
+      "ndcg": 0.6843515475204854,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 16,
+      "num_relevant": 5,
+      "ndcg": 0.6399453854227659,
+      "mrr": 1.0,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 16,
+      "num_relevant": 5,
+      "ndcg": 0.6164336326286644,
+      "mrr": 1.0,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 16,
+      "num_relevant": 5,
+      "ndcg": 0.6843515475204854,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 16,
+      "num_relevant": 5,
+      "ndcg": 0.6843515475204854,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 17,
+      "num_relevant": 8,
+      "ndcg": 0.4637065617063334,
+      "mrr": 0.5,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 17,
+      "num_relevant": 8,
+      "ndcg": 0.5252085403110709,
+      "mrr": 1.0,
+      "recall": 0.625,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 17,
+      "num_relevant": 8,
+      "ndcg": 0.26852556974265224,
+      "mrr": 0.5,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 17,
+      "num_relevant": 8,
+      "ndcg": 0.26852556974265224,
+      "mrr": 0.5,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 17,
+      "num_relevant": 8,
+      "ndcg": 0.438420116957468,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 17,
+      "num_relevant": 8,
+      "ndcg": 0.438420116957468,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 33,
+      "num_relevant": 13,
+      "ndcg": 0.8165901947515998,
+      "mrr": 1.0,
+      "recall": 0.7692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 33,
+      "num_relevant": 13,
+      "ndcg": 0.7280855459907164,
+      "mrr": 1.0,
+      "recall": 0.6923076923076923,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 33,
+      "num_relevant": 13,
+      "ndcg": 0.6906478832608417,
+      "mrr": 1.0,
+      "recall": 0.6153846153846154,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 33,
+      "num_relevant": 13,
+      "ndcg": 0.7542686714597935,
+      "mrr": 1.0,
+      "recall": 0.6153846153846154,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 33,
+      "num_relevant": 13,
+      "ndcg": 0.7542686714597935,
+      "mrr": 1.0,
+      "recall": 0.7692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 33,
+      "num_relevant": 13,
+      "ndcg": 0.7542686714597935,
+      "mrr": 1.0,
+      "recall": 0.7692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 45,
+      "num_relevant": 11,
+      "ndcg": 0.7967610662472991,
+      "mrr": 1.0,
+      "recall": 0.7272727272727273,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 45,
+      "num_relevant": 11,
+      "ndcg": 0.7967610662472991,
+      "mrr": 1.0,
+      "recall": 0.7272727272727273,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 45,
+      "num_relevant": 11,
+      "ndcg": 0.6489315753318465,
+      "mrr": 1.0,
+      "recall": 0.5454545454545454,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 45,
+      "num_relevant": 11,
+      "ndcg": 0.6489315753318465,
+      "mrr": 1.0,
+      "recall": 0.5454545454545454,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 45,
+      "num_relevant": 11,
+      "ndcg": 0.7967610662472991,
+      "mrr": 1.0,
+      "recall": 0.7272727272727273,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 45,
+      "num_relevant": 11,
+      "ndcg": 0.7967610662472991,
+      "mrr": 1.0,
+      "recall": 0.7272727272727273,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 56,
+      "num_relevant": 5,
+      "ndcg": 0.09803928583135703,
+      "mrr": 0.1,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 56,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.2,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 56,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 56,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 56,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 56,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 58,
+      "num_relevant": 14,
+      "ndcg": 0.6848374495230163,
+      "mrr": 1.0,
+      "recall": 0.8571428571428571,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 58,
+      "num_relevant": 14,
+      "ndcg": 0.6777277508780453,
+      "mrr": 1.0,
+      "recall": 0.7857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 58,
+      "num_relevant": 14,
+      "ndcg": 0.6563033086078546,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 58,
+      "num_relevant": 14,
+      "ndcg": 0.6563033086078546,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 58,
+      "num_relevant": 14,
+      "ndcg": 0.6563033086078546,
+      "mrr": 1.0,
+      "recall": 0.7857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 58,
+      "num_relevant": 14,
+      "ndcg": 0.6563033086078546,
+      "mrr": 1.0,
+      "recall": 0.7857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 82,
+      "num_relevant": 31,
+      "ndcg": 0.5271064966405455,
+      "mrr": 1.0,
+      "recall": 0.1935483870967742,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 82,
+      "num_relevant": 31,
+      "ndcg": 0.5834330535576521,
+      "mrr": 1.0,
+      "recall": 0.22580645161290322,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 82,
+      "num_relevant": 31,
+      "ndcg": 0.45374257454118544,
+      "mrr": 1.0,
+      "recall": 0.12903225806451613,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 82,
+      "num_relevant": 31,
+      "ndcg": 0.45374257454118544,
+      "mrr": 1.0,
+      "recall": 0.12903225806451613,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 82,
+      "num_relevant": 31,
+      "ndcg": 0.6172839611614817,
+      "mrr": 1.0,
+      "recall": 0.22580645161290322,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 82,
+      "num_relevant": 31,
+      "ndcg": 0.6172839611614817,
+      "mrr": 1.0,
+      "recall": 0.1935483870967742,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 94,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 94,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.045454545454545456,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 94,
+      "num_relevant": 22,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.09090909090909091,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 94,
+      "num_relevant": 22,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.09090909090909091,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 94,
+      "num_relevant": 22,
+      "ndcg": 0.09478836436955078,
+      "mrr": 0.25,
+      "recall": 0.045454545454545456,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 94,
+      "num_relevant": 22,
+      "ndcg": 0.09478836436955078,
+      "mrr": 0.25,
+      "recall": 0.045454545454545456,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 99,
+      "num_relevant": 20,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.15,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 99,
+      "num_relevant": 20,
+      "ndcg": 0.07839826897867533,
+      "mrr": 0.16666666666666666,
+      "recall": 0.1,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 99,
+      "num_relevant": 20,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.05,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 99,
+      "num_relevant": 20,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.05,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 99,
+      "num_relevant": 20,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.05,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 99,
+      "num_relevant": 20,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.05,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 100,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 100,
+      "num_relevant": 6,
+      "ndcg": 0.09546043308946732,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 100,
+      "num_relevant": 6,
+      "ndcg": 0.10778915452451093,
+      "mrr": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 100,
+      "num_relevant": 6,
+      "ndcg": 0.11706259313796354,
+      "mrr": 0.2,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 100,
+      "num_relevant": 6,
+      "ndcg": 0.11706259313796354,
+      "mrr": 0.2,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 100,
+      "num_relevant": 6,
+      "ndcg": 0.13032376591037065,
+      "mrr": 0.25,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 101,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 101,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 101,
+      "num_relevant": 11,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.09090909090909091,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 101,
+      "num_relevant": 11,
+      "ndcg": 0.06625422345438903,
+      "mrr": 0.1111111111111111,
+      "recall": 0.09090909090909091,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 101,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.09090909090909091,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 101,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.09090909090909091,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 105,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 105,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.041666666666666664,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 105,
+      "num_relevant": 24,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 105,
+      "num_relevant": 24,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 105,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 105,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 110,
+      "num_relevant": 12,
+      "ndcg": 0.1520253024957098,
+      "mrr": 0.5,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 110,
+      "num_relevant": 12,
+      "ndcg": 0.24095440361649045,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 110,
+      "num_relevant": 12,
+      "ndcg": 0.12047720180824523,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 110,
+      "num_relevant": 12,
+      "ndcg": 0.20079533634707536,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 110,
+      "num_relevant": 12,
+      "ndcg": 0.1520253024957098,
+      "mrr": 0.5,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 110,
+      "num_relevant": 12,
+      "ndcg": 0.1520253024957098,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 120,
+      "num_relevant": 8,
+      "ndcg": 0.2529427027676571,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 120,
+      "num_relevant": 8,
+      "ndcg": 0.09785159463516042,
+      "mrr": 0.2,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 120,
+      "num_relevant": 8,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 120,
+      "num_relevant": 8,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 120,
+      "num_relevant": 8,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.125,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 120,
+      "num_relevant": 8,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 149,
+      "num_relevant": 19,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.10526315789473684,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 149,
+      "num_relevant": 19,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.10526315789473684,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 149,
+      "num_relevant": 19,
+      "ndcg": 0.20511666732794356,
+      "mrr": 0.5,
+      "recall": 0.10526315789473684,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 149,
+      "num_relevant": 19,
+      "ndcg": 0.17366667134799177,
+      "mrr": 0.3333333333333333,
+      "recall": 0.10526315789473684,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 149,
+      "num_relevant": 19,
+      "ndcg": 0.21726071285222984,
+      "mrr": 0.5,
+      "recall": 0.10526315789473684,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 149,
+      "num_relevant": 19,
+      "ndcg": 0.18340980524840012,
+      "mrr": 0.3333333333333333,
+      "recall": 0.10526315789473684,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 152,
+      "num_relevant": 12,
+      "ndcg": 0.31488013066763093,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 152,
+      "num_relevant": 12,
+      "ndcg": 0.3301376494471202,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 152,
+      "num_relevant": 12,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 152,
+      "num_relevant": 12,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 152,
+      "num_relevant": 12,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 152,
+      "num_relevant": 12,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 155,
+      "num_relevant": 31,
+      "ndcg": 0.1427951440361373,
+      "mrr": 0.14285714285714285,
+      "recall": 0.16129032258064516,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 155,
+      "num_relevant": 31,
+      "ndcg": 0.23690530871965637,
+      "mrr": 0.2,
+      "recall": 0.22580645161290322,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 155,
+      "num_relevant": 31,
+      "ndcg": 0.4458567890377042,
+      "mrr": 0.25,
+      "recall": 0.2903225806451613,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 155,
+      "num_relevant": 31,
+      "ndcg": 0.4526016377006499,
+      "mrr": 0.25,
+      "recall": 0.2903225806451613,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 155,
+      "num_relevant": 31,
+      "ndcg": 0.35359815335916356,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3225806451612903,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 155,
+      "num_relevant": 31,
+      "ndcg": 0.35359815335916356,
+      "mrr": 0.3333333333333333,
+      "recall": 0.2903225806451613,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 159,
+      "num_relevant": 7,
+      "ndcg": 0.5857421563596757,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 159,
+      "num_relevant": 7,
+      "ndcg": 0.6684881776649958,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 159,
+      "num_relevant": 7,
+      "ndcg": 0.7664011030149634,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 159,
+      "num_relevant": 7,
+      "ndcg": 0.7041249493150387,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 159,
+      "num_relevant": 7,
+      "ndcg": 0.7664011030149634,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 159,
+      "num_relevant": 7,
+      "ndcg": 0.7664011030149634,
+      "mrr": 1.0,
+      "recall": 0.7142857142857143,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 184,
+      "num_relevant": 25,
+      "ndcg": 0.4990267326507382,
+      "mrr": 0.3333333333333333,
+      "recall": 0.36,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 184,
+      "num_relevant": 25,
+      "ndcg": 0.4932162989129127,
+      "mrr": 0.3333333333333333,
+      "recall": 0.44,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 184,
+      "num_relevant": 25,
+      "ndcg": 0.28481420121376433,
+      "mrr": 0.16666666666666666,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 184,
+      "num_relevant": 25,
+      "ndcg": 0.2874476364692017,
+      "mrr": 0.16666666666666666,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 184,
+      "num_relevant": 25,
+      "ndcg": 0.3378862576543198,
+      "mrr": 0.3333333333333333,
+      "recall": 0.52,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 184,
+      "num_relevant": 25,
+      "ndcg": 0.3347092591719316,
+      "mrr": 0.3333333333333333,
+      "recall": 0.48,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 201,
+      "num_relevant": 8,
+      "ndcg": 0.16624334936975121,
+      "mrr": 0.16666666666666666,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 201,
+      "num_relevant": 8,
+      "ndcg": 0.1744142429082534,
+      "mrr": 0.16666666666666666,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 201,
+      "num_relevant": 8,
+      "ndcg": 0.20678808725291634,
+      "mrr": 0.25,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 201,
+      "num_relevant": 8,
+      "ndcg": 0.21657136003619626,
+      "mrr": 0.3333333333333333,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 201,
+      "num_relevant": 8,
+      "ndcg": 0.16989454721481584,
+      "mrr": 0.16666666666666666,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 201,
+      "num_relevant": 8,
+      "ndcg": 0.17764613319760858,
+      "mrr": 0.2,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 203,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 203,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 203,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 203,
+      "num_relevant": 3,
+      "ndcg": 0.1671604549662023,
+      "mrr": 0.16666666666666666,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 203,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 203,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 204,
+      "num_relevant": 4,
+      "ndcg": 0.19519002499605084,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 204,
+      "num_relevant": 4,
+      "ndcg": 0.19519002499605084,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 204,
+      "num_relevant": 4,
+      "ndcg": 0.15101961822780524,
+      "mrr": 0.2,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 204,
+      "num_relevant": 4,
+      "ndcg": 0.15101961822780524,
+      "mrr": 0.2,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 204,
+      "num_relevant": 4,
+      "ndcg": 0.16812753627111748,
+      "mrr": 0.25,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 204,
+      "num_relevant": 4,
+      "ndcg": 0.16812753627111748,
+      "mrr": 0.25,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 208,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 208,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 208,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 208,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 208,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 208,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 209,
+      "num_relevant": 21,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.047619047619047616,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 209,
+      "num_relevant": 21,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.047619047619047616,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 209,
+      "num_relevant": 21,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 209,
+      "num_relevant": 21,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 209,
+      "num_relevant": 21,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 209,
+      "num_relevant": 21,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 211,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 211,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 211,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 211,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 211,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 211,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 221,
+      "num_relevant": 10,
+      "ndcg": 0.19518900079066107,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 221,
+      "num_relevant": 10,
+      "ndcg": 0.1884441521277154,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 221,
+      "num_relevant": 10,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.1,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 221,
+      "num_relevant": 10,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.2,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 221,
+      "num_relevant": 10,
+      "ndcg": 0.07839826897867533,
+      "mrr": 0.16666666666666666,
+      "recall": 0.3,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 221,
+      "num_relevant": 10,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.3,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 228,
+      "num_relevant": 15,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 228,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 228,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 228,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 228,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 228,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 238,
+      "num_relevant": 9,
+      "ndcg": 0.06794340091829074,
+      "mrr": 0.1,
+      "recall": 0.1111111111111111,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 238,
+      "num_relevant": 9,
+      "ndcg": 0.18495352221149367,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 238,
+      "num_relevant": 9,
+      "ndcg": 0.40702991834786617,
+      "mrr": 1.0,
+      "recall": 0.4444444444444444,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 238,
+      "num_relevant": 9,
+      "ndcg": 0.31337387647420245,
+      "mrr": 0.5,
+      "recall": 0.4444444444444444,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 238,
+      "num_relevant": 9,
+      "ndcg": 0.3813374668042712,
+      "mrr": 1.0,
+      "recall": 0.4444444444444444,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 238,
+      "num_relevant": 9,
+      "ndcg": 0.3813374668042712,
+      "mrr": 1.0,
+      "recall": 0.4444444444444444,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 240,
+      "num_relevant": 16,
+      "ndcg": 0.24890832702259458,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 240,
+      "num_relevant": 16,
+      "ndcg": 0.24890832702259458,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 240,
+      "num_relevant": 16,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.1875,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 240,
+      "num_relevant": 16,
+      "ndcg": 0.13698471029831175,
+      "mrr": 0.14285714285714285,
+      "recall": 0.1875,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 240,
+      "num_relevant": 16,
+      "ndcg": 0.1799314820111718,
+      "mrr": 0.25,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 240,
+      "num_relevant": 16,
+      "ndcg": 0.1799314820111718,
+      "mrr": 0.25,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 266,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 266,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 266,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 266,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 266,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 266,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 280,
+      "num_relevant": 9,
+      "ndcg": 0.28259942061129606,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 280,
+      "num_relevant": 9,
+      "ndcg": 0.2758815528304725,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 280,
+      "num_relevant": 9,
+      "ndcg": 0.24952583878244927,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 280,
+      "num_relevant": 9,
+      "ndcg": 0.26582000527739175,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 280,
+      "num_relevant": 9,
+      "ndcg": 0.292175719325415,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 280,
+      "num_relevant": 9,
+      "ndcg": 0.292175719325415,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 305,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 305,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 305,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 305,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 305,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 305,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 306,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 306,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 306,
+      "num_relevant": 3,
+      "ndcg": 0.23463936301137825,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 306,
+      "num_relevant": 3,
+      "ndcg": 0.23463936301137825,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 306,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 306,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 307,
+      "num_relevant": 5,
+      "ndcg": 0.10209739512291163,
+      "mrr": 0.1111111111111111,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 307,
+      "num_relevant": 5,
+      "ndcg": 0.10209739512291163,
+      "mrr": 0.1111111111111111,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 307,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 307,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 307,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.2,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 307,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.2,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 312,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 312,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 312,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 312,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 312,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 312,
+      "num_relevant": 17,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 318,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 318,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 318,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 318,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 318,
+      "num_relevant": 12,
+      "ndcg": 0.08514311764162098,
+      "mrr": 0.2,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 318,
+      "num_relevant": 12,
+      "ndcg": 0.07839826897867533,
+      "mrr": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 321,
+      "num_relevant": 3,
+      "ndcg": 0.1564262420075855,
+      "mrr": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 321,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 321,
+      "num_relevant": 3,
+      "ndcg": 0.13565197343244778,
+      "mrr": 0.1,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 321,
+      "num_relevant": 3,
+      "ndcg": 0.141266972859829,
+      "mrr": 0.1111111111111111,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 321,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 321,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 326,
+      "num_relevant": 24,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 326,
+      "num_relevant": 24,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 326,
+      "num_relevant": 24,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 326,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.041666666666666664,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 326,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 326,
+      "num_relevant": 24,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 336,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 336,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 336,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 336,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 336,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 336,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 337,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.08333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 337,
+      "num_relevant": 12,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 337,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 337,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 337,
+      "num_relevant": 12,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.4166666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 337,
+      "num_relevant": 12,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.4166666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 378,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 378,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 378,
+      "num_relevant": 4,
+      "ndcg": 0.25190132085971084,
+      "mrr": 0.16666666666666666,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 378,
+      "num_relevant": 4,
+      "ndcg": 0.16812753627111748,
+      "mrr": 0.25,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 378,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 378,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 386,
+      "num_relevant": 27,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.07407407407407407,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 386,
+      "num_relevant": 27,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.037037037037037035,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 386,
+      "num_relevant": 27,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.037037037037037035,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 386,
+      "num_relevant": 27,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.037037037037037035,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 386,
+      "num_relevant": 27,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.037037037037037035,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 386,
+      "num_relevant": 27,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.037037037037037035,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 392,
+      "num_relevant": 25,
+      "ndcg": 0.2375835084056881,
+      "mrr": 0.25,
+      "recall": 0.16,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 392,
+      "num_relevant": 25,
+      "ndcg": 0.23297260855707358,
+      "mrr": 0.2,
+      "recall": 0.16,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 392,
+      "num_relevant": 25,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.08,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 392,
+      "num_relevant": 25,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.08,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 392,
+      "num_relevant": 25,
+      "ndcg": 0.16421958630632802,
+      "mrr": 0.25,
+      "recall": 0.12,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 392,
+      "num_relevant": 25,
+      "ndcg": 0.17947710508581732,
+      "mrr": 0.3333333333333333,
+      "recall": 0.08,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 418,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 418,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 418,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 418,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 418,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 418,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 419,
+      "num_relevant": 40,
+      "ndcg": 0.5199967979955745,
+      "mrr": 1.0,
+      "recall": 0.15,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 419,
+      "num_relevant": 40,
+      "ndcg": 0.4440973278132556,
+      "mrr": 1.0,
+      "recall": 0.1,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 419,
+      "num_relevant": 40,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.05,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 419,
+      "num_relevant": 40,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.05,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 419,
+      "num_relevant": 40,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.05,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 419,
+      "num_relevant": 40,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.05,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 420,
+      "num_relevant": 31,
+      "ndcg": 0.2934556883974402,
+      "mrr": 1.0,
+      "recall": 0.1935483870967742,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 420,
+      "num_relevant": 31,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.12903225806451613,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 420,
+      "num_relevant": 31,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.12903225806451613,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 420,
+      "num_relevant": 31,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.12903225806451613,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 420,
+      "num_relevant": 31,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.06451612903225806,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 420,
+      "num_relevant": 31,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.06451612903225806,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 424,
+      "num_relevant": 38,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.02631578947368421,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 424,
+      "num_relevant": 38,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.05263157894736842,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 424,
+      "num_relevant": 38,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.05263157894736842,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 424,
+      "num_relevant": 38,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.05263157894736842,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 424,
+      "num_relevant": 38,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.05263157894736842,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 424,
+      "num_relevant": 38,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.05263157894736842,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 437,
+      "num_relevant": 9,
+      "ndcg": 0.23504554941448536,
+      "mrr": 1.0,
+      "recall": 0.1111111111111111,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 437,
+      "num_relevant": 9,
+      "ndcg": 0.23504554941448536,
+      "mrr": 1.0,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 437,
+      "num_relevant": 9,
+      "ndcg": 0.43091684059322316,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 437,
+      "num_relevant": 9,
+      "ndcg": 0.4267169394068026,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 437,
+      "num_relevant": 9,
+      "ndcg": 0.35256832412172806,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 437,
+      "num_relevant": 9,
+      "ndcg": 0.35256832412172806,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 480,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 480,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 480,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 480,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 480,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 480,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 503,
+      "num_relevant": 6,
+      "ndcg": 0.11706259313796354,
+      "mrr": 0.2,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 503,
+      "num_relevant": 6,
+      "ndcg": 0.10778915452451093,
+      "mrr": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 503,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 503,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 503,
+      "num_relevant": 6,
+      "ndcg": 0.10778915452451093,
+      "mrr": 0.16666666666666666,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 503,
+      "num_relevant": 6,
+      "ndcg": 0.11706259313796354,
+      "mrr": 0.2,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 567,
+      "num_relevant": 10,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 567,
+      "num_relevant": 10,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.1,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 567,
+      "num_relevant": 10,
+      "ndcg": 0.2837125544970318,
+      "mrr": 1.0,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 567,
+      "num_relevant": 10,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 567,
+      "num_relevant": 10,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.1,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 567,
+      "num_relevant": 10,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.1,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 591,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 591,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 591,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 591,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 591,
+      "num_relevant": 3,
+      "ndcg": 0.1564262420075855,
+      "mrr": 0.14285714285714285,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 591,
+      "num_relevant": 3,
+      "ndcg": 0.14804095548293264,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 637,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 637,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 637,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 637,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 637,
+      "num_relevant": 3,
+      "ndcg": 0.14804095548293264,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 637,
+      "num_relevant": 3,
+      "ndcg": 0.14804095548293264,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 663,
+      "num_relevant": 9,
+      "ndcg": 0.23504554941448536,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 663,
+      "num_relevant": 9,
+      "ndcg": 0.31339406588598046,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 663,
+      "num_relevant": 9,
+      "ndcg": 0.31339406588598046,
+      "mrr": 1.0,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 663,
+      "num_relevant": 9,
+      "ndcg": 0.31339406588598046,
+      "mrr": 1.0,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 663,
+      "num_relevant": 9,
+      "ndcg": 0.3187704634136788,
+      "mrr": 1.0,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 663,
+      "num_relevant": 9,
+      "ndcg": 0.3362741576267856,
+      "mrr": 1.0,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 664,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 664,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 664,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 664,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 664,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 664,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 667,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 667,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 667,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 667,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 667,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 667,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 673,
+      "num_relevant": 4,
+      "ndcg": 0.11751610475642714,
+      "mrr": 0.1111111111111111,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 673,
+      "num_relevant": 4,
+      "ndcg": 0.12315119437036498,
+      "mrr": 0.125,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 673,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 673,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 673,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.5,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 673,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.5,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 682,
+      "num_relevant": 14,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07142857142857142,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 682,
+      "num_relevant": 14,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07142857142857142,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 682,
+      "num_relevant": 14,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07142857142857142,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 682,
+      "num_relevant": 14,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07142857142857142,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 682,
+      "num_relevant": 14,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07142857142857142,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 682,
+      "num_relevant": 14,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07142857142857142,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 696,
+      "num_relevant": 4,
+      "ndcg": 0.13905617951077562,
+      "mrr": 0.16666666666666666,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 696,
+      "num_relevant": 4,
+      "ndcg": 0.13012668333070057,
+      "mrr": 0.14285714285714285,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 696,
+      "num_relevant": 4,
+      "ndcg": 0.15101961822780524,
+      "mrr": 0.2,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 696,
+      "num_relevant": 4,
+      "ndcg": 0.12315119437036498,
+      "mrr": 0.125,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 696,
+      "num_relevant": 4,
+      "ndcg": 0.24066729912679213,
+      "mrr": 0.125,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 696,
+      "num_relevant": 4,
+      "ndcg": 0.24066729912679213,
+      "mrr": 0.125,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 700,
+      "num_relevant": 5,
+      "ndcg": 0.47036528278595785,
+      "mrr": 1.0,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 700,
+      "num_relevant": 5,
+      "ndcg": 0.615733440277688,
+      "mrr": 1.0,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 700,
+      "num_relevant": 5,
+      "ndcg": 0.5922216874835864,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 700,
+      "num_relevant": 5,
+      "ndcg": 0.6217937096682962,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 700,
+      "num_relevant": 5,
+      "ndcg": 0.6217937096682962,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 700,
+      "num_relevant": 5,
+      "ndcg": 0.6108377030333357,
+      "mrr": 1.0,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 731,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 731,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 731,
+      "num_relevant": 3,
+      "ndcg": 0.14804095548293264,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 731,
+      "num_relevant": 3,
+      "ndcg": 0.14804095548293264,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 731,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 731,
+      "num_relevant": 3,
+      "ndcg": 0.13565197343244778,
+      "mrr": 0.1,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 768,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 768,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 768,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 768,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 768,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 768,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 782,
+      "num_relevant": 3,
+      "ndcg": 0.23463936301137825,
+      "mrr": 0.3333333333333333,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 782,
+      "num_relevant": 3,
+      "ndcg": 0.4017998179775806,
+      "mrr": 0.3333333333333333,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 782,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 782,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 782,
+      "num_relevant": 3,
+      "ndcg": 0.3836491390379004,
+      "mrr": 0.25,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 782,
+      "num_relevant": 3,
+      "ndcg": 0.4161811555487309,
+      "mrr": 0.3333333333333333,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 797,
+      "num_relevant": 13,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07692307692307693,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 797,
+      "num_relevant": 13,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.15384615384615385,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 797,
+      "num_relevant": 13,
+      "ndcg": 0.08514311764162098,
+      "mrr": 0.2,
+      "recall": 0.07692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 797,
+      "num_relevant": 13,
+      "ndcg": 0.08514311764162098,
+      "mrr": 0.2,
+      "recall": 0.07692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 797,
+      "num_relevant": 13,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.07692307692307693,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 797,
+      "num_relevant": 13,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.15384615384615385,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 798,
+      "num_relevant": 4,
+      "ndcg": 0.36331756126716835,
+      "mrr": 0.3333333333333333,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 798,
+      "num_relevant": 4,
+      "ndcg": 0.4414924137367808,
+      "mrr": 0.5,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 798,
+      "num_relevant": 4,
+      "ndcg": 0.5855700749881525,
+      "mrr": 1.0,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 798,
+      "num_relevant": 4,
+      "ndcg": 0.5855700749881525,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 798,
+      "num_relevant": 4,
+      "ndcg": 0.5855700749881525,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 798,
+      "num_relevant": 4,
+      "ndcg": 0.5855700749881525,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 800,
+      "num_relevant": 24,
+      "ndcg": 0.20483424751859086,
+      "mrr": 0.3333333333333333,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 800,
+      "num_relevant": 24,
+      "ndcg": 0.2024832320725062,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 800,
+      "num_relevant": 24,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.20833333333333334,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 800,
+      "num_relevant": 24,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 800,
+      "num_relevant": 24,
+      "ndcg": 0.20904936749052636,
+      "mrr": 0.14285714285714285,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 800,
+      "num_relevant": 24,
+      "ndcg": 0.1396181455537491,
+      "mrr": 0.14285714285714285,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 808,
+      "num_relevant": 16,
+      "ndcg": 0.2984900352767555,
+      "mrr": 1.0,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 808,
+      "num_relevant": 16,
+      "ndcg": 0.3301376494471202,
+      "mrr": 1.0,
+      "recall": 0.1875,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 808,
+      "num_relevant": 16,
+      "ndcg": 0.19518900079066107,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 808,
+      "num_relevant": 16,
+      "ndcg": 0.19518900079066107,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 808,
+      "num_relevant": 16,
+      "ndcg": 0.35895421017163465,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 808,
+      "num_relevant": 16,
+      "ndcg": 0.39375843764607193,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 837,
+      "num_relevant": 7,
+      "ndcg": 0.27487633291429087,
+      "mrr": 1.0,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 837,
+      "num_relevant": 7,
+      "ndcg": 0.27487633291429087,
+      "mrr": 1.0,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 837,
+      "num_relevant": 7,
+      "ndcg": 0.27487633291429087,
+      "mrr": 1.0,
+      "recall": 0.14285714285714285,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 837,
+      "num_relevant": 7,
+      "ndcg": 0.27487633291429087,
+      "mrr": 1.0,
+      "recall": 0.14285714285714285,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 837,
+      "num_relevant": 7,
+      "ndcg": 0.27487633291429087,
+      "mrr": 1.0,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 837,
+      "num_relevant": 7,
+      "ndcg": 0.27487633291429087,
+      "mrr": 1.0,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 839,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 839,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 839,
+      "num_relevant": 12,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 839,
+      "num_relevant": 12,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 839,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 839,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 841,
+      "num_relevant": 3,
+      "ndcg": 0.2960819109658653,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 841,
+      "num_relevant": 3,
+      "ndcg": 0.6049306994552043,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 841,
+      "num_relevant": 3,
+      "ndcg": 0.6173196815056892,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 841,
+      "num_relevant": 3,
+      "ndcg": 0.6173196815056892,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 841,
+      "num_relevant": 3,
+      "ndcg": 0.6173196815056892,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 841,
+      "num_relevant": 3,
+      "ndcg": 0.6105456988825856,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 859,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 859,
+      "num_relevant": 3,
+      "ndcg": 0.23463936301137825,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 859,
+      "num_relevant": 3,
+      "ndcg": 0.1671604549662023,
+      "mrr": 0.16666666666666666,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 859,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 859,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 859,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 870,
+      "num_relevant": 9,
+      "ndcg": 0.22244584585522362,
+      "mrr": 0.5,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 870,
+      "num_relevant": 9,
+      "ndcg": 0.1958712911787378,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 870,
+      "num_relevant": 9,
+      "ndcg": 0.07834851647149511,
+      "mrr": 0.14285714285714285,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 870,
+      "num_relevant": 9,
+      "ndcg": 0.08372491399919346,
+      "mrr": 0.16666666666666666,
+      "recall": 0.2222222222222222,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 870,
+      "num_relevant": 9,
+      "ndcg": 0.16927654709047396,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 870,
+      "num_relevant": 9,
+      "ndcg": 0.1620734304706886,
+      "mrr": 0.16666666666666666,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 890,
+      "num_relevant": 3,
+      "ndcg": 0.932521091954824,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 890,
+      "num_relevant": 3,
+      "ndcg": 0.8854598815714875,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 890,
+      "num_relevant": 3,
+      "ndcg": 0.871078544000337,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 890,
+      "num_relevant": 3,
+      "ndcg": 0.8603443310417203,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 890,
+      "num_relevant": 3,
+      "ndcg": 0.8854598815714875,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 890,
+      "num_relevant": 3,
+      "ndcg": 0.9060254355346824,
+      "mrr": 1.0,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 903,
+      "num_relevant": 18,
+      "ndcg": 0.24890832702259458,
+      "mrr": 0.5,
+      "recall": 0.1111111111111111,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 903,
+      "num_relevant": 18,
+      "ndcg": 0.24890832702259458,
+      "mrr": 0.5,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 903,
+      "num_relevant": 18,
+      "ndcg": 0.2336508082431053,
+      "mrr": 0.5,
+      "recall": 0.1111111111111111,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 903,
+      "num_relevant": 18,
+      "ndcg": 0.2336508082431053,
+      "mrr": 0.5,
+      "recall": 0.1111111111111111,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 903,
+      "num_relevant": 18,
+      "ndcg": 0.24890832702259458,
+      "mrr": 0.5,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 903,
+      "num_relevant": 18,
+      "ndcg": 0.2336508082431053,
+      "mrr": 0.5,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 908,
+      "num_relevant": 4,
+      "ndcg": 0.47633632655455665,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 908,
+      "num_relevant": 4,
+      "ndcg": 0.5938524313109838,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 908,
+      "num_relevant": 4,
+      "ndcg": 0.34620964322385606,
+      "mrr": 0.3333333333333333,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 908,
+      "num_relevant": 4,
+      "ndcg": 0.34620964322385606,
+      "mrr": 0.3333333333333333,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 908,
+      "num_relevant": 4,
+      "ndcg": 0.5875240822078921,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 908,
+      "num_relevant": 4,
+      "ndcg": 0.5875240822078921,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 912,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 912,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 912,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 912,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 912,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 912,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 950,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 950,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 950,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 950,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 950,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 950,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 993,
+      "num_relevant": 24,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 993,
+      "num_relevant": 24,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 993,
+      "num_relevant": 24,
+      "ndcg": 0.2240055615151755,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 993,
+      "num_relevant": 24,
+      "ndcg": 0.29727159644205703,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 993,
+      "num_relevant": 24,
+      "ndcg": 0.20829366581033176,
+      "mrr": 0.5,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 993,
+      "num_relevant": 24,
+      "ndcg": 0.21726071285222984,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1004,
+      "num_relevant": 5,
+      "ndcg": 0.5087403079104241,
+      "mrr": 1.0,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1004,
+      "num_relevant": 5,
+      "ndcg": 0.5531464700081437,
+      "mrr": 1.0,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1004,
+      "num_relevant": 5,
+      "ndcg": 0.33916020527361607,
+      "mrr": 1.0,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1004,
+      "num_relevant": 5,
+      "ndcg": 0.33916020527361607,
+      "mrr": 1.0,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1004,
+      "num_relevant": 5,
+      "ndcg": 0.4522136070314881,
+      "mrr": 1.0,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1004,
+      "num_relevant": 5,
+      "ndcg": 0.4522136070314881,
+      "mrr": 1.0,
+      "recall": 0.4,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1039,
+      "num_relevant": 4,
+      "ndcg": 0.13012668333070057,
+      "mrr": 0.14285714285714285,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1039,
+      "num_relevant": 4,
+      "ndcg": 0.19519002499605084,
+      "mrr": 0.3333333333333333,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1039,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1039,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1039,
+      "num_relevant": 4,
+      "ndcg": 0.24630238874072996,
+      "mrr": 0.5,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1039,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1067,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1067,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1067,
+      "num_relevant": 3,
+      "ndcg": 0.20210734650054762,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1067,
+      "num_relevant": 3,
+      "ndcg": 0.23463936301137825,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1067,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1067,
+      "num_relevant": 3,
+      "ndcg": 0.4692787260227565,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1082,
+      "num_relevant": 5,
+      "ndcg": 0.43403279885966334,
+      "mrr": 0.5,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1082,
+      "num_relevant": 5,
+      "ndcg": 0.3988244659805068,
+      "mrr": 0.3333333333333333,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1082,
+      "num_relevant": 5,
+      "ndcg": 0.30078518014914984,
+      "mrr": 0.3333333333333333,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1082,
+      "num_relevant": 5,
+      "ndcg": 0.41774584760242617,
+      "mrr": 0.3333333333333333,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1082,
+      "num_relevant": 5,
+      "ndcg": 0.30078518014914984,
+      "mrr": 0.3333333333333333,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1082,
+      "num_relevant": 5,
+      "ndcg": 0.30078518014914984,
+      "mrr": 0.3333333333333333,
+      "recall": 0.8,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1124,
+      "num_relevant": 6,
+      "ndcg": 0.45001122745285227,
+      "mrr": 0.5,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1124,
+      "num_relevant": 6,
+      "ndcg": 0.5600175529401202,
+      "mrr": 0.5,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1124,
+      "num_relevant": 6,
+      "ndcg": 0.671699100259999,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1124,
+      "num_relevant": 6,
+      "ndcg": 0.671699100259999,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1124,
+      "num_relevant": 6,
+      "ndcg": 0.5600175529401202,
+      "mrr": 0.5,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1124,
+      "num_relevant": 6,
+      "ndcg": 0.5842273861585908,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1133,
+      "num_relevant": 10,
+      "ndcg": 0.2984900352767555,
+      "mrr": 1.0,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1133,
+      "num_relevant": 10,
+      "ndcg": 0.2984900352767555,
+      "mrr": 1.0,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1133,
+      "num_relevant": 10,
+      "ndcg": 0.09478836436955078,
+      "mrr": 0.25,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1133,
+      "num_relevant": 10,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1133,
+      "num_relevant": 10,
+      "ndcg": 0.20511666732794356,
+      "mrr": 0.5,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1133,
+      "num_relevant": 10,
+      "ndcg": 0.20511666732794356,
+      "mrr": 0.5,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1136,
+      "num_relevant": 7,
+      "ndcg": 0.5666867828578932,
+      "mrr": 1.0,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1136,
+      "num_relevant": 7,
+      "ndcg": 0.5306972923267992,
+      "mrr": 1.0,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1136,
+      "num_relevant": 7,
+      "ndcg": 0.3226323993355606,
+      "mrr": 0.25,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1136,
+      "num_relevant": 7,
+      "ndcg": 0.3226323993355606,
+      "mrr": 0.25,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1136,
+      "num_relevant": 7,
+      "ndcg": 0.49959580689988364,
+      "mrr": 1.0,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1136,
+      "num_relevant": 7,
+      "ndcg": 0.49959580689988364,
+      "mrr": 1.0,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1180,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1180,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1180,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1180,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1180,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1180,
+      "num_relevant": 4,
+      "ndcg": 0.11751610475642714,
+      "mrr": 0.1111111111111111,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1219,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1219,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1219,
+      "num_relevant": 4,
+      "ndcg": 0.13905617951077562,
+      "mrr": 0.16666666666666666,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1219,
+      "num_relevant": 4,
+      "ndcg": 0.15101961822780524,
+      "mrr": 0.2,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1219,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1219,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1237,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1237,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1237,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1237,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1237,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1237,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.16666666666666666,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1243,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1243,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1243,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1243,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1243,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1243,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1250,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1250,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1250,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1250,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1250,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1250,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1268,
+      "num_relevant": 12,
+      "ndcg": 0.49828993591603105,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1268,
+      "num_relevant": 12,
+      "ndcg": 0.4074153667635756,
+      "mrr": 0.5,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1268,
+      "num_relevant": 12,
+      "ndcg": 0.19930623359011798,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1268,
+      "num_relevant": 12,
+      "ndcg": 0.19930623359011798,
+      "mrr": 0.125,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1268,
+      "num_relevant": 12,
+      "ndcg": 0.2646202227274383,
+      "mrr": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1268,
+      "num_relevant": 12,
+      "ndcg": 0.24355227021012346,
+      "mrr": 0.25,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1310,
+      "num_relevant": 15,
+      "ndcg": 0.07839826897867533,
+      "mrr": 0.16666666666666666,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1310,
+      "num_relevant": 15,
+      "ndcg": 0.08514311764162098,
+      "mrr": 0.2,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1310,
+      "num_relevant": 15,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1310,
+      "num_relevant": 15,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1310,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1310,
+      "num_relevant": 15,
+      "ndcg": 0.11004588314904007,
+      "mrr": 0.3333333333333333,
+      "recall": 0.06666666666666667,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1314,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1314,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1314,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1314,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1314,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1314,
+      "num_relevant": 4,
+      "ndcg": 0.3903800499921017,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1327,
+      "num_relevant": 7,
+      "ndcg": 0.26014148548235916,
+      "mrr": 0.5,
+      "recall": 0.42857142857142855,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1327,
+      "num_relevant": 7,
+      "ndcg": 0.265053101293003,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1327,
+      "num_relevant": 7,
+      "ndcg": 0.265053101293003,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1327,
+      "num_relevant": 7,
+      "ndcg": 0.25288473642100684,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1327,
+      "num_relevant": 7,
+      "ndcg": 0.2797643380184693,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1327,
+      "num_relevant": 7,
+      "ndcg": 0.2797643380184693,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1333,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.09090909090909091,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1333,
+      "num_relevant": 22,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.09090909090909091,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1333,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.045454545454545456,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1333,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.045454545454545456,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1333,
+      "num_relevant": 22,
+      "ndcg": 0.07839826897867533,
+      "mrr": 0.16666666666666666,
+      "recall": 0.045454545454545456,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1333,
+      "num_relevant": 22,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.045454545454545456,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1336,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.08333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1336,
+      "num_relevant": 12,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.08333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1336,
+      "num_relevant": 12,
+      "ndcg": 0.22009176629808014,
+      "mrr": 1.0,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1336,
+      "num_relevant": 12,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1336,
+      "num_relevant": 12,
+      "ndcg": 0.07336392209936005,
+      "mrr": 0.14285714285714285,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1336,
+      "num_relevant": 12,
+      "ndcg": 0.07839826897867533,
+      "mrr": 0.16666666666666666,
+      "recall": 0.08333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1342,
+      "num_relevant": 3,
+      "ndcg": 0.6713860725233042,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1342,
+      "num_relevant": 3,
+      "ndcg": 0.6364391809889588,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1342,
+      "num_relevant": 3,
+      "ndcg": 0.35014830198348024,
+      "mrr": 0.25,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1342,
+      "num_relevant": 3,
+      "ndcg": 0.35853358850813316,
+      "mrr": 0.25,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1342,
+      "num_relevant": 3,
+      "ndcg": 0.625704968030342,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1342,
+      "num_relevant": 3,
+      "ndcg": 0.625704968030342,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1351,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1351,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1351,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1351,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1351,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1351,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1385,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1385,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1385,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1385,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1385,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1385,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1390,
+      "num_relevant": 22,
+      "ndcg": 0.1396181455537491,
+      "mrr": 0.14285714285714285,
+      "recall": 0.09090909090909091,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1390,
+      "num_relevant": 22,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.045454545454545456,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1390,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1390,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1390,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.045454545454545456,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1390,
+      "num_relevant": 22,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.045454545454545456,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1397,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.14285714285714285,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1397,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.14285714285714285,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1397,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.14285714285714285,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1397,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.14285714285714285,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1397,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1397,
+      "num_relevant": 7,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.14285714285714285,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1407,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1407,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1407,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1407,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1407,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1407,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1431,
+      "num_relevant": 8,
+      "ndcg": 0.1089364926177559,
+      "mrr": 0.25,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1431,
+      "num_relevant": 8,
+      "ndcg": 0.1089364926177559,
+      "mrr": 0.25,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1431,
+      "num_relevant": 8,
+      "ndcg": 0.1089364926177559,
+      "mrr": 0.25,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1431,
+      "num_relevant": 8,
+      "ndcg": 0.1089364926177559,
+      "mrr": 0.25,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1431,
+      "num_relevant": 8,
+      "ndcg": 0.1089364926177559,
+      "mrr": 0.25,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1431,
+      "num_relevant": 8,
+      "ndcg": 0.1089364926177559,
+      "mrr": 0.25,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1470,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1470,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1470,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1470,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1470,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1470,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1479,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1479,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1479,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1479,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1479,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1479,
+      "num_relevant": 11,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1481,
+      "num_relevant": 3,
+      "ndcg": 0.6653497124326152,
+      "mrr": 0.5,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1481,
+      "num_relevant": 3,
+      "ndcg": 0.5508095940041027,
+      "mrr": 0.25,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1481,
+      "num_relevant": 3,
+      "ndcg": 0.4998005613679622,
+      "mrr": 0.25,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1481,
+      "num_relevant": 3,
+      "ndcg": 0.5430667908374096,
+      "mrr": 0.3333333333333333,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1481,
+      "num_relevant": 3,
+      "ndcg": 0.5508095940041027,
+      "mrr": 0.25,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1481,
+      "num_relevant": 3,
+      "ndcg": 0.5508095940041027,
+      "mrr": 0.25,
+      "recall": 1.0,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1512,
+      "num_relevant": 8,
+      "ndcg": 0.37941405415148566,
+      "mrr": 1.0,
+      "recall": 0.25,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1512,
+      "num_relevant": 8,
+      "ndcg": 0.42735694567591054,
+      "mrr": 1.0,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1512,
+      "num_relevant": 8,
+      "ndcg": 0.49684601414843915,
+      "mrr": 1.0,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1512,
+      "num_relevant": 8,
+      "ndcg": 0.4923263184550016,
+      "mrr": 1.0,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1512,
+      "num_relevant": 8,
+      "ndcg": 0.5103833745277139,
+      "mrr": 1.0,
+      "recall": 0.375,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1512,
+      "num_relevant": 8,
+      "ndcg": 0.5103833745277139,
+      "mrr": 1.0,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1514,
+      "num_relevant": 11,
+      "ndcg": 0.4943572357534483,
+      "mrr": 1.0,
+      "recall": 0.5454545454545454,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1514,
+      "num_relevant": 11,
+      "ndcg": 0.4943572357534483,
+      "mrr": 1.0,
+      "recall": 0.5454545454545454,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1514,
+      "num_relevant": 11,
+      "ndcg": 0.31598177738436345,
+      "mrr": 0.25,
+      "recall": 0.36363636363636365,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1514,
+      "num_relevant": 11,
+      "ndcg": 0.35266373843404347,
+      "mrr": 0.3333333333333333,
+      "recall": 0.36363636363636365,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1514,
+      "num_relevant": 11,
+      "ndcg": 0.3921578479840863,
+      "mrr": 0.5,
+      "recall": 0.5454545454545454,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1514,
+      "num_relevant": 11,
+      "ndcg": 0.3921578479840863,
+      "mrr": 0.5,
+      "recall": 0.45454545454545453,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1529,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1529,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.3333333333333333,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1529,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1529,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1529,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1529,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1566,
+      "num_relevant": 4,
+      "ndcg": 0.3638184934971571,
+      "mrr": 0.5,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1566,
+      "num_relevant": 4,
+      "ndcg": 0.4982037096004408,
+      "mrr": 0.5,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1566,
+      "num_relevant": 4,
+      "ndcg": 0.5294362295028773,
+      "mrr": 1.0,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1566,
+      "num_relevant": 4,
+      "ndcg": 0.5294362295028773,
+      "mrr": 1.0,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1566,
+      "num_relevant": 4,
+      "ndcg": 0.5294362295028773,
+      "mrr": 1.0,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1566,
+      "num_relevant": 4,
+      "ndcg": 0.5294362295028773,
+      "mrr": 1.0,
+      "recall": 0.75,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1609,
+      "num_relevant": 10,
+      "ndcg": 0.1427951440361373,
+      "mrr": 0.14285714285714285,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1609,
+      "num_relevant": 10,
+      "ndcg": 0.0636207881989517,
+      "mrr": 0.1,
+      "recall": 0.2,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1609,
+      "num_relevant": 10,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1609,
+      "num_relevant": 10,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1609,
+      "num_relevant": 10,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1609,
+      "num_relevant": 10,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1633,
+      "num_relevant": 6,
+      "ndcg": 0.11706259313796354,
+      "mrr": 0.2,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1633,
+      "num_relevant": 6,
+      "ndcg": 0.30260241349881345,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1633,
+      "num_relevant": 6,
+      "ndcg": 0.30260241349881345,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1633,
+      "num_relevant": 6,
+      "ndcg": 0.30260241349881345,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1633,
+      "num_relevant": 6,
+      "ndcg": 0.30260241349881345,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1633,
+      "num_relevant": 6,
+      "ndcg": 0.30260241349881345,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1661,
+      "num_relevant": 11,
+      "ndcg": 0.4170606134915054,
+      "mrr": 0.5,
+      "recall": 0.45454545454545453,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1661,
+      "num_relevant": 11,
+      "ndcg": 0.424926013816671,
+      "mrr": 1.0,
+      "recall": 0.45454545454545453,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1661,
+      "num_relevant": 11,
+      "ndcg": 0.510069131458292,
+      "mrr": 1.0,
+      "recall": 0.36363636363636365,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1661,
+      "num_relevant": 11,
+      "ndcg": 0.5321408435198608,
+      "mrr": 1.0,
+      "recall": 0.36363636363636365,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1661,
+      "num_relevant": 11,
+      "ndcg": 0.49828993591603105,
+      "mrr": 1.0,
+      "recall": 0.45454545454545453,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1661,
+      "num_relevant": 11,
+      "ndcg": 0.5033242827953464,
+      "mrr": 1.0,
+      "recall": 0.45454545454545453,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1675,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1675,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1675,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1675,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1675,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1675,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1687,
+      "num_relevant": 3,
+      "ndcg": 0.7039180890341348,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1687,
+      "num_relevant": 3,
+      "ndcg": 0.4981892574664129,
+      "mrr": 0.5,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1687,
+      "num_relevant": 3,
+      "ndcg": 0.13565197343244778,
+      "mrr": 0.1,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1687,
+      "num_relevant": 3,
+      "ndcg": 0.13565197343244778,
+      "mrr": 0.1,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1687,
+      "num_relevant": 3,
+      "ndcg": 0.23463936301137825,
+      "mrr": 0.3333333333333333,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1687,
+      "num_relevant": 3,
+      "ndcg": 0.1815417925373527,
+      "mrr": 0.2,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1747,
+      "num_relevant": 8,
+      "ndcg": 0.12647135138382856,
+      "mrr": 0.3333333333333333,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1747,
+      "num_relevant": 8,
+      "ndcg": 0.12647135138382856,
+      "mrr": 0.3333333333333333,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1747,
+      "num_relevant": 8,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.125,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1747,
+      "num_relevant": 8,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.125,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1747,
+      "num_relevant": 8,
+      "ndcg": 0.1595890771248963,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1747,
+      "num_relevant": 8,
+      "ndcg": 0.1595890771248963,
+      "mrr": 0.5,
+      "recall": 0.125,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1748,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1748,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1748,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1748,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1748,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1748,
+      "num_relevant": 3,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1754,
+      "num_relevant": 4,
+      "ndcg": 0.16812753627111748,
+      "mrr": 0.25,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1754,
+      "num_relevant": 4,
+      "ndcg": 0.16812753627111748,
+      "mrr": 0.25,
+      "recall": 0.5,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1754,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1754,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1754,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1754,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.25,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1848,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1848,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1848,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1848,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1848,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1848,
+      "num_relevant": 4,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1866,
+      "num_relevant": 13,
+      "ndcg": 0.1388624438735545,
+      "mrr": 0.5,
+      "recall": 0.07692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1866,
+      "num_relevant": 13,
+      "ndcg": 0.09478836436955078,
+      "mrr": 0.25,
+      "recall": 0.07692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1866,
+      "num_relevant": 13,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1866,
+      "num_relevant": 13,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1866,
+      "num_relevant": 13,
+      "ndcg": 0.08514311764162098,
+      "mrr": 0.2,
+      "recall": 0.07692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1866,
+      "num_relevant": 13,
+      "ndcg": 0.06943122193677725,
+      "mrr": 0.125,
+      "recall": 0.07692307692307693,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1918,
+      "num_relevant": 24,
+      "ndcg": 0.2758471541718662,
+      "mrr": 0.5,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1918,
+      "num_relevant": 24,
+      "ndcg": 0.4341754806679218,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1918,
+      "num_relevant": 24,
+      "ndcg": 0.3597099118518292,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1918,
+      "num_relevant": 24,
+      "ndcg": 0.3597099118518292,
+      "mrr": 1.0,
+      "recall": 0.16666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1918,
+      "num_relevant": 24,
+      "ndcg": 0.3597099118518292,
+      "mrr": 1.0,
+      "recall": 0.20833333333333334,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1918,
+      "num_relevant": 24,
+      "ndcg": 0.41939799988819815,
+      "mrr": 1.0,
+      "recall": 0.20833333333333334,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1967,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1967,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1967,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1967,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1967,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1967,
+      "num_relevant": 6,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.0,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 1980,
+      "num_relevant": 21,
+      "ndcg": 0.4721567066247473,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 1980,
+      "num_relevant": 21,
+      "ndcg": 0.5271064966405455,
+      "mrr": 1.0,
+      "recall": 0.3333333333333333,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 1980,
+      "num_relevant": 21,
+      "ndcg": 0.2832325164972662,
+      "mrr": 0.3333333333333333,
+      "recall": 0.23809523809523808,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 1980,
+      "num_relevant": 21,
+      "ndcg": 0.30701473034246535,
+      "mrr": 0.5,
+      "recall": 0.23809523809523808,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 1980,
+      "num_relevant": 21,
+      "ndcg": 0.43545584062957976,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 1980,
+      "num_relevant": 21,
+      "ndcg": 0.39673781793804713,
+      "mrr": 0.5,
+      "recall": 0.2857142857142857,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 2022,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.2,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 2022,
+      "num_relevant": 5,
+      "ndcg": 0.0,
+      "mrr": 0.0,
+      "recall": 0.4,
+      "hit": 0.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 2022,
+      "num_relevant": 5,
+      "ndcg": 0.360054614577234,
+      "mrr": 0.5,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 2022,
+      "num_relevant": 5,
+      "ndcg": 0.3835663673713356,
+      "mrr": 0.5,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 2022,
+      "num_relevant": 5,
+      "ndcg": 0.13120507751234178,
+      "mrr": 0.2,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 2022,
+      "num_relevant": 5,
+      "ndcg": 0.23819820987960552,
+      "mrr": 0.2,
+      "recall": 0.6,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert",
+      "seed_paper_id": 2054,
+      "num_relevant": 3,
+      "ndcg": 0.7653606369886218,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "seed_paper_id": 2054,
+      "num_relevant": 3,
+      "ndcg": 0.7653606369886218,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf",
+      "seed_paper_id": 2054,
+      "num_relevant": 3,
+      "ndcg": 0.348702247503555,
+      "mrr": 0.2,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_metadata",
+      "seed_paper_id": 2054,
+      "num_relevant": 3,
+      "ndcg": 0.348702247503555,
+      "mrr": 0.2,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert",
+      "seed_paper_id": 2054,
+      "num_relevant": 3,
+      "ndcg": 0.7653606369886218,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "seed_paper_id": 2054,
+      "num_relevant": 3,
+      "ndcg": 0.7653606369886218,
+      "mrr": 1.0,
+      "recall": 0.6666666666666666,
+      "hit": 1.0
+    }
+  ]
+}

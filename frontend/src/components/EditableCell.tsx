@@ -137,7 +137,7 @@ export default function EditableCell({
       }}
       title={`Double-click to edit ${FIELD_LABELS[field]} (autosaves)`}
       aria-label={`Edit ${FIELD_LABELS[field]}`}
-      className={`group/cell inline-flex max-w-full items-center gap-1 text-left transition-colors ${
+      className={`group/cell inline-flex min-h-6 max-w-full items-center gap-1 py-0.5 text-left transition-colors ${
         status === "error" ? "text-rose-600" : ""
       } ${className}`}
     >

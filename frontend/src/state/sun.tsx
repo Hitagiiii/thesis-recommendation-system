@@ -30,22 +30,17 @@ import {
 import { useHunt } from "./hunt";
 import { useAchievements } from "./achievements";
 
-const SPECIES_KEY_CHEAT = "paperrec_knowledge_species";
-
-/** Each tree offers its own three cheat words. */
-function currentCheatSet(): { word: string; effect: string }[] {
-  try {
-    const id = window.localStorage.getItem(SPECIES_KEY_CHEAT);
-    if (id && CHEAT_SETS[id as TreeSpeciesId]) {
-      return CHEAT_SETS[id as TreeSpeciesId];
-    }
-  } catch {
-    // best-effort
-  }
-  return CHEAT_SETS.oak;
+/** Each tree offers its own five cheat words. Read them from the
+ *  planted species in the state, never from the legacy species key:
+ *  the two could disagree and unlock another tree's words. */
+function currentCheatSet(
+  species: TreeSpeciesId,
+): { word: string; effect: string }[] {
+  return CHEAT_SETS[species] ?? CHEAT_SETS.oak;
 }
 
 const STORAGE_KEY = "paperrec_sun";
+const LEGACY_SPECIES_KEY = "paperrec_knowledge_species";
 const SEEN_TIPS_KEY = "paperrec_tips_seen";
 
 /** TEMPORARY dev override: unlock My Library PRO without growing a
@@ -71,6 +66,7 @@ import {
   PROGRESS_LINES,
   SPECIES_STAGE_FERT,
   SPECIES_STAGE_LINES,
+  TREE_GROWTH_TARGET,
   TREE_SPECIES,
   treeHeightByFertilizer,
   treeStageIndex,
@@ -208,12 +204,18 @@ function readState(): SunState {
         ? value.filter((item) => typeof item === "string")
         : [];
 
-    const species = (
+    const legacySpecies = window.localStorage.getItem(
+      LEGACY_SPECIES_KEY,
+    );
+    const savedSpecies =
       parsed.species &&
       TREE_SPECIES.some((entry) => entry.id === parsed.species)
-    )
-      ? (parsed.species as TreeSpeciesId)
-      : DEFAULT_SPECIES;
+        ? parsed.species
+        : legacySpecies &&
+            TREE_SPECIES.some((entry) => entry.id === legacySpecies)
+          ? legacySpecies
+          : null;
+    const species = (savedSpecies ?? DEFAULT_SPECIES) as TreeSpeciesId;
 
     const fertilizer = Number(parsed.fertilizer) || 0;
     const savedBeds = (parsed as { gardenProgress?: Record<string, unknown> }).gardenProgress;
@@ -342,7 +344,7 @@ function treeHeight(
 /** Unlock every cheat whose milestone the tree has reached. */
 function unlockCheats(state: SunState): SunState {
   const height = treeHeight(state);
-  const set = currentCheatSet();
+  const set = currentCheatSet(state.species);
   const reached = set
     .filter((_, index) => height >= CHEAT_HEIGHTS[index])
     .map((milestone) => milestone.word);
@@ -498,7 +500,7 @@ export function SunProvider({ children }: { children: ReactNode }) {
   }, [found, unlocked]);
 
   const height = treeHeight(state);
-  const set = currentCheatSet();
+  const set = currentCheatSet(state.species);
 
   /* PRO unlock: any species' bed past its Young stage threshold —
      the temporary dev override forces it on for this run. */
@@ -637,7 +639,7 @@ export function SunProvider({ children }: { children: ReactNode }) {
 
   function testArmCharms(all: boolean) {
     setState((current) => {
-      const words = currentCheatSet().map((entry) => entry.word);
+      const words = currentCheatSet(current.species).map((entry) => entry.word);
 
       return {
         ...current,
@@ -651,22 +653,45 @@ export function SunProvider({ children }: { children: ReactNode }) {
   /* Wipe every tree's progress: fertilizer and growth spent —
      the wallet, skins, and achievements stay. */
   function resetTree() {
-    setState((current) => ({
-      ...current,
+    const next: SunState = {
+      ...state,
+      species: DEFAULT_SPECIES,
       fertilizer: 0,
+      fertilizerHold: 0,
       spent: 0,
       gardenProgress: emptyProgress(),
-    }));
+      /* The charms are earned by height, so a reset must relock them
+         and let their milestones announce again. */
+      cheats: [],
+      activeCheats: [],
+      announcedCheats: [],
+      gardenTips: 0,
+    };
+
+    /* The reset screen clears the skins and trivia stores beside
+       this state. Persist synchronously so a follow-up remount (for
+       example an HMR refresh) cannot read the old tree back. */
+    writeState(next);
+    setState(next);
   }
 
   /* Plant another species: the garden remembers each tree's own
      growth, so one tree can be a sapling while others are giants. */
   function plantSpecies(id: TreeSpeciesId) {
-    setState((current) => ({
-      ...current,
-      species: id,
-      fertilizer: current.gardenProgress[id] ?? 0,
-    }));
+    setState((current) => {
+      const allowed = new Set(
+        currentCheatSet(id).map((entry) => entry.word),
+      );
+
+      return unlockCheats({
+        ...current,
+        species: id,
+        fertilizer: current.gardenProgress[id] ?? 0,
+        activeCheats: current.activeCheats.filter((word) =>
+          allowed.has(word),
+        ),
+      });
+    });
   }
 
   function spendTokens(amount: number): boolean {
@@ -764,12 +789,29 @@ export function SunProvider({ children }: { children: ReactNode }) {
       };
     }
 
+    if (state.fertilizer >= TREE_GROWTH_TARGET) {
+      return {
+        ok: false,
+        text: "This tree is already ancient — plant another tree for the rest.",
+        unlocked: [],
+      };
+    }
+
+    /* Never spend packets past the Ancient stage: the old code kept
+       incrementing the bed into an invisible "world tree", so bought
+       fertilizer disappeared with no growth. Leave the surplus in the
+       hold for another species. */
+    const applied = Math.min(
+      count,
+      TREE_GROWTH_TARGET - state.fertilizer,
+    );
+
     const before = height;
     const after = treeHeightByFertilizer(
-      state.fertilizer + count,
+      state.fertilizer + applied,
       state.species,
     );
-    const set = currentCheatSet();
+    const set = currentCheatSet(state.species);
     const crossed = cheatsCrossed(before, after, CHEAT_HEIGHTS, set);
 
     /* A cheat is announced the first time its milestone is really
@@ -793,14 +835,14 @@ export function SunProvider({ children }: { children: ReactNode }) {
       /* A stage cleared speaks its own line... */
       const ferts = SPECIES_STAGE_FERT[state.species];
       const stageNow = ferts.filter((f) => f <= state.fertilizer).length - 1;
-      const stageAfter = ferts.filter((f) => f <= state.fertilizer + count).length - 1;
+      const stageAfter = ferts.filter((f) => f <= state.fertilizer + applied).length - 1;
       if (stageAfter > stageNow) {
         wisdom = SPECIES_STAGE_LINES[state.species][
           Math.min(stageAfter, SPECIES_STAGE_LINES[state.species].length - 1)
         ];
       } else {
         /* ...between stages, honest progress to the next one. */
-        const nextFert = ferts.find((f) => f > state.fertilizer + count);
+        const nextFert = ferts.find((f) => f > state.fertilizer + applied);
         if (nextFert !== undefined) {
           const gap = treeHeightByFertilizer(nextFert, state.species) - after;
           const line = PROGRESS_LINES[state.gardenTips % PROGRESS_LINES.length];
@@ -820,13 +862,13 @@ export function SunProvider({ children }: { children: ReactNode }) {
       const bed: Record<TreeSpeciesId, number> = {
         ...current.gardenProgress,
         [current.species]:
-          (current.gardenProgress[current.species] ?? 0) + count,
+          (current.gardenProgress[current.species] ?? 0) + applied,
       };
       const planted: SunState = {
         ...rollDay(current),
         gardenProgress: bed,
         fertilizer: bed[current.species],
-        fertilizerHold: current.fertilizerHold - count,
+        fertilizerHold: current.fertilizerHold - applied,
         gardenTips: fresh.length > 0 ? current.gardenTips : current.gardenTips + 1,
         announcedCheats: fresh.length > 0
           ? [
@@ -842,9 +884,12 @@ export function SunProvider({ children }: { children: ReactNode }) {
     return {
       ok: true,
       text:
-        `Fertilized with ${count} from your hold — ` +
-        `+${count * GROWTH_PER_FERTILIZER} growth — ` +
-        `${after} ft. ${wisdom}`,
+        `Fertilized with ${applied} from your hold — ` +
+        `+${applied * GROWTH_PER_FERTILIZER} growth — ` +
+        `${after} ft. ${wisdom}` +
+        (count > applied
+          ? ` ${count - applied} kept in the hold for another tree.`
+          : ""),
       unlocked: fresh.map((milestone) => milestone.word),
     };
   }
@@ -854,7 +899,11 @@ export function SunProvider({ children }: { children: ReactNode }) {
     const normalized = word.trim().toLowerCase();
     if (!normalized) return { ok: false, text: "Type a cheat word." };
 
-    if (!state.cheats.includes(normalized)) {
+    const speciesWords = new Set(
+      currentCheatSet(state.species).map((entry) => entry.word),
+    );
+
+    if (!speciesWords.has(normalized) || !state.cheats.includes(normalized)) {
       return {
         ok: false,
         text: `The tree has not grown wise enough for "${normalized}" yet.`,
@@ -944,7 +993,7 @@ export function SunProvider({ children }: { children: ReactNode }) {
         proPurchased: state.proPurchased,
         purchasePro,
         nextMilestone,
-        cheatSet: currentCheatSet(),
+        cheatSet: currentCheatSet(state.species),
         cheats: state.cheats,
         activeCheats: state.activeCheats,
         purchaseFertilizer,

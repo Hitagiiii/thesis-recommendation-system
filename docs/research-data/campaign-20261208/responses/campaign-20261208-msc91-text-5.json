@@ -1,0 +1,943 @@
+{
+  "query": "consumer purchase intention brand experience social networks",
+  "seed_paper_id": null,
+  "top_k": 5,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 1892,
+          "title": "Exploring Relationship among Brand Experience Dimensions, Brand Evaluation and Brand Loyalty",
+          "year": 2016,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2167,
+          "title": "Brand Experience: What Is It? How Is It Measured? Does It Affect Loyalty?",
+          "year": 2009,
+          "score": 0.985715,
+          "components": {
+            "tfidf": 0.985715,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 145,
+          "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+          "year": 2020,
+          "score": 0.910874,
+          "components": {
+            "tfidf": 0.910874,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 140,
+          "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+          "year": 2019,
+          "score": 0.860277,
+          "components": {
+            "tfidf": 0.860277,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.857346,
+          "components": {
+            "tfidf": 0.857346,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 2106,
+          "title": "UNDERSTANDING CUSTOMER BRAND ENGAGEMENT WITH VIRTUAL SOCIAL COMMUNITIES: A COMPREHENSIVE MODEL OF DRIVERS, OUTCOMES AND MODERATORS",
+          "year": 2018,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1984,
+          "title": "Customer–brand engagement and Facebook fan-page “Like”-intention",
+          "year": 2017,
+          "score": 0.960744,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.960744,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 949,
+          "title": "Brand community: Drivers and outcomes",
+          "year": 2010,
+          "score": 0.957329,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.957329,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1265,
+          "title": "Consumers as “Integrators” of Marketing Communications",
+          "year": 2013,
+          "score": 0.95374,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.95374,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2399,
+          "title": "Consumer engagement with self-expressive brands: brand love and WOM outcomes",
+          "year": 2014,
+          "score": 0.94496,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.94496,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 2167,
+          "title": "Brand Experience: What Is It? How Is It Measured? Does It Affect Loyalty?",
+          "year": 2009,
+          "score": 0.927418,
+          "components": {
+            "tfidf": 0.492858,
+            "sbert": 0.43456,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1892,
+          "title": "Exploring Relationship among Brand Experience Dimensions, Brand Evaluation and Brand Loyalty",
+          "year": 2016,
+          "score": 0.923022,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.423022,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 145,
+          "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+          "year": 2020,
+          "score": 0.880871,
+          "components": {
+            "tfidf": 0.455437,
+            "sbert": 0.425434,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 140,
+          "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+          "year": 2019,
+          "score": 0.877563,
+          "components": {
+            "tfidf": 0.430139,
+            "sbert": 0.447424,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.837063,
+          "components": {
+            "tfidf": 0.428673,
+            "sbert": 0.40839,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 1892,
+          "title": "Exploring Relationship among Brand Experience Dimensions, Brand Evaluation and Brand Loyalty",
+          "year": 2016,
+          "score": 0.756477,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.089477
+          }
+        },
+        {
+          "paper_id": 2167,
+          "title": "Brand Experience: What Is It? How Is It Measured? Does It Affect Loyalty?",
+          "year": 2009,
+          "score": 0.72976,
+          "components": {
+            "tfidf": 0.657472,
+            "sbert": 0.0,
+            "metadata": 0.072288
+          }
+        },
+        {
+          "paper_id": 145,
+          "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+          "year": 2020,
+          "score": 0.684861,
+          "components": {
+            "tfidf": 0.607553,
+            "sbert": 0.0,
+            "metadata": 0.077308
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.652235,
+          "components": {
+            "tfidf": 0.57185,
+            "sbert": 0.0,
+            "metadata": 0.080385
+          }
+        },
+        {
+          "paper_id": 140,
+          "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+          "year": 2019,
+          "score": 0.651944,
+          "components": {
+            "tfidf": 0.573805,
+            "sbert": 0.0,
+            "metadata": 0.078139
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 2106,
+          "title": "UNDERSTANDING CUSTOMER BRAND ENGAGEMENT WITH VIRTUAL SOCIAL COMMUNITIES: A COMPREHENSIVE MODEL OF DRIVERS, OUTCOMES AND MODERATORS",
+          "year": 2018,
+          "score": 0.69997,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.03297
+          }
+        },
+        {
+          "paper_id": 1984,
+          "title": "Customer–brand engagement and Facebook fan-page “Like”-intention",
+          "year": 2017,
+          "score": 0.67903,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.640816,
+            "metadata": 0.038214
+          }
+        },
+        {
+          "paper_id": 140,
+          "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+          "year": 2019,
+          "score": 0.675003,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.596864,
+            "metadata": 0.078139
+          }
+        },
+        {
+          "paper_id": 2285,
+          "title": "Beyond the “Like” Button: The Impact of Mere Virtual Presence on Brand Evaluations and Purchase Intentions in Social Media Settings",
+          "year": 2012,
+          "score": 0.673572,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.626701,
+            "metadata": 0.046871
+          }
+        },
+        {
+          "paper_id": 949,
+          "title": "Brand community: Drivers and outcomes",
+          "year": 2010,
+          "score": 0.668029,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.638539,
+            "metadata": 0.02949
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 1892,
+          "title": "Exploring Relationship among Brand Experience Dimensions, Brand Evaluation and Brand Loyalty",
+          "year": 2016,
+          "score": 0.792158,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.338418,
+            "metadata": 0.05374
+          }
+        },
+        {
+          "paper_id": 2167,
+          "title": "Brand Experience: What Is It? How Is It Measured? Does It Affect Loyalty?",
+          "year": 2009,
+          "score": 0.78535,
+          "components": {
+            "tfidf": 0.394286,
+            "sbert": 0.347648,
+            "metadata": 0.043416
+          }
+        },
+        {
+          "paper_id": 145,
+          "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+          "year": 2020,
+          "score": 0.751128,
+          "components": {
+            "tfidf": 0.36435,
+            "sbert": 0.340347,
+            "metadata": 0.046431
+          }
+        },
+        {
+          "paper_id": 140,
+          "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+          "year": 2019,
+          "score": 0.748981,
+          "components": {
+            "tfidf": 0.344111,
+            "sbert": 0.357939,
+            "metadata": 0.04693
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.71793,
+          "components": {
+            "tfidf": 0.342938,
+            "sbert": 0.326712,
+            "metadata": 0.048279
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 140,
+      "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+      "year": 2019,
+      "votes": 5,
+      "avg_rank": 4.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 1892,
+      "title": "Exploring Relationship among Brand Experience Dimensions, Brand Evaluation and Brand Loyalty",
+      "year": 2016,
+      "votes": 4,
+      "avg_rank": 1.25,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 2167,
+      "title": "Brand Experience: What Is It? How Is It Measured? Does It Affect Loyalty?",
+      "year": 2009,
+      "votes": 4,
+      "avg_rank": 1.75,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 145,
+      "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+      "year": 2020,
+      "votes": 4,
+      "avg_rank": 3.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 422,
+      "title": "How fashion influencers contribute to consumers' purchase intention",
+      "year": 2020,
+      "votes": 4,
+      "avg_rank": 4.75,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 2106,
+      "title": "UNDERSTANDING CUSTOMER BRAND ENGAGEMENT WITH VIRTUAL SOCIAL COMMUNITIES: A COMPREHENSIVE MODEL OF DRIVERS, OUTCOMES AND MODERATORS",
+      "year": 2018,
+      "votes": 2,
+      "avg_rank": 1.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1984,
+      "title": "Customer–brand engagement and Facebook fan-page “Like”-intention",
+      "year": 2017,
+      "votes": 2,
+      "avg_rank": 2.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 949,
+      "title": "Brand community: Drivers and outcomes",
+      "year": 2010,
+      "votes": 2,
+      "avg_rank": 4.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 1265,
+      "title": "Consumers as “Integrators” of Marketing Communications",
+      "year": 2013,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 2285,
+      "title": "Beyond the “Like” Button: The Impact of Mere Virtual Presence on Brand Evaluations and Purchase Intentions in Social Media Settings",
+      "year": 2012,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 2399,
+      "title": "Consumer engagement with self-expressive brands: brand love and WOM outcomes",
+      "year": 2014,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 5,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 0.67
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.8
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 2.0
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 1.0
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert",
+    "metric": "independence_weighted_consensus",
+    "value": 0.6125,
+    "avg_consensus_rank": 3.0,
+    "margin": 0.0125,
+    "runner_up": "tfidf_sbert_metadata",
+    "decisive": false,
+    "contenders": [
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "shares": {
+      "tfidf": 0.5091,
+      "sbert": 0.0818,
+      "tfidf_sbert": 0.6125,
+      "tfidf_metadata": 0.5158,
+      "sbert_metadata": 0.2632,
+      "tfidf_sbert_metadata": 0.6
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 165,
+  "judgement": null,
+  "differences": {
+    "n_pipelines": 6,
+    "union": 11,
+    "shared_by_all": 0,
+    "contested_count": 11,
+    "contested": [
+      {
+        "paper_id": 949,
+        "title": "Brand community: Drivers and outcomes",
+        "year": 2010,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 3,
+          "sbert_metadata": 5
+        },
+        "spread": 2,
+        "mean_rank": 4.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1892,
+        "title": "Exploring Relationship among Brand Experience Dimensions, Brand Evaluation and Brand Loyalty",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 1,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 1,
+        "mean_rank": 1.25,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 2167,
+        "title": "Brand Experience: What Is It? How Is It Measured? Does It Affect Loyalty?",
+        "year": 2009,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 2,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 2,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 1,
+        "mean_rank": 1.75,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 422,
+        "title": "How fashion influencers contribute to consumers' purchase intention",
+        "year": 2020,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 5,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 4,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 1,
+        "mean_rank": 4.75,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 2106,
+        "title": "UNDERSTANDING CUSTOMER BRAND ENGAGEMENT WITH VIRTUAL SOCIAL COMMUNITIES: A COMPREHENSIVE MODEL OF DRIVERS, OUTCOMES AND MODERATORS",
+        "year": 2018,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 1,
+          "sbert_metadata": 1
+        },
+        "spread": 0,
+        "mean_rank": 1.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1984,
+        "title": "Customer–brand engagement and Facebook fan-page “Like”-intention",
+        "year": 2017,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 2,
+          "sbert_metadata": 2
+        },
+        "spread": 0,
+        "mean_rank": 2.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 145,
+        "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+        "year": 2020,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 3,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 0,
+        "mean_rank": 3.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 140,
+        "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+        "year": 2019,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 4,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 5,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 2,
+        "mean_rank": 4.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      }
+    ],
+    "unanimous": [],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 2,
+        "unique": [
+          {
+            "paper_id": 1265,
+            "title": "Consumers as “Integrators” of Marketing Communications",
+            "year": 2013,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 2399,
+            "title": "Consumer engagement with self-expressive brands: brand love and WOM outcomes",
+            "year": 2014,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.5189,
+          "sbert": 0.4811,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.8856,
+          "sbert": 0.0,
+          "metadata": 0.1144
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 2285,
+            "title": "Beyond the “Like” Button: The Impact of Mere Virtual Presence on Brand Evaluations and Purchase Intentions in Social Media Settings",
+            "year": 2012,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.9335,
+          "metadata": 0.0665
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4863,
+          "sbert": 0.4508,
+          "metadata": 0.0629
+        },
+        "dominant": "tfidf"
+      }
+    ]
+  }
+}

@@ -84,7 +84,7 @@ Rebuild the index without S-BERT, ship no torch.
 ### Recommendation
 
 **Option A first, then evaluate B.** A is a few hours of work and produces
-something that demonstrably runs; if its bundle behaviour with torch turns
+something that demonstrably runs; if its bundle behavior with torch turns
 out to be bad, B is the fallback. C should only be taken if the size is the
 binding constraint, and it is a thesis-scope decision, not a build one.
 
@@ -183,7 +183,7 @@ reports `0 valid identities found`. So the output will be an **unsigned**
   `xattr -dr com.apple.quarantine /Applications/Re-Search.app`.
 - This is fine for a thesis demo on your own machine and for sharing with a
   supervisor, but it is not distributable to anyone else without an Apple
-  Developer account (free tier is enough, but it needs enrolment and a
+  Developer account (free tier is enough, but it needs enrollment and a
   notarisation round-trip).
 - Decide: demo-only unsigned, or enrol in Apple Developer and notarise.
 
@@ -206,7 +206,7 @@ reports `0 valid identities found`. So the output will be an **unsigned**
 | 2 — move state to Application Support | 2–3 h | medium (touches persistence) |
 | 3 — Electron shell | 3–4 h | medium (process lifecycle) |
 | 4 — bundle the backend | 3–5 h | medium–high (torch on macOS) |
-| 5 — sign and package | 1 h + enrolment | low, but blocked without an identity |
+| 5 — sign and package | 1 h + enrollment | low, but blocked without an identity |
 | 6 — verify | 1–2 h | low |
 
 Roughly two working days for Option A, with the PyInstaller fallback adding
@@ -220,7 +220,7 @@ most of a day if it is needed.
    If you want it materially smaller, that is Option C and it changes the
    product, not just the build.
 2. **Unsigned or signed?** Unsigned is fine for a demo on your own machine.
-   Distribution to other machines needs Apple Developer enrolment.
+   Distribution to other machines needs Apple Developer enrollment.
 3. **Which signal set ships?** Only matters if you go with Option C.
 4. **Where should the app live?** I have assumed
    `~/Library/Application Support/Re-Search/`. Say if you want it elsewhere.

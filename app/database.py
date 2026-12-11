@@ -144,6 +144,9 @@ def backfill_authors() -> int:
 # (create_all never alters an existing table). SQLite supports ADD COLUMN;
 # each default is what an already-stored row should read as.
 _ADDED_COLUMNS = {
+    "papers": [
+        ("application_domain", "VARCHAR(100)"),
+    ],
     "battle_runs": [
         ("margin", "FLOAT"),
         ("decisive", "BOOLEAN"),

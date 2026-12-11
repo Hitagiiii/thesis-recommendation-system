@@ -85,22 +85,6 @@ const TREE_SPECIES_CARDS: {
   { id: "rosevine", label: "Rose supervine" },
 ];
 
-const SPECIES_KEY = "paperrec_knowledge_species";
-
-function readSpecies(): TreeSpeciesId {
-  try {
-    const raw = window.localStorage.getItem(SPECIES_KEY);
-    if (raw && TREE_SPECIES_CARDS.some((entry) => entry.id === raw)) {
-      return raw as TreeSpeciesId;
-    }
-  } catch {
-    // best-effort
-  }
-  return "oak";
-}
-
-
-
 function FertilizerIcon() {
   return (
     <svg viewBox="0 0 32 32" className="h-12 w-12 shrink-0" aria-hidden="true">
@@ -209,6 +193,7 @@ export default function SunShop({
     purchaseFertilizer,
     tokens,
     spendTokens,
+    species: sunSpecies,
     testTopUp,
     testZeroWallet,
     proOverride,
@@ -218,7 +203,7 @@ export default function SunShop({
   const { unlocked } = useAchievements();
 
   const [tips] = useState<number>(readSeenTipCount);
-  const [species] = useState<TreeSpeciesId>(readSpecies);
+  const species = plantedSpecies ?? sunSpecies;
   const ownedSkins = useOwnedSkins();
   /* Themed pop-ups: purchase summary, confirmations, notices. */
   const [purchase, setPurchase] = useState<{

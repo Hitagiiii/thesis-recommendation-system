@@ -15,16 +15,18 @@ cache for similarity work and refreshes one paper's cache on demand.
 Key scheme for citation sets (documented once, used everywhere):
 
     "local:<paper_id>"   the external work was matched to a local
-                         Paper through its DOI
+                         Paper through its DOI, directly or through
+                         another cached row for the same external id
     "<external_work_id>" the normalized OpenAlex id itself, e.g.
                          "W2741809807" (used when no local paper
-                         was matched, and always stored alongside
-                         the local key when one was)
+                         was matched)
 
-Because every matched row contributes BOTH keys, two local papers
-couple through "local:<id>" even when OpenAlex gives the same work
-two different ids across the two fetch payloads, while unmatched
-works still couple through the raw OpenAlex id. The "local:" prefix
+Each cached work contributes exactly ONE key. Two local papers couple
+through "local:<id>" even when OpenAlex gives the same work two
+different ids across the two fetch payloads, while unmatched works
+still couple through the raw OpenAlex id. One key per work keeps
+|R(a) ∩ R(b)| / min(|R(a)|, |R(b)|) the ordinary shared-reference
+ratio rather than counting a matched work twice. The "local:" prefix
 cannot collide with an OpenAlex id (those start with "W").
 """
 
@@ -371,13 +373,31 @@ def citation_maps(
     """
     Load the cached citation graph as two paper-id -> key-set maps.
 
-    Returns (references_by_paper, citers_by_paper). Keys follow the
-    module scheme: "local:<paper_id>" for DOI-matched works and the
-    normalized "W..." OpenAlex id otherwise -- both are present when
-    a row was matched, so either side of a couple can meet.
+    Returns (references_by_paper, citers_by_paper). Each work maps to
+    exactly one key: "local:<paper_id>" when it was matched to a local
+    paper (directly, or through another cached row for the same
+    external id), and the normalized "W..." OpenAlex id otherwise. A
+    matched work is never represented by both keys, so the shared-key
+    ratio counts each work once.
 
     paper_ids limits the rows loaded to that node set (None = all).
     """
+    # A row can be unmatched even when another cached row for the same
+    # external work resolved it. Canonicalizing through this map keeps
+    # one key per work while still coupling the matched representation.
+    external_to_local = {
+        external_id: matched_id
+        for external_id, matched_id in (
+            db.query(
+                PaperCitation.external_work_id,
+                PaperCitation.matched_paper_id,
+            )
+            .filter(PaperCitation.matched_paper_id.isnot(None))
+            .all()
+        )
+        if external_id
+    }
+
     if paper_ids is not None:
         wanted = set(paper_ids)
 
@@ -409,13 +429,19 @@ def citation_maps(
         else:
             continue
 
-        keys = bucket.setdefault(row.paper_id, set())
+        local_id = row.matched_paper_id
 
-        if row.external_work_id:
-            keys.add(row.external_work_id)
+        if local_id is None and row.external_work_id:
+            local_id = external_to_local.get(row.external_work_id)
 
-        if row.matched_paper_id is not None:
-            keys.add(f"local:{row.matched_paper_id}")
+        if local_id is not None:
+            key = f"local:{local_id}"
+        elif row.external_work_id:
+            key = row.external_work_id
+        else:
+            continue
+
+        bucket.setdefault(row.paper_id, set()).add(key)
 
     return references_by_paper, citers_by_paper
 

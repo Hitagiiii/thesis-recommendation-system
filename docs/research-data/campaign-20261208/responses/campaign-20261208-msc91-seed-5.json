@@ -1,0 +1,1124 @@
+{
+  "query": null,
+  "seed_paper_id": 130,
+  "top_k": 5,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 2082,
+          "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+          "year": 2018,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1923,
+          "title": "The Effects of Celebrity Endorsement on Customer’s Attitude toward Brand and Purchase Intention",
+          "year": 2016,
+          "score": 0.972955,
+          "components": {
+            "tfidf": 0.972955,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.91253,
+          "components": {
+            "tfidf": 0.91253,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1814,
+          "title": "The Hierarchical Influence of Personal Values on Attitudes Toward Food and Food Choices",
+          "year": 2016,
+          "score": 0.88046,
+          "components": {
+            "tfidf": 0.88046,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 929,
+          "title": "The effects of anticipatory emotions on service satisfaction and behavioral intention",
+          "year": 2014,
+          "score": 0.846908,
+          "components": {
+            "tfidf": 0.846908,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 1064,
+          "title": "The impact of social values on food‐related attitudes",
+          "year": 1995,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2019,
+          "title": "Do anticipated emotions influence behavioural intention and behaviour to consume filled chocolates?",
+          "year": 2017,
+          "score": 0.969734,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.969734,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 592,
+          "title": "On the relationships among brand experience, hedonic emotions, and brand equity",
+          "year": 2015,
+          "score": 0.957814,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.957814,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2015,
+          "title": "Effect of perceptual differences on consumer purchase intention of natural functional food",
+          "year": 2017,
+          "score": 0.9505,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.9505,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 943,
+          "title": "Subjective norms, attitudes and intentions of Finnish consumers in buying organic food",
+          "year": 2005,
+          "score": 0.949688,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.949688,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 2082,
+          "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+          "year": 2018,
+          "score": 0.969093,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.469093,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1923,
+          "title": "The Effects of Celebrity Endorsement on Customer’s Attitude toward Brand and Purchase Intention",
+          "year": 2016,
+          "score": 0.925278,
+          "components": {
+            "tfidf": 0.486477,
+            "sbert": 0.438801,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.92228,
+          "components": {
+            "tfidf": 0.456265,
+            "sbert": 0.466015,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1814,
+          "title": "The Hierarchical Influence of Personal Values on Attitudes Toward Food and Food Choices",
+          "year": 2016,
+          "score": 0.906172,
+          "components": {
+            "tfidf": 0.44023,
+            "sbert": 0.465942,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 929,
+          "title": "The effects of anticipatory emotions on service satisfaction and behavioral intention",
+          "year": 2014,
+          "score": 0.890597,
+          "components": {
+            "tfidf": 0.423454,
+            "sbert": 0.467143,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 2082,
+          "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+          "year": 2018,
+          "score": 0.777339,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.110339
+          }
+        },
+        {
+          "paper_id": 1923,
+          "title": "The Effects of Celebrity Endorsement on Customer’s Attitude toward Brand and Purchase Intention",
+          "year": 2016,
+          "score": 0.759595,
+          "components": {
+            "tfidf": 0.648961,
+            "sbert": 0.0,
+            "metadata": 0.110634
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.721663,
+          "components": {
+            "tfidf": 0.608658,
+            "sbert": 0.0,
+            "metadata": 0.113005
+          }
+        },
+        {
+          "paper_id": 1814,
+          "title": "The Hierarchical Influence of Personal Values on Attitudes Toward Food and Food Choices",
+          "year": 2016,
+          "score": 0.672731,
+          "components": {
+            "tfidf": 0.587267,
+            "sbert": 0.0,
+            "metadata": 0.085464
+          }
+        },
+        {
+          "paper_id": 929,
+          "title": "The effects of anticipatory emotions on service satisfaction and behavioral intention",
+          "year": 2014,
+          "score": 0.634322,
+          "components": {
+            "tfidf": 0.564888,
+            "sbert": 0.0,
+            "metadata": 0.069434
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 2082,
+          "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+          "year": 2018,
+          "score": 0.736109,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.62577,
+            "metadata": 0.110339
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.734669,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.621664,
+            "metadata": 0.113005
+          }
+        },
+        {
+          "paper_id": 2019,
+          "title": "Do anticipated emotions influence behavioural intention and behaviour to consume filled chocolates?",
+          "year": 2017,
+          "score": 0.727144,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.646812,
+            "metadata": 0.080331
+          }
+        },
+        {
+          "paper_id": 140,
+          "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+          "year": 2019,
+          "score": 0.714065,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.590209,
+            "metadata": 0.123856
+          }
+        },
+        {
+          "paper_id": 1064,
+          "title": "The impact of social values on food‐related attitudes",
+          "year": 1995,
+          "score": 0.713539,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.046539
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 2082,
+          "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+          "year": 2018,
+          "score": 0.841544,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.375274,
+            "metadata": 0.06627
+          }
+        },
+        {
+          "paper_id": 1923,
+          "title": "The Effects of Celebrity Endorsement on Customer’s Attitude toward Brand and Purchase Intention",
+          "year": 2016,
+          "score": 0.80667,
+          "components": {
+            "tfidf": 0.389182,
+            "sbert": 0.351041,
+            "metadata": 0.066447
+          }
+        },
+        {
+          "paper_id": 422,
+          "title": "How fashion influencers contribute to consumers' purchase intention",
+          "year": 2020,
+          "score": 0.805695,
+          "components": {
+            "tfidf": 0.365012,
+            "sbert": 0.372812,
+            "metadata": 0.067871
+          }
+        },
+        {
+          "paper_id": 1814,
+          "title": "The Hierarchical Influence of Personal Values on Attitudes Toward Food and Food Choices",
+          "year": 2016,
+          "score": 0.776267,
+          "components": {
+            "tfidf": 0.352184,
+            "sbert": 0.372753,
+            "metadata": 0.05133
+          }
+        },
+        {
+          "paper_id": 929,
+          "title": "The effects of anticipatory emotions on service satisfaction and behavioral intention",
+          "year": 2014,
+          "score": 0.75418,
+          "components": {
+            "tfidf": 0.338763,
+            "sbert": 0.373714,
+            "metadata": 0.041702
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 2082,
+      "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+      "year": 2018,
+      "votes": 5,
+      "avg_rank": 1.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 422,
+      "title": "How fashion influencers contribute to consumers' purchase intention",
+      "year": 2020,
+      "votes": 5,
+      "avg_rank": 2.8,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 1923,
+      "title": "The Effects of Celebrity Endorsement on Customer’s Attitude toward Brand and Purchase Intention",
+      "year": 2016,
+      "votes": 4,
+      "avg_rank": 2.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 1814,
+      "title": "The Hierarchical Influence of Personal Values on Attitudes Toward Food and Food Choices",
+      "year": 2016,
+      "votes": 4,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 929,
+      "title": "The effects of anticipatory emotions on service satisfaction and behavioral intention",
+      "year": 2014,
+      "votes": 4,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 2019,
+      "title": "Do anticipated emotions influence behavioural intention and behaviour to consume filled chocolates?",
+      "year": 2017,
+      "votes": 2,
+      "avg_rank": 2.5,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 1064,
+      "title": "The impact of social values on food‐related attitudes",
+      "year": 1995,
+      "votes": 2,
+      "avg_rank": 3.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 592,
+      "title": "On the relationships among brand experience, hedonic emotions, and brand equity",
+      "year": 2015,
+      "votes": 1,
+      "avg_rank": 3.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 140,
+      "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+      "year": 2019,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 2015,
+      "title": "Effect of perceptual differences on consumer purchase intention of natural functional food",
+      "year": 2017,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 943,
+      "title": "Subjective norms, attitudes and intentions of Finnish consumers in buying organic food",
+      "year": 2005,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 2.5
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 0.5
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert",
+    "metric": "independence_weighted_consensus",
+    "value": 0.6625,
+    "avg_consensus_rank": 3.0,
+    "margin": 0.0339,
+    "runner_up": "tfidf_sbert_metadata",
+    "decisive": true,
+    "contenders": [
+      "tfidf_sbert"
+    ],
+    "shares": {
+      "tfidf": 0.5636,
+      "sbert": 0.0545,
+      "tfidf_sbert": 0.6625,
+      "tfidf_metadata": 0.5579,
+      "sbert_metadata": 0.4,
+      "tfidf_sbert_metadata": 0.6286
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 168,
+  "judgement": {
+    "basis": "references",
+    "k": 5,
+    "n_relevant": 51,
+    "relevance": {
+      "492": 2.0,
+      "271": 2.0,
+      "592": 2.0,
+      "645": 2.0,
+      "686": 2.0,
+      "713": 2.0,
+      "717": 2.0,
+      "203": 2.0,
+      "744": 2.0,
+      "770": 2.0,
+      "819": 2.0,
+      "823": 2.0,
+      "858": 2.0,
+      "892": 2.0,
+      "891": 2.0,
+      "929": 2.0,
+      "922": 2.0,
+      "1060": 2.0,
+      "1064": 2.0,
+      "200": 2.0,
+      "1178": 2.0,
+      "1180": 2.0,
+      "1227": 2.0,
+      "201": 2.0,
+      "1280": 2.0,
+      "1321": 2.0,
+      "1324": 2.0,
+      "1529": 2.0,
+      "1521": 2.0,
+      "1516": 2.0,
+      "1508": 2.0,
+      "1515": 2.0,
+      "1546": 2.0,
+      "1601": 2.0,
+      "1645": 2.0,
+      "1772": 2.0,
+      "1814": 2.0,
+      "357": 2.0,
+      "1863": 2.0,
+      "1901": 2.0,
+      "1965": 2.0,
+      "1946": 2.0,
+      "1964": 2.0,
+      "2025": 2.0,
+      "2015": 2.0,
+      "2019": 2.0,
+      "2022": 2.0,
+      "2086": 2.0,
+      "2082": 2.0,
+      "2114": 2.0,
+      "2303": 2.0
+    },
+    "scores": {
+      "tfidf": {
+        "ndcg": 0.6164336326286644,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.058823529411764705,
+        "relevant_ids": [
+          2082,
+          1814,
+          929
+        ],
+        "returned": 5
+      },
+      "sbert": {
+        "ndcg": 0.8687949224876581,
+        "hits": 4,
+        "hit": 1.0,
+        "precision": 0.8,
+        "mrr": 1.0,
+        "recall": 0.0784313725490196,
+        "relevant_ids": [
+          1064,
+          2019,
+          592,
+          2015
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert": {
+        "ndcg": 0.6164336326286644,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.058823529411764705,
+        "relevant_ids": [
+          2082,
+          1814,
+          929
+        ],
+        "returned": 5
+      },
+      "tfidf_metadata": {
+        "ndcg": 0.6164336326286644,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.058823529411764705,
+        "relevant_ids": [
+          2082,
+          1814,
+          929
+        ],
+        "returned": 5
+      },
+      "sbert_metadata": {
+        "ndcg": 0.6399453854227659,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.058823529411764705,
+        "relevant_ids": [
+          2082,
+          2019,
+          1064
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert_metadata": {
+        "ndcg": 0.6164336326286644,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.058823529411764705,
+        "relevant_ids": [
+          2082,
+          1814,
+          929
+        ],
+        "returned": 5
+      }
+    },
+    "ranking": [
+      "sbert",
+      "sbert_metadata",
+      "tfidf",
+      "tfidf_metadata",
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "leaders": [
+      "sbert"
+    ],
+    "leader": "sbert",
+    "margin": 0.2288495370648922,
+    "separated": true,
+    "nothing_relevant_found": false
+  },
+  "differences": {
+    "n_pipelines": 6,
+    "union": 11,
+    "shared_by_all": 0,
+    "contested_count": 11,
+    "contested": [
+      {
+        "paper_id": 1064,
+        "title": "The impact of social values on food‐related attitudes",
+        "year": 1995,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 1,
+          "sbert_metadata": 5
+        },
+        "spread": 4,
+        "mean_rank": 3.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2019,
+        "title": "Do anticipated emotions influence behavioural intention and behaviour to consume filled chocolates?",
+        "year": 2017,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 2,
+          "sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 2.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1923,
+        "title": "The Effects of Celebrity Endorsement on Customer’s Attitude toward Brand and Purchase Intention",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 2,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 2,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 0,
+        "mean_rank": 2.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1814,
+        "title": "The Hierarchical Influence of Personal Values on Attitudes Toward Food and Food Choices",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 4,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 4,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 0,
+        "mean_rank": 4.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 929,
+        "title": "The effects of anticipatory emotions on service satisfaction and behavioral intention",
+        "year": 2014,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 5,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 5,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 422,
+        "title": "How fashion influencers contribute to consumers' purchase intention",
+        "year": 2020,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 3,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 2.8,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2082,
+        "title": "Factors influencing Iranian consumers’ attitudes toward fast-food consumption",
+        "year": 2018,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 1,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 1,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 0,
+        "mean_rank": 1.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 592,
+        "title": "On the relationships among brand experience, hedonic emotions, and brand equity",
+        "year": 2015,
+        "in": [
+          "sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 3
+        },
+        "spread": 0,
+        "mean_rank": 3.0,
+        "drivers": {
+          "sbert": "sbert"
+        }
+      }
+    ],
+    "unanimous": [],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 3,
+        "unique": [
+          {
+            "paper_id": 592,
+            "title": "On the relationships among brand experience, hedonic emotions, and brand equity",
+            "year": 2015,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 3
+            },
+            "spread": 0,
+            "mean_rank": 3.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 2015,
+            "title": "Effect of perceptual differences on consumer purchase intention of natural functional food",
+            "year": 2017,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 943,
+            "title": "Subjective norms, attitudes and intentions of Finnish consumers in buying organic food",
+            "year": 2005,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4999,
+          "sbert": 0.5001,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.8629,
+          "sbert": 0.0,
+          "metadata": 0.1371
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 140,
+            "title": "the Effect of Social Media Influencer on Brand Image, Self-Concept, and Purchase Intention",
+            "year": 2019,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8692,
+          "metadata": 0.1308
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4631,
+          "sbert": 0.4632,
+          "metadata": 0.0737
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

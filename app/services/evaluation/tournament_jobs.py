@@ -229,7 +229,7 @@ def _settings_of(run: TournamentRun) -> dict | None:
     """The settings needed to re-run the statistics: the saved ones, or --
     for runs made before settings were saved -- rebuilt from the run's own
     stored result (which records the pipelines, metric, k, seed and
-    resamples it was analysed with)."""
+    resamples it was analyzed with)."""
 
     if run.settings_json:
         return json.loads(run.settings_json)

@@ -11,7 +11,7 @@ import {
 } from "../theme";
 
 const FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /* ============================================================
    ACCENT PICKER
@@ -82,12 +82,12 @@ export default function AccentPicker() {
         aria-label="Theme color and mode"
         aria-expanded={open}
         aria-haspopup="true"
-        className={`font-pixelify flex h-9 items-center gap-2 rounded border-[3px] border-gray-900 bg-white px-2.5 text-sm font-bold text-gray-900 hover:bg-accentSoft ${FOCUS}`}
+        className={`app-icon-button ${FOCUS}`}
       >
-        {mode === "dark" ? <Moon size={15} /> : <Palette size={15} />}
+        {mode === "dark" ? <Moon size={17} /> : <Palette size={17} />}
         <span
           aria-hidden="true"
-          className="flex h-4 w-4 items-center justify-center gap-[2px] rounded-[2px] border-[2px] border-gray-900 p-[2px]"
+          className="flex h-4 w-4 items-center justify-center gap-[2px] rounded-[3px] border border-[rgb(var(--gray-300))] p-[2px]"
         >
           <span
             className="h-full flex-1 rounded-[1px]"
@@ -104,15 +104,15 @@ export default function AccentPicker() {
         <div
           role="menu"
           aria-label="Theme"
-          className="absolute right-0 top-[calc(100%+8px)] z-[200] w-52 rounded border-[3px] border-gray-900 bg-white p-2"
+          className="absolute right-0 top-[calc(100%+8px)] z-[200] w-60 rounded-lg border border-[rgb(var(--gray-200))] bg-surface p-2 shadow-lg"
         >
           <div className="flex items-center justify-between gap-3 px-1 pb-2 pt-1">
-            <p className="text-xs font-bold text-gray-600">Theme</p>
+            <p className="text-xs font-semibold text-muted">Theme</p>
 
             <div
               role="group"
               aria-label="Light or dark mode"
-              className="flex rounded border-[3px] border-gray-900"
+              className="flex overflow-hidden rounded-md border border-[rgb(var(--gray-300))]"
             >
               {(
                 [
@@ -129,10 +129,10 @@ export default function AccentPicker() {
                     role="menuitemradio"
                     aria-checked={active}
                     onClick={() => chooseMode(id)}
-                    className={`flex items-center gap-1 px-2 py-1 text-xs font-bold ${FOCUS} ${
+                    className={`flex min-h-8 items-center gap-1 px-2.5 text-xs font-semibold ${FOCUS} ${
                       active
-                        ? "bg-accent text-onAccent"
-                        : "text-gray-600 hover:bg-accentSoft"
+                        ? "bg-accentSoft text-accent"
+                        : "text-muted hover:bg-[rgb(var(--gray-100))]"
                     }`}
                   >
                     <Icon size={12} />
@@ -154,15 +154,15 @@ export default function AccentPicker() {
                   role="menuitemradio"
                   aria-checked={active}
                   onClick={() => choose(option.id)}
-                  className={`flex w-full items-center gap-2.5 rounded border-[3px] px-2 py-1.5 text-left text-sm font-medium ${FOCUS} ${
+                  className={`flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-sm font-medium ${FOCUS} ${
                     active
-                      ? "border-gray-900 bg-accent text-onAccent"
-                      : "border-transparent text-gray-900 hover:border-gray-900 hover:bg-accentSoft"
+                      ? "bg-accentSoft font-semibold text-accent"
+                      : "text-ink hover:bg-[rgb(var(--gray-100))]"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-4 w-4 shrink-0 items-center justify-center gap-[2px] rounded-[2px] border-[2px] border-gray-900 p-[2px]"
+                    className="flex h-4 w-4 shrink-0 items-center justify-center gap-[2px] rounded-[3px] border border-[rgb(var(--gray-300))] p-[2px]"
                   >
                     <span
                       className="h-full flex-1 rounded-[1px]"

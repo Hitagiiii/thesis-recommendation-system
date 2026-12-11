@@ -1,7 +1,7 @@
 /**
  * The ghost that follows a dragged paper. It is a document by default and
  * changes shape in a drop zone: it slips into a folder, crumples over the
- * pet, and greys out with a stop sign where a drop is not possible. See
+ * pet, and grays out with a stop sign where a drop is not possible. See
  * utils/paperDrag.ts for how zones are found.
  */
 

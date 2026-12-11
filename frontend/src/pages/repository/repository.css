@@ -1,36 +1,117 @@
 /* ============================================================
-   REPOSITORY — the card catalogue
-   A dense reading-room workstation: filter drawer on the left, the
-   card list in the middle, the card in hand on the right. Rows carry an
-   accession number and a spine colour per subject; panel headers are
-   ruled like index cards. Scoped under .cat-repo, built from theme
-   tokens only (skins and dark mode carry through).
+   REPOSITORY WORKSPACE
+   Three panes, one toolbar: filters on the left, the reference
+   table in the middle, the selected record on the right. The modern
+   skin uses hairlines and a single soft shadow; the classic skin
+   keeps the catalog-card treatment.
    ============================================================ */
 
 .cat-repo {
+  --cat-rule: rgb(var(--gray-200));
+}
+
+.cat-repo .cat-panel {
+  border: 1px solid var(--cat-rule);
+  border-radius: 8px;
+  background: rgb(var(--surface));
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+}
+
+.cat-repo .cat-head {
+  border-bottom: 1px solid var(--cat-rule);
+  background: rgb(var(--surface)) !important;
+  box-shadow: none;
+}
+
+.cat-repo .cat-card .cat-head {
+  box-shadow: none;
+}
+
+/* The little label plate in the list header. */
+.cat-repo .cat-plate {
+  padding: 2px 8px;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 4px;
+  background: rgb(var(--gray-50));
+  box-shadow: none;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.cat-repo thead tr {
+  letter-spacing: 0.04em;
+}
+
+/* Rows: hairline separators, no colored spine in the modern skin. */
+.cat-repo tr.cat-row {
+  border-bottom-color: var(--cat-rule);
+}
+.cat-repo tr.cat-row > td:first-child,
+.cat-repo tr.cat-row:hover > td:first-child {
+  box-shadow: none;
+}
+
+/* Accession number above the title. */
+.cat-repo .cat-acc {
+  display: block;
+  margin-bottom: 1px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgb(var(--muted));
+}
+
+/* The inspector's pop-out action. */
+.inspector-popout-btn {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 5px;
+  background: rgb(var(--surface));
+  color: rgb(var(--muted));
+  transition: background-color var(--katana-fast) var(--katana-ease),
+    color var(--katana-fast) var(--katana-ease);
+  cursor: pointer;
+}
+.inspector-popout-btn:hover {
+  background: rgb(var(--gray-100));
+  color: rgb(var(--ink));
+}
+.inspector-popout-btn:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   CLASSIC SKIN — the original card-catalog frame
+   ============================================================ */
+
+[data-ui="classic"] .cat-repo {
   --cat-rule: rgb(var(--gray-900) / 0.14);
   --cat-red: rgb(var(--accent) / 0.6);
 }
 
-/* panels: flatter, thinner frame, a soft drawer shadow */
-.cat-repo .cat-panel {
+[data-ui="classic"] .cat-repo .cat-panel {
   border-width: 2px;
   border-radius: 3px;
   box-shadow: 3px 3px 0 var(--cat-rule);
 }
 
-/* header strips: ruled like the top of an index card */
-.cat-repo .cat-head {
+[data-ui="classic"] .cat-repo .cat-head {
   border-bottom-width: 2px;
   box-shadow: inset 0 -4px 0 rgb(var(--canvas)), inset 0 -5px 0 var(--cat-rule);
 }
-/* the card in hand carries the catalogue card's red rule */
-.cat-repo .cat-card .cat-head {
+
+[data-ui="classic"] .cat-repo .cat-card .cat-head {
   box-shadow: inset 0 -4px 0 rgb(var(--canvas)), inset 0 -6px 0 var(--cat-red);
 }
 
-/* the drawer label plate on the list header */
-.cat-repo .cat-plate {
+[data-ui="classic"] .cat-repo .cat-plate {
   padding: 1px 8px;
   border: 2px solid rgb(var(--gray-900));
   border-radius: 2px;
@@ -38,60 +119,39 @@
   box-shadow: inset 0 0 0 2px rgb(var(--canvas));
 }
 
-/* column headings: catalogue small caps */
-.cat-repo thead tr {
+[data-ui="classic"] .cat-repo thead tr {
   letter-spacing: 0.12em;
 }
 
-/* rows: ruled, with a spine down the left edge */
-.cat-repo tr.cat-row {
-  border-bottom-color: var(--cat-rule);
-}
-.cat-repo tr.cat-row > td:first-child {
+[data-ui="classic"] .cat-repo tr.cat-row > td:first-child {
   box-shadow: inset 5px 0 0 var(--spine, transparent);
 }
-.cat-repo tr.cat-row:hover > td:first-child {
+[data-ui="classic"] .cat-repo tr.cat-row:hover > td:first-child {
   box-shadow: inset 8px 0 0 var(--spine, transparent);
 }
 
-/* accession number above the title */
-.cat-repo .cat-acc {
-  display: block;
-  margin-bottom: 2px;
+[data-ui="classic"] .cat-repo .cat-acc {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: rgb(var(--muted));
 }
 
-/* The inspector's pop-out button: an icon, filled with ink so it reads as
-   an action, not a fourth tab (the tabs are accent when active, pale
-   otherwise). */
-.inspector-popout-btn {
-  display: inline-flex;
+[data-ui="classic"] .inspector-popout-btn {
   height: 2.25rem;
   width: 2.25rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
   border: 3px solid rgb(var(--gray-900));
   border-radius: 0.25rem;
   background: rgb(var(--gray-900));
   color: rgb(var(--on-ink));
   box-shadow: 2px 2px 0 rgb(var(--accent));
   transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), filter 0.12s;
-  cursor: pointer;
 }
-.inspector-popout-btn:hover {
+[data-ui="classic"] .inspector-popout-btn:hover {
   transform: translate(-1px, -1px);
   box-shadow: 3px 3px 0 rgb(var(--accent));
 }
-.inspector-popout-btn:active {
+[data-ui="classic"] .inspector-popout-btn:active {
   transform: translate(1px, 1px);
   box-shadow: 0 0 0 rgb(var(--accent));
-}
-.inspector-popout-btn:focus-visible {
-  outline: 2px solid rgb(var(--accent));
-  outline-offset: 2px;
 }

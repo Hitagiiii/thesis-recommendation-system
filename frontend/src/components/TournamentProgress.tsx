@@ -1,10 +1,10 @@
 import type { TournamentRunStatus } from "../api";
 import { pipelineConfigs, pipelineName } from "../data/pipelineConfigs";
-import PixelProgress from "./retro/PixelProgress";
+import EvalMeter from "./evaluation/EvalMeter";
 
 /* ============================================================
    TOURNAMENT PROGRESS
-   The live view of a tournament running on the server: the pixel
+   The live view of a tournament running on the server: a modern
    meter, counters, the provisional standings as bars that move as
    queries finish, and the paper being scored right now.
 
@@ -40,11 +40,11 @@ function eta(seconds: number | null): string {
 
 function Tile({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded border-[2px] border-onInk/30 bg-gray-950 px-2 py-1.5">
-      <p className="font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-onInk/60">
+    <div className="rounded-md border border-[rgb(var(--gray-200))] bg-[rgb(var(--gray-50))] px-2.5 py-2">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.07em] text-muted">
         {label}
       </p>
-      <p className="font-pixelify text-lg font-bold leading-tight text-onInk tabular-nums">
+      <p className="mt-0.5 text-lg font-semibold leading-tight text-ink tabular-nums">
         {value}
       </p>
     </div>
@@ -52,7 +52,7 @@ function Tile({ label, value }: { label: string; value: string | number }) {
 }
 
 const SMALL_BTN =
-  "rounded border-[2px] border-onInk/40 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-onInk/80 transition-colors pixel-ease hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50";
+  "rounded-md border border-[rgb(var(--gray-300))] bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink transition-colors hover:bg-[rgb(var(--gray-50))] disabled:cursor-not-allowed disabled:opacity-50";
 
 export default function TournamentProgress({
   run,
@@ -80,24 +80,22 @@ export default function TournamentProgress({
   );
   const top = Math.max(0.0001, ...standings.map(([, value]) => value));
 
-  const stage = failed
-    ? "STOPPED WITH AN ERROR"
-    : running
-      ? `QUERY ${Math.min(run.total, run.done + 1)} OF ${run.total} · ${Math.round(
-          pct * 100,
-        )}% · ABOUT ${eta(run.eta_seconds).toUpperCase()} LEFT`
-      : `PAUSED AT ${run.done} OF ${run.total} · NOTHING IS LOST`;
+  const label = running
+    ? `Scoring ${run.total} queries across ${run.pipelines.length} pipelines`
+    : failed
+      ? "Tournament stopped"
+      : "Tournament paused";
+
+  const detail = running
+    ? `${run.done} of ${run.total} scored · about ${eta(run.eta_seconds)} left`
+    : failed
+      ? `${run.done} of ${run.total} scored · the scores so far are saved`
+      : `${run.done} of ${run.total} scored · resume to continue`;
 
   return (
-    <div aria-live="polite">
+    <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-onInk">
-          {running
-            ? `Scoring ${run.total} queries across ${run.pipelines.length} pipelines`
-            : failed
-              ? "Tournament stopped"
-              : "Tournament paused"}
-        </p>
+        <p className="text-xs font-semibold text-ink">{label}</p>
         <div className="flex items-center gap-2">
           {running ? (
             <button
@@ -133,15 +131,11 @@ export default function TournamentProgress({
       </div>
 
       <div className="mt-2">
-        <PixelProgress
-          value={Math.max(0.02, pct)}
-          stage={stage}
-          done={false}
-        />
+        <EvalMeter value={pct} label="Run progress" detail={detail} />
       </div>
 
       {failed && run.error && (
-        <p role="alert" className="mt-1 text-xs font-bold text-red-300">
+        <p role="alert" className="mt-1 text-xs font-semibold text-[rgb(var(--brand))]">
           {run.error}
         </p>
       )}
@@ -149,7 +143,7 @@ export default function TournamentProgress({
       {disconnected && (
         <p
           role="status"
-          className="mt-2 rounded border-[2px] border-accent/60 px-2 py-1 font-mono text-[11px] text-accent"
+          className="mt-2 rounded-md border border-[rgb(var(--signal-meta)/0.35)] bg-[rgb(var(--signal-meta)/0.08)] px-2.5 py-1.5 text-[11px] leading-4 text-ink"
         >
           Connection lost, retrying. The tournament keeps running on the
           server.
@@ -171,33 +165,33 @@ export default function TournamentProgress({
       </div>
 
       {standings.length > 0 && (
-        <div className="mt-2 border-t-2 border-dashed border-onInk/25 pt-2">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-onInk/70">
+        <div className="mt-3 border-t border-[rgb(var(--gray-200))] pt-2.5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.07em] text-muted">
             Live · mean {metric}@{run.top_k} so far (provisional)
           </p>
           <ol className="mt-1.5 space-y-1.5">
             {standings.map(([id, value], index) => (
               <li
                 key={id}
-                className="grid grid-cols-[1.25rem_minmax(0,9rem)_minmax(0,1fr)_3.5rem] items-center gap-2 font-mono text-xs"
+                className="grid grid-cols-[1.25rem_minmax(0,9rem)_minmax(0,1fr)_3.5rem] items-center gap-2 text-xs"
               >
-                <span className="text-right text-onInk/70">{index + 1}</span>
-                <span className="truncate font-bold text-onInk">
+                <span className="text-right text-muted">{index + 1}</span>
+                <span className="truncate font-semibold text-ink">
                   {name(id)}
                 </span>
-                <span className="h-2 overflow-hidden rounded-sm bg-onInk/15">
+                <span className="h-2 overflow-hidden rounded-full border border-[rgb(var(--gray-200))] bg-[rgb(var(--gray-100))]">
                   <span
-                    className="block h-full bg-accent transition-[width] duration-700 ease-out"
+                    className="block h-full rounded-full bg-accent transition-[width] duration-700 ease-out"
                     style={{ width: `${(value / top) * 100}%` }}
                   />
                 </span>
-                <span className="text-right tabular-nums text-onInk">
+                <span className="text-right tabular-nums text-ink">
                   {value.toFixed(3)}
                 </span>
               </li>
             ))}
           </ol>
-          <p className="mt-1.5 text-[11px] leading-4 text-onInk/60">
+          <p className="mt-1.5 text-[11px] leading-4 text-muted">
             These move as queries finish and settle as the sample grows. The
             verdict only comes from the statistical tests at the end.
           </p>
@@ -206,15 +200,15 @@ export default function TournamentProgress({
 
       {running && run.current && (
         <p
-          className="mt-2 truncate border-t-2 border-dashed border-onInk/25 pt-2 font-mono text-xs text-onInk/80"
+          className="mt-2 truncate border-t border-[rgb(var(--gray-200))] pt-2 text-xs text-muted"
           title={run.current.title}
         >
-          <span className="mr-2 font-bold text-accent">NOW</span>
+          <span className="mr-2 font-semibold text-accent">Now</span>
           {run.current.title}
         </p>
       )}
 
-      <p className="mt-2 text-[11px] leading-4 text-onInk/60">
+      <p className="mt-2 text-[11px] leading-4 text-muted">
         {running
           ? "Safe to close this tab or let the laptop sleep: the run lives on the server and every finished query is saved."
           : "Resume continues from the next unscored query; queries already scored are not repeated."}

@@ -9,6 +9,7 @@ __pycache__/
 *.pdf
 *.bib
 *.db
+*.db.bak-*
 *.joblib
 
 .DS_Store

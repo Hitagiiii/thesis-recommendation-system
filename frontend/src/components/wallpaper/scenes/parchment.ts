@@ -24,7 +24,7 @@ const MOTH_B = ["...M...", ".MMMMM.", "MM.M.MM", "..MMM.."];
 export const parchmentScene: SceneFactory = (w, h) => {
   const rand = rng(1456);
 
-  /* ----- the paper, drawn once: fibres and a banded vignette ----- */
+  /* ----- the paper, drawn once: fibers and a banded vignette ----- */
   const back = document.createElement("canvas");
 
   back.width = w;

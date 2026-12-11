@@ -156,7 +156,7 @@ export default function AlgorithmConsole({
         </p>
         <div className="flex items-center gap-1.5">
           <WeightBar weights={activeConfig.weights} />
-          <span className="whitespace-nowrap font-mono text-xs font-bold text-ink">{pipelineName(activeConfig)}</span>
+          <span className="max-w-[18rem] truncate text-xs font-semibold text-ink">{pipelineName(activeConfig)}</span>
         </div>
         <button
           type="button"

@@ -614,8 +614,8 @@ def bradley_terry(
 
     ``votes`` is a sequence of ``(winner, loser)``. Use ``(a, b)``
     twice with ``(b, a)`` twice style half-votes for ties if needed.
-    Strengths are normalised to a geometric mean of 1 (log-ratings
-    centred on 0). Uses the standard MM (Zermelo) iteration, with a
+    Strengths are normalized to a geometric mean of 1 (log-ratings
+    centered on 0). Uses the standard MM (Zermelo) iteration, with a
     tiny pseudo-count so undefeated or winless items stay finite.
     """
 
@@ -721,7 +721,7 @@ def rank_with_ties(
 
     Returns the ranking, per-pipeline CIs, the pairwise matrix and
     the verdict. Every number is derived from ``scores`` and ``seed``
-    alone, so a stored run can be re-analysed identically.
+    alone, so a stored run can be re-analyzed identically.
     """
 
     names = list(scores)

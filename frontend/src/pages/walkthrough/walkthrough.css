@@ -1,7 +1,7 @@
 /* WALKTHROUGH — "Field guide".
    A reading column of about 70 characters, a sticky chapter list on the left
    and a narrow margin on the right where notes hang. Figures are numbered.
-   Colours come only from the theme tokens. */
+   Colors come only from the theme tokens. */
 
 .wt-shell {
   max-width: 1180px;

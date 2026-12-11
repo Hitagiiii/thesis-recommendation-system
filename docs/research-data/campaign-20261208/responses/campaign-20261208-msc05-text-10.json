@@ -1,0 +1,1467 @@
+{
+  "query": "graph coloring hamiltonian cycles",
+  "seed_paper_id": null,
+  "top_k": 10,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 493,
+          "title": "On the number of hamiltonian cycles in a maximal planar graph",
+          "year": 1979,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 8,
+          "title": "Counting Hamiltonian cycles in planar triangulations",
+          "year": 1979,
+          "score": 0.930073,
+          "components": {
+            "tfidf": 0.930073,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 9,
+          "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+          "year": 1968,
+          "score": 0.91851,
+          "components": {
+            "tfidf": 0.91851,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1234,
+          "title": "On certain Hamiltonian cycles in planar graphs",
+          "year": 1999,
+          "score": 0.875986,
+          "components": {
+            "tfidf": 0.875986,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1779,
+          "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+          "year": 2016,
+          "score": 0.742349,
+          "components": {
+            "tfidf": 0.742349,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 7,
+          "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+          "year": 2015,
+          "score": 0.681652,
+          "components": {
+            "tfidf": 0.681652,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2030,
+          "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+          "year": 2017,
+          "score": 0.604622,
+          "components": {
+            "tfidf": 0.604622,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.568109,
+          "components": {
+            "tfidf": 0.568109,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1210,
+          "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+          "year": 1976,
+          "score": 0.53033,
+          "components": {
+            "tfidf": 0.53033,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1801,
+          "title": "Flip-Flops in Hypohamiltonian Graphs",
+          "year": 1973,
+          "score": 0.526466,
+          "components": {
+            "tfidf": 0.526466,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 11,
+          "title": "Chromatic Number and Hamiltonicity of Graphs",
+          "year": 1984,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 493,
+          "title": "On the number of hamiltonian cycles in a maximal planar graph",
+          "year": 1979,
+          "score": 0.899953,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.899953,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 9,
+          "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+          "year": 1968,
+          "score": 0.893469,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.893469,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1779,
+          "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+          "year": 2016,
+          "score": 0.890695,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.890695,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 8,
+          "title": "Counting Hamiltonian cycles in planar triangulations",
+          "year": 1979,
+          "score": 0.881797,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.881797,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 13,
+          "title": "]OC.htam[",
+          "year": 2023,
+          "score": 0.876154,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.876154,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 7,
+          "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+          "year": 2015,
+          "score": 0.871119,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.871119,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1234,
+          "title": "On certain Hamiltonian cycles in planar graphs",
+          "year": 1999,
+          "score": 0.867565,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.867565,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 196,
+          "title": "Introduction to Graph Theory",
+          "year": 2023,
+          "score": 0.865851,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.865851,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 815,
+          "title": "Hamilton cycles in plane triangulations",
+          "year": 2002,
+          "score": 0.858003,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.858003,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 493,
+          "title": "On the number of hamiltonian cycles in a maximal planar graph",
+          "year": 1979,
+          "score": 0.949976,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.449976,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 9,
+          "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+          "year": 1968,
+          "score": 0.90599,
+          "components": {
+            "tfidf": 0.459255,
+            "sbert": 0.446734,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 8,
+          "title": "Counting Hamiltonian cycles in planar triangulations",
+          "year": 1979,
+          "score": 0.905935,
+          "components": {
+            "tfidf": 0.465037,
+            "sbert": 0.440898,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1234,
+          "title": "On certain Hamiltonian cycles in planar graphs",
+          "year": 1999,
+          "score": 0.871776,
+          "components": {
+            "tfidf": 0.437993,
+            "sbert": 0.433783,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1779,
+          "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+          "year": 2016,
+          "score": 0.816522,
+          "components": {
+            "tfidf": 0.371174,
+            "sbert": 0.445348,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 7,
+          "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+          "year": 2015,
+          "score": 0.776385,
+          "components": {
+            "tfidf": 0.340826,
+            "sbert": 0.43556,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2030,
+          "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+          "year": 2017,
+          "score": 0.729322,
+          "components": {
+            "tfidf": 0.302311,
+            "sbert": 0.427011,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1210,
+          "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+          "year": 1976,
+          "score": 0.693207,
+          "components": {
+            "tfidf": 0.265165,
+            "sbert": 0.428042,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1185,
+          "title": "A theorem on paths in planar graphs",
+          "year": 1983,
+          "score": 0.664036,
+          "components": {
+            "tfidf": 0.25578,
+            "sbert": 0.408256,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 196,
+          "title": "Introduction to Graph Theory",
+          "year": 2023,
+          "score": 0.655752,
+          "components": {
+            "tfidf": 0.222826,
+            "sbert": 0.432926,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 493,
+          "title": "On the number of hamiltonian cycles in a maximal planar graph",
+          "year": 1979,
+          "score": 0.784119,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.117119
+          }
+        },
+        {
+          "paper_id": 8,
+          "title": "Counting Hamiltonian cycles in planar triangulations",
+          "year": 1979,
+          "score": 0.714183,
+          "components": {
+            "tfidf": 0.620359,
+            "sbert": 0.0,
+            "metadata": 0.093824
+          }
+        },
+        {
+          "paper_id": 9,
+          "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+          "year": 1968,
+          "score": 0.703989,
+          "components": {
+            "tfidf": 0.612646,
+            "sbert": 0.0,
+            "metadata": 0.091342
+          }
+        },
+        {
+          "paper_id": 1234,
+          "title": "On certain Hamiltonian cycles in planar graphs",
+          "year": 1999,
+          "score": 0.677789,
+          "components": {
+            "tfidf": 0.584283,
+            "sbert": 0.0,
+            "metadata": 0.093507
+          }
+        },
+        {
+          "paper_id": 1779,
+          "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+          "year": 2016,
+          "score": 0.562926,
+          "components": {
+            "tfidf": 0.495147,
+            "sbert": 0.0,
+            "metadata": 0.067779
+          }
+        },
+        {
+          "paper_id": 7,
+          "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+          "year": 2015,
+          "score": 0.526685,
+          "components": {
+            "tfidf": 0.454662,
+            "sbert": 0.0,
+            "metadata": 0.072024
+          }
+        },
+        {
+          "paper_id": 2030,
+          "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+          "year": 2017,
+          "score": 0.467274,
+          "components": {
+            "tfidf": 0.403283,
+            "sbert": 0.0,
+            "metadata": 0.063991
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.435128,
+          "components": {
+            "tfidf": 0.378929,
+            "sbert": 0.0,
+            "metadata": 0.056199
+          }
+        },
+        {
+          "paper_id": 1210,
+          "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+          "year": 1976,
+          "score": 0.408068,
+          "components": {
+            "tfidf": 0.35373,
+            "sbert": 0.0,
+            "metadata": 0.054338
+          }
+        },
+        {
+          "paper_id": 1801,
+          "title": "Flip-Flops in Hypohamiltonian Graphs",
+          "year": 1973,
+          "score": 0.396033,
+          "components": {
+            "tfidf": 0.351153,
+            "sbert": 0.0,
+            "metadata": 0.04488
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 493,
+          "title": "On the number of hamiltonian cycles in a maximal planar graph",
+          "year": 1979,
+          "score": 0.717387,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.600268,
+            "metadata": 0.117119
+          }
+        },
+        {
+          "paper_id": 9,
+          "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+          "year": 1968,
+          "score": 0.687286,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.595944,
+            "metadata": 0.091342
+          }
+        },
+        {
+          "paper_id": 8,
+          "title": "Counting Hamiltonian cycles in planar triangulations",
+          "year": 1979,
+          "score": 0.681982,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.588158,
+            "metadata": 0.093824
+          }
+        },
+        {
+          "paper_id": 1234,
+          "title": "On certain Hamiltonian cycles in planar graphs",
+          "year": 1999,
+          "score": 0.672173,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.578666,
+            "metadata": 0.093507
+          }
+        },
+        {
+          "paper_id": 11,
+          "title": "Chromatic Number and Hamiltonicity of Graphs",
+          "year": 1984,
+          "score": 0.667,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1779,
+          "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+          "year": 2016,
+          "score": 0.661873,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.594094,
+            "metadata": 0.067779
+          }
+        },
+        {
+          "paper_id": 7,
+          "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+          "year": 2015,
+          "score": 0.65306,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.581036,
+            "metadata": 0.072024
+          }
+        },
+        {
+          "paper_id": 196,
+          "title": "Introduction to Graph Theory",
+          "year": 2023,
+          "score": 0.634858,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.577523,
+            "metadata": 0.057335
+          }
+        },
+        {
+          "paper_id": 2030,
+          "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+          "year": 2017,
+          "score": 0.633624,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.569633,
+            "metadata": 0.063991
+          }
+        },
+        {
+          "paper_id": 1210,
+          "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+          "year": 1976,
+          "score": 0.625346,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.571008,
+            "metadata": 0.054338
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 493,
+          "title": "On the number of hamiltonian cycles in a maximal planar graph",
+          "year": 1979,
+          "score": 0.830323,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.359981,
+            "metadata": 0.070342
+          }
+        },
+        {
+          "paper_id": 8,
+          "title": "Counting Hamiltonian cycles in planar triangulations",
+          "year": 1979,
+          "score": 0.781099,
+          "components": {
+            "tfidf": 0.372029,
+            "sbert": 0.352719,
+            "metadata": 0.056351
+          }
+        },
+        {
+          "paper_id": 9,
+          "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+          "year": 1968,
+          "score": 0.779652,
+          "components": {
+            "tfidf": 0.367404,
+            "sbert": 0.357388,
+            "metadata": 0.05486
+          }
+        },
+        {
+          "paper_id": 1234,
+          "title": "On certain Hamiltonian cycles in planar graphs",
+          "year": 1999,
+          "score": 0.753581,
+          "components": {
+            "tfidf": 0.350394,
+            "sbert": 0.347026,
+            "metadata": 0.05616
+          }
+        },
+        {
+          "paper_id": 1779,
+          "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+          "year": 2016,
+          "score": 0.693926,
+          "components": {
+            "tfidf": 0.29694,
+            "sbert": 0.356278,
+            "metadata": 0.040708
+          }
+        },
+        {
+          "paper_id": 7,
+          "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+          "year": 2015,
+          "score": 0.664366,
+          "components": {
+            "tfidf": 0.272661,
+            "sbert": 0.348448,
+            "metadata": 0.043257
+          }
+        },
+        {
+          "paper_id": 2030,
+          "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+          "year": 2017,
+          "score": 0.621891,
+          "components": {
+            "tfidf": 0.241849,
+            "sbert": 0.341609,
+            "metadata": 0.038433
+          }
+        },
+        {
+          "paper_id": 1210,
+          "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+          "year": 1976,
+          "score": 0.587201,
+          "components": {
+            "tfidf": 0.212132,
+            "sbert": 0.342434,
+            "metadata": 0.032635
+          }
+        },
+        {
+          "paper_id": 196,
+          "title": "Introduction to Graph Theory",
+          "year": 2023,
+          "score": 0.559037,
+          "components": {
+            "tfidf": 0.178261,
+            "sbert": 0.346341,
+            "metadata": 0.034435
+          }
+        },
+        {
+          "paper_id": 1185,
+          "title": "A theorem on paths in planar graphs",
+          "year": 1983,
+          "score": 0.555286,
+          "components": {
+            "tfidf": 0.204624,
+            "sbert": 0.326605,
+            "metadata": 0.024057
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 493,
+      "title": "On the number of hamiltonian cycles in a maximal planar graph",
+      "year": 1979,
+      "votes": 6,
+      "avg_rank": 1.17,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 9,
+      "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+      "year": 1968,
+      "votes": 6,
+      "avg_rank": 2.67,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 8,
+      "title": "Counting Hamiltonian cycles in planar triangulations",
+      "year": 1979,
+      "votes": 6,
+      "avg_rank": 2.83,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 1234,
+      "title": "On certain Hamiltonian cycles in planar graphs",
+      "year": 1999,
+      "votes": 6,
+      "avg_rank": 4.67,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 1779,
+      "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+      "year": 2016,
+      "votes": 6,
+      "avg_rank": 5.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 7,
+      "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+      "year": 2015,
+      "votes": 6,
+      "avg_rank": 6.33,
+      "best_rank": 6
+    },
+    {
+      "paper_id": 2030,
+      "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+      "year": 2017,
+      "votes": 5,
+      "avg_rank": 7.4,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 1210,
+      "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+      "year": 1976,
+      "votes": 5,
+      "avg_rank": 8.8,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 196,
+      "title": "Introduction to Graph Theory",
+      "year": 2023,
+      "votes": 4,
+      "avg_rank": 9.0,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 11,
+      "title": "Chromatic Number and Hamiltonicity of Graphs",
+      "year": 1984,
+      "votes": 2,
+      "avg_rank": 3.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 12,
+      "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+      "year": 2010,
+      "votes": 2,
+      "avg_rank": 8.0,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 1185,
+      "title": "A theorem on paths in planar graphs",
+      "year": 1983,
+      "votes": 2,
+      "avg_rank": 9.5,
+      "best_rank": 9
+    },
+    {
+      "paper_id": 1801,
+      "title": "Flip-Flops in Hypohamiltonian Graphs",
+      "year": 1973,
+      "votes": 2,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 13,
+      "title": "]OC.htam[",
+      "year": 2023,
+      "votes": 1,
+      "avg_rank": 6.0,
+      "best_rank": 6
+    },
+    {
+      "paper_id": 815,
+      "title": "Hamilton cycles in plane triangulations",
+      "year": 2002,
+      "votes": 1,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 6,
+      "mean_rank_gap": 1.67
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 8,
+      "mean_rank_gap": 0.38
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 10,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 0.88
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 0.12
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 7,
+      "mean_rank_gap": 1.57
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 6,
+      "mean_rank_gap": 1.67
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 1.88
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 7,
+      "mean_rank_gap": 1.43
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 0.38
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 0.89
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 10,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 0.88
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 0.12
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 1.0
+    }
+  ],
+  "winner": {
+    "pipeline_id": "sbert_metadata",
+    "metric": "independence_weighted_consensus",
+    "value": 0.8316,
+    "avg_consensus_rank": 5.5,
+    "margin": 0.0003,
+    "runner_up": "tfidf_sbert",
+    "decisive": false,
+    "contenders": [
+      "sbert_metadata",
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "shares": {
+      "tfidf": 0.7727,
+      "sbert": 0.6591,
+      "tfidf_sbert": 0.8313,
+      "tfidf_metadata": 0.7684,
+      "sbert_metadata": 0.8316,
+      "tfidf_sbert_metadata": 0.8143
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 190,
+  "judgement": null,
+  "differences": {
+    "n_pipelines": 6,
+    "union": 15,
+    "shared_by_all": 6,
+    "contested_count": 9,
+    "contested": [
+      {
+        "paper_id": 11,
+        "title": "Chromatic Number and Hamiltonicity of Graphs",
+        "year": 1984,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 1,
+          "sbert_metadata": 5
+        },
+        "spread": 4,
+        "mean_rank": 3.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 196,
+        "title": "Introduction to Graph Theory",
+        "year": 2023,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert": 9,
+          "tfidf_sbert": 10,
+          "sbert_metadata": 8,
+          "tfidf_sbert_metadata": 9
+        },
+        "spread": 2,
+        "mean_rank": 9.0,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1185,
+        "title": "A theorem on paths in planar graphs",
+        "year": 1983,
+        "in": [
+          "tfidf_sbert",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_metadata",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf_sbert": 9,
+          "tfidf_sbert_metadata": 10
+        },
+        "spread": 1,
+        "mean_rank": 9.5,
+        "drivers": {
+          "tfidf_sbert": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 12,
+        "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+        "year": 2010,
+        "in": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 8,
+          "tfidf_metadata": 8
+        },
+        "spread": 0,
+        "mean_rank": 8.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1801,
+        "title": "Flip-Flops in Hypohamiltonian Graphs",
+        "year": 1973,
+        "in": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 10,
+          "tfidf_metadata": 10
+        },
+        "spread": 0,
+        "mean_rank": 10.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 2030,
+        "title": "On the number of hamiltonian cycles in triangulations with few separating triangles",
+        "year": 2017,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 7,
+          "tfidf_sbert": 7,
+          "tfidf_metadata": 7,
+          "sbert_metadata": 9,
+          "tfidf_sbert_metadata": 7
+        },
+        "spread": 2,
+        "mean_rank": 7.4,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1210,
+        "title": "The Planar Hamiltonian Circuit Problem is NP-Complete",
+        "year": 1976,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 9,
+          "tfidf_sbert": 8,
+          "tfidf_metadata": 9,
+          "sbert_metadata": 10,
+          "tfidf_sbert_metadata": 8
+        },
+        "spread": 2,
+        "mean_rank": 8.8,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 13,
+        "title": "]OC.htam[",
+        "year": 2023,
+        "in": [
+          "sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 6
+        },
+        "spread": 0,
+        "mean_rank": 6.0,
+        "drivers": {
+          "sbert": "sbert"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 493,
+        "title": "On the number of hamiltonian cycles in a maximal planar graph",
+        "year": 1979,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 1,
+          "sbert": 2,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 1,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 1,
+        "mean_rank": 1.17,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 9,
+        "title": "ON THE HAMILTONIAN NUMBER OF A PLANAR",
+        "year": 1968,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 3,
+          "sbert": 3,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 3,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 2.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 8,
+        "title": "Counting Hamiltonian cycles in planar triangulations",
+        "year": 1979,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 2,
+          "sbert": 5,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 2,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 3,
+        "mean_rank": 2.83,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1234,
+        "title": "On certain Hamiltonian cycles in planar graphs",
+        "year": 1999,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 4,
+          "sbert": 8,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 4,
+          "sbert_metadata": 4,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 4,
+        "mean_rank": 4.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1779,
+        "title": "5-Connected Toroidal Graphs are Hamiltonian-Connected",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 5,
+          "sbert": 4,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 5,
+          "sbert_metadata": 6,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 2,
+        "mean_rank": 5.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 7,
+        "title": "An algorithm for finding Hamiltonian Cycles in Cubic Planar Graphs",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 6,
+          "sbert": 7,
+          "tfidf_sbert": 6,
+          "tfidf_metadata": 6,
+          "sbert_metadata": 7,
+          "tfidf_sbert_metadata": 6
+        },
+        "spread": 1,
+        "mean_rank": 6.33,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 2,
+        "unique": [
+          {
+            "paper_id": 13,
+            "title": "]OC.htam[",
+            "year": 2023,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 6
+            },
+            "spread": 0,
+            "mean_rank": 6.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 815,
+            "title": "Hamilton cycles in plane triangulations",
+            "year": 2002,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 10
+            },
+            "spread": 0,
+            "mean_rank": 10.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4543,
+          "sbert": 0.5457,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.867,
+          "sbert": 0.0,
+          "metadata": 0.133
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8928,
+          "metadata": 0.1072
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4243,
+          "sbert": 0.5096,
+          "metadata": 0.0661
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

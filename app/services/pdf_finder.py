@@ -11,7 +11,7 @@ candidates are returned so the user can pick):
        the strongest source -- isn't skipped just because the .bib
        file didn't have a doi field. (PDF uploads increasingly skip
        this step entirely: app/services/extraction.py now reads a DOI
-       straight off the PDF's own text first, Zotero-recognizePDF
+       straight off the PDF's own text first, a PDF metadata recognizer
        style, so there's often already a DOI on file by the time this
        runs.)
     1. Unpaywall, by DOI (if the paper has one, or one was just
@@ -1356,7 +1356,7 @@ def find_pdf_candidates(
             paper.doi = resolved_doi
 
     # Fan out: every source runs at once on the bounded pool, in
-    # parallel. (Zotero does the same thing for folder imports --
+    # parallel. (Reference managers do the same thing for folder imports --
     # Promise.all over per-file work -- and flags its own serial fetch
     # path with a "TODO: Add some concurrency?".)
     all_candidates: list[PdfCandidate] = []

@@ -1,116 +1,138 @@
-"""arXiv category recognition.
+"""arXiv category recognition, mapped to MSC2020.
 
-arXiv papers carry one or more category codes (e.g. ``cs.LG``,
-``math.OC``, ``stat.ML``) plus a primary category. This module maps
-those codes onto the repository's subject/category taxonomy so an
-arXiv import is classified properly instead of being left unlabeled
-(and later force-fit by the keyword rules). Categories that have no
-good existing slot introduce a NEW category under the matching
-subject — the same "taxonomy grows" rule the classifier's broad
-fallback follows; the catalog adopts it once the paper is saved.
-
-Unknown codes map to nothing; the text-based classifier then gets
-its normal turn.
+arXiv papers carry one or more category codes (``cs.LG``, ``math.OC``,
+``stat.ML``). Each code is translated to the closest MSC2020 class, so
+an arXiv import lands in the same taxonomy as every other record. The
+primary category wins; if it has no mapping, the first mapped category
+in the list is used. Unknown codes return None and the text classifier
+gets its normal turn.
 """
 
-# arXiv category code -> (subject, category)
-ARXIV_CATEGORY_MAP: dict[str, tuple[str, str]] = {
-    # ---------------------------------------------------------
-    # Computer Science
-    # ---------------------------------------------------------
-    "cs.LG": ("Computer Science", "Machine Learning"),
-    "cs.AI": ("Computer Science", "Machine Learning"),
-    "cs.CV": ("Computer Science", "Machine Learning"),
-    "cs.NE": ("Computer Science", "Machine Learning"),
-    "cs.CL": ("Computer Science", "Natural Language Processing"),
-    "cs.IR": ("Computer Science", "Information Retrieval"),
-    "cs.DS": ("Computer Science", "Algorithms"),
-    "cs.CC": ("Computer Science", "Algorithms"),
-    "cs.DM": ("Mathematics", "Graph Theory"),
-    "cs.DC": ("Computer Science", "Distributed Systems"),
-    "cs.SE": ("Computer Science", "Software Engineering"),
-    "cs.DB": ("Computer Science", "Databases"),
-    "cs.CR": ("Computer Science", "Security"),
-    "cs.CY": ("Computer Science", "Security"),
-    "cs.HC": ("Computer Science", "Human-Computer Interaction"),
-    "cs.MA": ("Computer Science", "Multiagent Systems"),
-    "cs.GT": ("Mathematics", "Game Theory"),
-    "cs.SY": ("Engineering", "Systems and Control"),
-    "cs.RO": ("Engineering", "Robotics"),
-    "cs.AR": ("Engineering", "Computer Architecture"),
-    "cs.CE": ("Engineering", "Computer Engineering"),
-    # ---------------------------------------------------------
-    # Mathematics
-    # ---------------------------------------------------------
-    "math.OC": ("Mathematics", "Mathematical Modeling"),
-    "math.DS": ("Mathematics", "Mathematical Modeling"),
-    "math.NA": ("Mathematics", "Numerical Analysis"),
-    "math.PR": ("Mathematics", "Probability Theory"),
-    "math.ST": ("Mathematics", "Probability Theory"),
-    "math.CO": ("Mathematics", "Graph Theory"),
-    "math.AP": ("Mathematics", "Mathematical Analysis"),
-    "math.CA": ("Mathematics", "Mathematical Analysis"),
-    "math.FA": ("Mathematics", "Mathematical Analysis"),
-    "math.AG": ("Mathematics", "Algebraic Geometry"),
-    "math.NT": ("Mathematics", "Number Theory"),
-    "math.AT": ("Mathematics", "Topology"),
-    "math.GT": ("Mathematics", "Topology"),
-    "math.LO": ("Mathematics", "Logic"),
-    # ---------------------------------------------------------
-    # Statistics
-    # ---------------------------------------------------------
-    "stat.ML": ("Computer Science", "Machine Learning"),
-    "stat.ME": ("Statistics", "Methodology"),
-    "stat.AP": ("Statistics", "Applications"),
-    "stat.CO": ("Statistics", "Computation"),
-    "stat.TH": ("Mathematics", "Probability Theory"),
-    # ---------------------------------------------------------
-    # Engineering, biology, economics, physics
-    # ---------------------------------------------------------
-    "eess.SP": ("Engineering", "Signal Processing"),
-    "eess.AS": ("Engineering", "Signal Processing"),
-    "eess.IV": ("Engineering", "Signal Processing"),
-    "q-bio.QM": ("Biology", "Quantitative Methods"),
-    "q-bio.PE": ("Biology", "Populations and Evolution"),
-    "q-bio.GN": ("Biology", "Genomics"),
-    "q-fin.EC": ("Economics", "Econometrics"),
-    "q-fin.ST": ("Economics", "Statistical Finance"),
-    "q-fin.TR": ("Economics", "Trading and Market Microstructure"),
-    "physics.data-an": ("Physics", "Data Analysis"),
-    "physics.comp-ph": ("Physics", "Computational Physics"),
-    "physics.class-ph": ("Physics", "Classical Physics"),
-    "physics.flu-dyn": ("Physics", "Fluid Dynamics"),
-    "physics.optics": ("Physics", "Optics"),
+from app.services import msc2020
+
+# arXiv category code -> MSC2020 code.
+ARXIV_CATEGORY_MAP: dict[str, str] = {
+    # ---- computer science ----------------------------------------
+    "cs.LG": "68T05",
+    "cs.AI": "68T05",
+    "cs.CV": "68T45",
+    "cs.NE": "68T07",
+    "cs.CL": "68T50",
+    "cs.IR": "68P20",
+    "cs.DS": "68W40",
+    "cs.CC": "68Q25",
+    "cs.DM": "05Cxx",
+    "cs.DC": "68M14",
+    "cs.SE": "68N30",
+    "cs.DB": "68P15",
+    "cs.CR": "68M25",
+    "cs.CY": "68U35",
+    "cs.HC": "68U35",
+    "cs.MA": "68T42",
+    "cs.GT": "91Axx",
+    "cs.SY": "93",
+    "cs.RO": "93C85",
+    "cs.AR": "68M07",
+    "cs.CE": "68",
+    "cs.NI": "68M12",
+    "cs.OS": "68N25",
+    "cs.PL": "68N15",
+    "cs.PF": "68M20",
+    "cs.SC": "68W30",
+    "cs.LO": "03B70",
+    "cs.FL": "68Q45",
+    "cs.CG": "68U05",
+    "cs.GR": "68U05",
+    "cs.IT": "94Axx",
+    "cs.NA": "65",
+    "cs.MM": "68U35",
+    "cs.SD": "94A12",
+    # ---- mathematics ---------------------------------------------
+    "math.OC": "90Cxx",
+    "math.DS": "37",
+    "math.NA": "65",
+    "math.PR": "60",
+    "math.ST": "62",
+    "math.CO": "05Cxx",
+    "math.AP": "35",
+    "math.CA": "42",
+    "math.FA": "46",
+    "math.AG": "14",
+    "math.NT": "11",
+    "math.AT": "55",
+    "math.GT": "57",
+    "math.LO": "03",
+    "math.GR": "20",
+    "math.RT": "22",
+    "math.RA": "16",
+    "math.AC": "13",
+    "math.CV": "30",
+    "math.DG": "53",
+    "math.GN": "54",
+    "math.MG": "51",
+    "math.SP": "47",
+    "math-ph": "81",
+    # ---- statistics ----------------------------------------------
+    "stat.ML": "68T05",
+    "stat.ME": "62Fxx",
+    "stat.AP": "62Pxx",
+    "stat.CO": "62-08",
+    "stat.TH": "62Fxx",
+    # ---- electrical engineering / systems ------------------------
+    "eess.SP": "94A12",
+    "eess.AS": "68T10",
+    "eess.IV": "68T45",
+    "eess.SY": "93",
+    # ---- biology, economics, physics -----------------------------
+    "q-bio.QM": "92",
+    "q-bio.PE": "92Dxx",
+    "q-bio.GN": "92Dxx",
+    "q-bio.NC": "92Cxx",
+    "q-bio.CB": "92Cxx",
+    "q-fin.EC": "91Bxx",
+    "q-fin.ST": "91Gxx",
+    "q-fin.TR": "91Gxx",
+    "q-fin.PM": "91Gxx",
+    "q-fin.RM": "91Gxx",
+    "physics.data-an": "62",
+    "physics.comp-ph": "65",
+    "physics.class-ph": "70",
+    "physics.flu-dyn": "76",
+    "physics.optics": "78",
 }
 
 
-def arxiv_to_subject_category(
+def _ordered_categories(
     primary_category: str | None,
-    categories: list[str] | None = None,
-) -> str | None:
-    """Map arXiv category codes to "Subject: Category".
-
-    The primary category wins when it maps; otherwise the first
-    category in the list with a mapping is used. Codes with no
-    mapping return None so the text classifier keeps its turn.
-    """
-
-    ordered = []
+    categories: list[str] | None,
+) -> list[str]:
+    ordered: list[str] = []
 
     if primary_category:
         ordered.append(primary_category)
 
     if categories:
         ordered.extend(
-            code
-            for code in categories
-            if code != primary_category
+            code for code in categories if code != primary_category
         )
 
-    for code in ordered:
-        if code in ARXIV_CATEGORY_MAP:
-            subject, category = ARXIV_CATEGORY_MAP[code]
-            return f"{subject}: {category}"
+    return ordered
+
+
+def arxiv_to_subject_category(
+    primary_category: str | None,
+    categories: list[str] | None = None,
+) -> str | None:
+    """Map arXiv category codes to an MSC2020 ``subject_category``."""
+
+    for code in _ordered_categories(primary_category, categories):
+        mapped = ARXIV_CATEGORY_MAP.get(code)
+        if mapped is None:
+            continue
+
+        formatted = msc2020.subject_category(mapped)
+        if formatted:
+            return formatted
 
     return None
 
@@ -118,11 +140,11 @@ def arxiv_to_subject_category(
 def arxiv_category_names(
     categories: list[str] | None,
 ) -> list[str]:
-    """Human-readable category names for the mapped codes.
+    """MSC2020 class names for the mapped arXiv codes.
 
-    Deduplicated and in the order the codes appeared; used to fill
-    the paper's keywords so the recommendation engine can search on
-    them. Unknown codes are skipped.
+    Deduplicated and in the order the codes appeared; used to fill the
+    paper's keywords so the recommendation engine can search on them.
+    Unknown codes are skipped.
     """
 
     names: list[str] = []
@@ -132,8 +154,11 @@ def arxiv_category_names(
         if mapped is None:
             continue
 
-        category = mapped[1]
-        if category not in names:
-            names.append(category)
+        entry = msc2020.get(mapped)
+        if entry is None:
+            continue
+
+        if entry["name"] not in names:
+            names.append(entry["name"])
 
     return names

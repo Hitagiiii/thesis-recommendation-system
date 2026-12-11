@@ -3,7 +3,7 @@
 
    No payment is taken anywhere: the checkout is a demo dialog and
    the purchase is only a flag in local storage. This file holds the
-   pure pieces (price, bundle, grant maths) so they can be tested.
+   pure pieces (price, bundle, grant math) so they can be tested.
 
    The garden's secret quests (Pet and Garden) are NOT part of the
    pack: buying never completes them or their achievements.

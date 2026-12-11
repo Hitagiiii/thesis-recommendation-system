@@ -22,7 +22,7 @@ The keyword extraction uses two redundancy-control layers:
 DOI extraction (new):
     Scans the extracted PDF text directly for a DOI, the same "read
     what's already on the document before searching external
-    databases" approach Zotero's PDF metadata recognizer uses
+    databases" approach a reference manager's PDF metadata recognizer uses
     (recognizePDF.js looks for a DOI/ISBN in the extracted text and
     only falls back to a bibliographic search if none is found). A
     DOI found this way is far more reliable than the fuzzy
@@ -326,7 +326,7 @@ def _extract_abstract(
 
 
 # ---------------------------------------------------------------------
-# DOI extraction (Zotero-style: read it off the document first)
+# DOI extraction (read it off the document first)
 # ---------------------------------------------------------------------
 
 def _extract_doi(

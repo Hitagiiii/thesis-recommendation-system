@@ -60,7 +60,12 @@ import GardenAlmanac from "./GardenAlmanac";
 import { useHunt } from "../../state/hunt";
 import { useAchievements } from "../../state/achievements";
 import { readSeenTipCount, useSun } from "../../state/sun";
-import { addOwnedSkin, SKINS_KEY, useOwnedSkins } from "../../state/skins";
+import {
+  addOwnedSkin,
+  SKINS_CHANGED,
+  SKINS_KEY,
+  useOwnedSkins,
+} from "../../state/skins";
 import {
   TREE_GROWTH_TARGET,
   treeHeightByFertilizer,
@@ -89,7 +94,6 @@ const LEGACY_TRIVIA_KEY = "paperrec_wisdom_trivia";
    species id -> learned trivia ids. The old global list migrates
    into the starter maple's trunk. */
 const TRIVIA_BANK_KEY = "paperrec_knowledge_trivia_bank";
-const SPECIES_KEY = "paperrec_knowledge_species";
 const ASKS_KEY = "paperrec_tree_asks";
 
 const LAWN_COLS = 5;
@@ -152,26 +156,6 @@ function writeTriviaBank(bank: Record<TreeSpeciesId, string[]>) {
     window.localStorage.setItem(TRIVIA_BANK_KEY, JSON.stringify(bank));
     window.localStorage.removeItem(TRIVIA_KEY);
     window.localStorage.removeItem(LEGACY_TRIVIA_KEY);
-  } catch {
-    // best-effort
-  }
-}
-
-function readSpecies(): TreeSpeciesId {
-  try {
-    const raw = window.localStorage.getItem(SPECIES_KEY);
-    if (raw && TREE_SPECIES.some((species) => species.id === raw)) {
-      return raw as TreeSpeciesId;
-    }
-  } catch {
-    // best-effort
-  }
-  return DEFAULT_SPECIES;
-}
-
-function writeSpecies(id: TreeSpeciesId) {
-  try {
-    window.localStorage.setItem(SPECIES_KEY, id);
   } catch {
     // best-effort
   }
@@ -385,6 +369,7 @@ function SpeciesCard({
               growth={SPECIES_STAGE_FERT[species.id][3] / TREE_GROWTH_TARGET}
               cssScale={0.4}
               static
+              smooth
             />
           </span>
         ) : (
@@ -535,6 +520,7 @@ export default function TreeOfKnowledge({
     applyFertilizer,
     resetTree,
     plantSpecies,
+    species: plantedSpecies,
     cheats,
     activeCheats,
   } = useSun();
@@ -759,8 +745,10 @@ export default function TreeOfKnowledge({
 
   
 
-  const [speciesId, setSpeciesId] =
-    useState<TreeSpeciesId>(readSpecies);
+  /* The sun store is the single source of truth for which tree is
+     planted. The old local species key could disagree with it, so the
+     card could read one tree's height/charms while drawing another. */
+  const speciesId = plantedSpecies;
   /* The ACTIVE tree's own trunk; every species keeps its own. */
   const seenTrivia = triviaBank[speciesId] ?? [];
   const [current, setCurrent] = useState<Trivia | null>(null);
@@ -811,8 +799,11 @@ export default function TreeOfKnowledge({
     const t0 = performance.now();
     let raf = 0;
     const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / 900);
-      const ease = t * t * (3 - 2 * t);
+      const t = Math.min(1, (now - t0) / 1100);
+      /* Quintic smootherstep: the camera and the growth meet the next
+         stage with zero velocity and zero acceleration, so a chip
+         press does not read as a snap at either end. */
+      const ease = t * t * t * (t * (t * 6 - 15) + 10);
       setMorphG(from + (to - from) * ease);
       if (t < 1) raf = requestAnimationFrame(step);
     };
@@ -845,9 +836,10 @@ export default function TreeOfKnowledge({
       window.localStorage.removeItem(LEGACY_TRIVIA_KEY);
       window.localStorage.removeItem(TRIVIA_BANK_KEY);
       window.localStorage.removeItem(ASKS_KEY);
-      window.localStorage.removeItem(SPECIES_KEY);
       window.localStorage.removeItem(SKINS_KEY);
       window.localStorage.removeItem("paperrec_tree_size");
+      /* The seed bank listens for this instead of a full reload. */
+      window.dispatchEvent(new Event(SKINS_CHANGED));
     } catch {
       // best-effort
 
@@ -859,11 +851,8 @@ export default function TreeOfKnowledge({
     setFeedNote(null);
     setIdleLine(null);
     setBubbleClosed(false);
+    setPreviewStage(null);
     resetTree();
-
-    /* A fresh mount reflects the cleared species and skins: reload
-       (the growth also replays from the seed — ideal for testing). */
-    window.setTimeout(() => window.location.reload(), 250);
   }
 
   /* Interaction sparkles. */
@@ -993,8 +982,6 @@ export default function TreeOfKnowledge({
 
   function chooseSpecies(id: TreeSpeciesId) {
     setPreviewStage(null);
-    setSpeciesId(id);
-    writeSpecies(id);
     plantSpecies(id);
   }
 
@@ -1017,8 +1004,6 @@ export default function TreeOfKnowledge({
           return;
         }
         addOwnedSkin(id);
-        setSpeciesId(id);
-        writeSpecies(id);
         plantSpecies(id);
         spawnSparkles(6);
       },

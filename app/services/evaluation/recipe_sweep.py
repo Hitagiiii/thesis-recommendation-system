@@ -60,7 +60,7 @@ def preset_recipes() -> dict[str, tuple[float, float, float]]:
 
 
 class Components:
-    """One query's candidates with their three normalised component
+    """One query's candidates with their three normalized component
     scores, enough to rank under any weights."""
 
     def __init__(self, ids, tfidf, sbert, metadata):

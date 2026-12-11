@@ -18,7 +18,7 @@ Every read goes through an injectable `fetch(url) -> dict` so tests run
 offline, matching web_connections.py's seam.
 
 Best-effort by construction: a source that 404s, rate-limits, or answers
-with a shape we do not recognise contributes nothing and never raises.
+with a shape we do not recognize contributes nothing and never raises.
 The neighborhood is richer with these sources and correct without them.
 """
 
@@ -137,7 +137,7 @@ def _title_key(title: str | None) -> str:
 # will silently shrink the neighborhood on every call until someone
 # notices. Measured live, Europe PMC drops roughly every third connection
 # under load, so conflating the two would have hidden a real fault
-# behind apparently-correct behaviour.
+# behind apparently-correct behavior.
 def _no_record(source: str) -> dict:
     """The source answered, and has no record of this work."""
     return {"ok": False, "source": source, "reason": "no_record"}
@@ -671,7 +671,7 @@ def fetch_opencitations_references(
 #
 # Coverage is the limitation, not the interface: this indexes biomedicine
 # and the life sciences. A machine-learning or mathematics paper usually
-# resolves to nothing here, which is correct behaviour -- the source
+# resolves to nothing here, which is correct behavior -- the source
 # simply has no record -- and costs one request.
 EUROPE_PMC_BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 

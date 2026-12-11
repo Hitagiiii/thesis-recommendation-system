@@ -218,6 +218,7 @@ REVIEWED_FIELDS = (
     "publication_year",
     "doi",
     "subject_category",
+    "application_domain",
     "document_type",
     "citation_count",
 )
@@ -268,6 +269,7 @@ def build_paper(
         doi=merged.get("doi"),
         citation_count=merged.get("citation_count"),
         subject_category=merged.get("subject_category"),
+        application_domain=merged.get("application_domain"),
         document_type=merged.get("document_type"),
         source_filename=filename,
         extraction_method=EXTRACTION_METHODS[extension],
@@ -625,6 +627,7 @@ def complete_paper_manually(
         "publication_year",
         "doi",
         "subject_category",
+        "application_domain",
         "document_type",
         "citation_count",
     }

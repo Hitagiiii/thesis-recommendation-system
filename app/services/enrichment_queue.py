@@ -7,7 +7,7 @@ sources (plus retries/backoff) before the request could return. Those
 steps are network-bound and best-effort by contract, so they now run
 on a small bounded worker pool after the record is committed.
 
-This mirrors Zotero's import design:
+This mirrors a reference manager's import design:
 
     - folderImport.mjs splits import into four phases ("sniff for mime
       type, calculate md5, import as attachment, recognize") where the

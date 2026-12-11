@@ -2,65 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Source Sans 3 (SIL Open Font License) — latin subset, variable
+   weight 400–700. Self-hosted so the first paint has no third-party
+   font request and no FOUT from a blocked stylesheet. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
 
   /* ----------------------------------------------------
-     GITINGEST DESIGN LANGUAGE
-     Canvas #FFFDF8 · ink gray-900 · muted gray-600
-     3px outlines on every interactive surface · 4px radius
-     Accent (primary + active fill) is theme-selectable.
-     Field blue = main input fill.
-     Depth = sibling slab (bg-ink, translate 4px/4px), never a blur.
-     Hairline only for incidental row separators.
-     No pills, no tracked all-caps labels, no state colors.
-
-     The full palette is theme-selectable: canvas, ink,
-     hairline, field and the neutral ramp all shift per
-     theme (see src/theme.tsx). These :root values are the
-     amber defaults.
+     REFERENCE-MANAGER DESIGN LANGUAGE
+     Neutral canvas · white panels · one cool blue action color ·
+     1px hairlines · 6px radius · depth from a soft shadow, never
+     from a slab. The classic skin restores the arcade layer
+     (3px ink outlines, Pixelify Sans, stepped easing) below.
      ---------------------------------------------------- */
-  --canvas: 255 250 240;
-  --surface: 254 247 236;   /* amber theme's accent-tinted card; applied themes override */
-  --surface-alt: 254 242 222;
-  --hairline: 242 239 230;
-  --ink: 44 62 80;
-  --muted: 99 112 126;
-  --field: 254 242 220;
-  --accent: 243 156 18;
-  --accent-soft: 253 236 207;
+  --canvas: 245 247 250;
+  --surface: 255 255 255;
+  --surface-alt: 237 241 245;
+  --hairline: 222 228 234;
+  --ink: 27 42 56;
+  --muted: 82 98 115;
+  --field: 255 255 255;
+  --accent: 15 98 168;
+  --accent-soft: 230 240 250;
+  --brand: 200 16 46;
 
-  /* Pipeline signal colors (amber defaults — tonal shades of the
-     accent, see src/theme.tsx). */
-  --signal-tfidf: 243 156 18;
-  --signal-sbert: 165 184 9;
-  --signal-meta: 243 38 12;
+  /* Pipeline signal colors (theme-tuned defaults). */
+  --signal-tfidf: 15 98 168;
+  --signal-sbert: 20 132 116;
+  --signal-meta: 178 106 20;
 
-  /* Subject tag colors (amber defaults — accent ±150°). */
-  --tag-cs: 12 217 243;
-  --tag-math: 38 12 243;
+  /* Subject tag colors. */
+  --tag-cs: 15 98 168;
+  --tag-math: 110 86 207;
 
   /* Auto-legibility: text on accent / ink fills (computed per
      theme at runtime — see src/theme.tsx). */
-  --on-accent: 44 62 80;
+  --on-accent: 255 255 255;
   --on-ink: 255 255 255;
 
-  /* Neutral ramp (amber defaults) — theme-swappable. */
-  --gray-50: 249 244 235;
-  --gray-100: 244 241 232;
-  --gray-200: 242 239 230;
-  --gray-300: 221 220 214;
-  --gray-400: 172 179 185;
-  --gray-500: 140 148 155;
-  --gray-600: 99 112 126;
-  --gray-700: 82 98 115;
-  --gray-800: 56 74 92;
-  --gray-900: 44 62 80;
-  --gray-950: 26 35 44;
+  /* Neutral ramp (cool gray). */
+  --gray-50: 248 250 252;
+  --gray-100: 243 246 249;
+  --gray-200: 232 237 242;
+  --gray-300: 214 222 230;
+  --gray-400: 166 178 190;
+  --gray-500: 124 138 152;
+  --gray-600: 82 98 115;
+  --gray-700: 63 78 93;
+  --gray-800: 43 58 72;
+  --gray-900: 27 42 56;
+  --gray-950: 16 27 38;
 
-  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  /* Type */
+  --font-body: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --katana-fast: 140ms;
+  --katana-base: 200ms;
+  --katana-slow: 260ms;
+  --katana-ease: cubic-bezier(0.22, 0.85, 0.24, 1);
+
+  font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The classic skin restores the original pixel display face. */
+:root[data-ui="classic"] {
+  --font-display: "Pixelify Sans", var(--font-body);
 }
 
 html { background: rgb(var(--canvas)); }
@@ -79,8 +102,9 @@ body {
 
 button, input, select, textarea { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid rgb(var(--ink));
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
+  border-radius: 3px;
 }
 
 /* Headings are tight, bold sans — no serif, no all-caps display type. */
@@ -91,82 +115,162 @@ h1, h2, h3 {
 }
 
 /* ============================================================
-   PIXEL-FORM CONSISTENCY
-   Placeholders, buttons, and form controls run the pixel display
-   font (Pixelify Sans) like the rest of the retro chrome; body
-   paragraphs stay Inter for readability.
+   CONTROLS
+   The modern skin uses the UI face everywhere. The classic skin
+   swaps --font-display back to Pixelify Sans.
    ============================================================ */
 button,
 input,
 select,
 textarea {
-  font-family: var(--font-display, "Pixelify Sans", "Inter", system-ui, sans-serif);
-  letter-spacing: 0.02em;
+  font-family: var(--font-display);
+  letter-spacing: 0;
 }
 
 
 
 @layer components {
-  /* Retro display font for the header chrome and arcade labels. */
+  /* The UI face. Classic mode remaps --font-display to Pixelify Sans. */
   .font-pixelify {
-    font-family: var(--font-display, "Pixelify Sans", "Inter", system-ui, sans-serif);
-    letter-spacing: 0.02em;
+    font-family: var(--font-display);
+    letter-spacing: 0;
   }
 
+  .ui-button {
+    @apply relative z-10 inline-flex min-h-9 items-center justify-center gap-2 rounded-md border bg-surface px-3 text-sm font-semibold text-ink shadow-sm transition-[background-color,border-color,box-shadow,color,filter] disabled:cursor-not-allowed disabled:opacity-50;
+    border-color: rgb(var(--gray-300));
+    transition-duration: var(--katana-fast);
+    transition-timing-function: var(--katana-ease);
+  }
+  .ui-button:hover {
+    border-color: rgb(var(--gray-400));
+    background-color: rgb(var(--gray-50));
+  }
+  .ui-button-primary {
+    @apply bg-accent text-onAccent;
+    border-color: rgb(var(--accent));
+  }
+  .ui-button-primary:hover {
+    border-color: rgb(var(--accent));
+    background-color: rgb(var(--accent));
+    filter: brightness(1.07);
+  }
+  .ui-button-secondary {
+    @apply bg-surface text-ink;
+  }
+  .ui-button-quiet {
+    @apply border-transparent bg-transparent text-ink shadow-none;
+  }
+  .ui-button-quiet:hover {
+    @apply border-transparent bg-surfaceAlt;
+  }
+  .ui-button-danger {
+    @apply bg-surface text-ink;
+    border-color: rgb(var(--gray-300));
+    color: rgb(160 30 45);
+  }
+  .ui-button-danger:hover {
+    background-color: rgb(253 242 243);
+    border-color: rgb(200 120 130);
+  }
 
-
-  .ui-button { @apply relative z-10 inline-flex min-h-9 items-center justify-center gap-2 rounded border-[3px] border-gray-900 px-3 text-sm font-bold text-ink transition-[filter,background-color,color] disabled:cursor-not-allowed disabled:opacity-50; }
-  .ui-button-primary { @apply bg-accent text-onAccent hover:brightness-110 active:brightness-90; }
-  .ui-button-secondary { @apply bg-white text-ink hover:bg-accent hover:text-onAccent; }
-  .ui-button-quiet { @apply border-transparent bg-transparent text-ink hover:border-gray-900 hover:bg-white; }
-  .ui-button-danger { @apply bg-gray-900 text-onInk hover:brightness-125; }
-
-  .ui-input { @apply block w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2 text-sm font-medium text-ink placeholder:text-muted focus:outline-none; }
+  .ui-input {
+    @apply block w-full rounded-md border bg-field px-3 py-2 text-sm text-ink placeholder:text-muted focus:outline-none;
+    border-color: rgb(var(--gray-300));
+    transition: border-color var(--katana-fast) var(--katana-ease),
+      box-shadow var(--katana-fast) var(--katana-ease);
+  }
+  .ui-input:focus {
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.16);
+  }
 
   /* Placeholder copy renders a step smaller than the value text so
      typed input stays visually dominant. */
   input::placeholder,
   textarea::placeholder {
-    font-size: 0.85em;
+    font-size: 0.9em;
   }
 
   /* Library mode hides researcher-grade controls (pipeline presets,
      dials, MMR) — the librarian picks the ranking, the visitor
-     searches. See state/siteMode.tsx for the larger type scale. */
+     searches. */
   [data-site-mode="library"] [data-pro-only] {
     display: none;
   }
 
-  /* Form labels use the pixel display font; at Pixelify Sans' tighter
-     metrics the old Inter sizes (14px/12px) read too small, so field
-     labels run at 16px and compact filter labels at 14px. */
   .field-label {
-    @apply block text-base font-bold text-ink;
-    font-family: var(--font-display, "Pixelify Sans", "Inter", system-ui, sans-serif);
-    letter-spacing: 0.03em;
+    @apply block text-sm font-semibold text-ink;
+    letter-spacing: 0;
   }
 
-  .surface { @apply rounded border-[3px] border-gray-900 bg-surface; }
-  .empty-state { @apply rounded border-[3px] border-gray-900 bg-surface px-6 py-14 text-center; }
+  .surface {
+    @apply rounded-lg border bg-surface shadow-sm;
+    border-color: rgb(var(--gray-200));
+  }
+  .empty-state {
+    @apply rounded-lg border bg-surface px-6 py-14 text-center shadow-sm;
+    border-color: rgb(var(--gray-200));
+  }
 
-  .paper-row { @apply border-b border-gray-200 px-4 py-4 transition-colors last:border-b-0 hover:bg-canvas; }
+  .paper-row {
+    @apply border-b px-4 py-3 transition-colors last:border-b-0;
+    border-color: rgb(var(--gray-200));
+  }
+  .paper-row:hover {
+    background-color: rgb(var(--surface-alt));
+  }
   .paper-title {
-    @apply text-sm font-bold leading-5 text-ink hover:underline;
-    font-family: var(--font-display, "Pixelify Sans", "Inter", system-ui, sans-serif);
+    @apply text-sm font-semibold leading-5 text-ink hover:underline;
+    text-decoration-color: rgb(var(--accent) / 0.45);
+    text-underline-offset: 2px;
   }
-  .paper-actions { @apply mt-3 flex flex-wrap items-center gap-2; }
+  .paper-actions {
+    @apply mt-3 flex flex-wrap items-center gap-2;
+  }
 
   .filter-label {
-    @apply mb-1.5 block text-sm font-bold text-ink;
-    font-family: var(--font-display, "Pixelify Sans", "Inter", system-ui, sans-serif);
-    letter-spacing: 0.03em;
+    @apply mb-1.5 block text-xs font-semibold text-muted;
+    letter-spacing: 0.04em;
   }
 
-  /* No state colors: state is carried by wording and outline style
-     (solid = blocking error, dashed = advisory). */
-  .status-error { @apply rounded border-[3px] border-gray-900 bg-white px-3 py-2 text-sm font-medium text-ink; }
-  .status-success { @apply rounded border-[3px] border-gray-900 bg-accent px-3 py-2 text-sm font-medium text-onAccent; }
-  .status-warning { @apply rounded border-[3px] border-dashed border-gray-900 bg-canvas px-3 py-2 text-sm font-medium text-ink; }
+  /* State is carried by wording plus a left rule, so color is never
+     the only signal (WCAG 1.4.1). */
+  .status-error {
+    @apply rounded-md border bg-surface px-3 py-2 text-sm text-ink;
+    border-color: rgb(214 170 176);
+    border-left: 3px solid rgb(176 32 50);
+  }
+  .status-success {
+    @apply rounded-md border bg-surface px-3 py-2 text-sm text-ink;
+    border-color: rgb(168 204 190);
+    border-left: 3px solid rgb(23 122 94);
+  }
+  .status-warning {
+    @apply rounded-md border border-dashed bg-surface px-3 py-2 text-sm text-ink;
+    border-color: rgb(var(--gray-300));
+  }
+}
+
+/* Visible only when it takes focus (WCAG 2.4.1 Bypass Blocks). */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: 10000;
+  transform: translateY(-160%);
+  border-radius: 6px;
+  background: rgb(var(--ink));
+  color: rgb(var(--on-ink));
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform var(--katana-fast) var(--katana-ease);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid rgb(var(--accent));
+  outline-offset: 2px;
 }
 
 /* ============================================================
@@ -740,6 +844,14 @@ textarea {
   100% {
     transform: translateY(-14px) scale(1.15);
     opacity: 0;
+  }
+}
+
+/* The idle speech bubble is wider than a phone screen; the pet and its
+   click-open tip panel remain available. */
+@media (max-width: 640px) {
+  .pet-speech-bubble {
+    display: none;
   }
 }
 
@@ -1392,7 +1504,7 @@ html[data-garden-theme="blossom"] {
 }
 
 /* Cluster guides on the similar-papers graph: a leader line that draws
-   itself in, flows afterwards, and ends in a dot that rings. */
+   itself in, flows afterward, and ends in a dot that rings. */
 .cluster-guide-line {
   stroke-dasharray: 100;
   animation: cluster-guide-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1855,4 +1967,1101 @@ optgroup {
   html select:not([multiple]):not([size]) option::checkmark {
     display: none;
   }
+}
+
+/* ============================================================
+   MODERN SKIN — reference-manager layer
+   This block lands after the arcade layer, so the same markup
+   (built over months of retro screens) resolves to the clean
+   workspace without a page-by-page class rewrite. The classic skin
+   keeps the original painting: every rule below is scoped to
+   html[data-ui="modern"].
+   ============================================================ */
+
+[data-ui="modern"] {
+  --shell-rail: #16283a;
+  --shell-rail-hover: #1f3549;
+  --shell-rail-ink: #c9d6e2;
+  --shell-rail-ink-strong: #ffffff;
+  --control-radius: 6px;
+  --panel-radius: 8px;
+}
+
+/* --- 1. Outlines: 1px hairlines instead of 2–3px ink rules -------- */
+
+[data-ui="modern"] .border-\[3px\],
+[data-ui="modern"] .border-\[2px\],
+[data-ui="modern"] .border-t-\[3px\],
+[data-ui="modern"] .border-b-\[3px\],
+[data-ui="modern"] .border-l-\[3px\],
+[data-ui="modern"] .border-r-\[3px\],
+[data-ui="modern"] .border-y-\[3px\],
+[data-ui="modern"] .border-t-\[2px\],
+[data-ui="modern"] .border-b-\[2px\],
+[data-ui="modern"] .border-l-\[2px\],
+[data-ui="modern"] .border-r-\[2px\] {
+  border-width: 1px !important;
+}
+
+/* Ink outlines become the panel hairline. Active states keep their
+   background fill, so meaning is never carried by the border alone. */
+[data-ui="modern"] .border-gray-900,
+[data-ui="modern"] .border-gray-800,
+[data-ui="modern"] .border-gray-700 {
+  border-color: rgb(var(--gray-300)) !important;
+}
+
+[data-ui="modern"] .border-b-gray-900,
+[data-ui="modern"] .border-t-gray-900,
+[data-ui="modern"] .border-l-gray-900,
+[data-ui="modern"] .border-r-gray-900 {
+  border-color: rgb(var(--gray-200)) !important;
+}
+
+/* Focus is the one place the accent is a border. */
+[data-ui="modern"] :focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+/* --- 2. Type: the display face is the UI face --------------------- */
+
+[data-ui="modern"] .font-pixelify {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* The old micro-labels were pixel-font all-caps; keep them quiet
+   instead of shouting. This only affects labels already styled mono. */
+[data-ui="modern"] .font-mono.uppercase {
+  letter-spacing: 0.08em;
+}
+
+/* Decorative cursors and glitch loops are part of the arcade, not
+   the reference manager. */
+[data-ui="modern"] .animate-blink,
+[data-ui="modern"] .animate-glitch,
+[data-ui="modern"] .retro-wiggle,
+[data-ui="modern"] .animate-rec {
+  animation: none !important;
+}
+
+/* --- 3. Motion: OpenKatana-style cuts ----------------------------
+   The transition vocabulary is borrowed from OpenKatana's editing
+   engine: hard cut, whip-pan, blade wipe and morph. Only transform,
+   opacity and clip-path are animated, so every cut stays on the
+   compositor. 140–220ms keeps navigation feeling immediate.
+   ------------------------------------------------------------------ */
+
+@keyframes katana-cut-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.995);
+    clip-path: inset(0 0 6% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes katana-blade-sweep {
+  from {
+    transform: translate3d(-40%, 0, 0) skewX(-14deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(340%, 0, 0) skewX(-14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes katana-vt-out {
+  to {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0) scale(0.995);
+  }
+}
+
+@keyframes katana-vt-in {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0) scale(0.995);
+  }
+}
+
+[data-ui="modern"] .animate-route-in {
+  animation: katana-cut-in var(--katana-base) var(--katana-ease) both;
+}
+
+[data-ui="modern"] .pixel-ease {
+  transition-timing-function: var(--katana-ease) !important;
+  transition-duration: var(--katana-fast) !important;
+}
+
+/* One blade pass per route, drawn by the shell. The wrapper clips the
+   sweep so it cannot widen the scrollable content. */
+.katana-blade-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.katana-blade {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(var(--accent) / 0.07) 45%,
+    rgb(var(--accent) / 0.16) 50%,
+    rgb(var(--accent) / 0.07) 55%,
+    transparent 100%
+  );
+  animation: katana-blade-sweep 380ms var(--katana-ease) 1 both;
+}
+
+/* View Transitions: used for in-workspace selection changes, not
+   whole-page swaps. Browsers without support simply cut instantly. */
+::view-transition-old(root) {
+  animation: katana-vt-out 120ms ease-out both;
+}
+::view-transition-new(root) {
+  animation: katana-vt-in 200ms var(--katana-ease) both;
+}
+
+.katana-fade {
+  animation: katana-cut-in var(--katana-fast) var(--katana-ease) both;
+}
+
+/* --- 4. App shell ------------------------------------------------ */
+
+.app-shell {
+  display: flex;
+  min-height: 100dvh;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+}
+
+.app-rail {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  width: 68px;
+  flex: 0 0 68px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100dvh;
+  padding: 10px 6px 14px;
+  background: var(--shell-rail);
+  color: var(--shell-rail-ink);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.app-rail::-webkit-scrollbar { display: none; }
+
+.app-rail-link {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 6px;
+  padding: 6px 2px;
+  color: var(--shell-rail-ink);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--katana-fast) var(--katana-ease),
+    color var(--katana-fast) var(--katana-ease);
+}
+.app-rail-link:hover {
+  background: var(--shell-rail-hover);
+  color: var(--shell-rail-ink-strong);
+}
+.app-rail-link[aria-current="page"] {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--shell-rail-ink-strong);
+}
+.app-rail-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #7fb6e8;
+}
+.app-rail-link:focus-visible {
+  outline: 2px solid #9cc6ee;
+  outline-offset: -2px;
+}
+.app-rail-link[data-locked="true"] {
+  opacity: 0.5;
+}
+
+.app-main-column {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  min-height: 56px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  border-bottom: 1px solid rgb(var(--gray-200));
+  background: rgb(var(--surface) / 0.96);
+  padding: 8px 20px;
+  backdrop-filter: blur(8px);
+}
+
+.app-content {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 32px;
+}
+
+@media (max-width: 767px) {
+  .app-content { padding: 14px 12px 24px; }
+  .app-topbar { padding: 8px 12px; }
+}
+
+/* Global search in the toolbar. */
+.app-search {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(var(--gray-300));
+  border-radius: var(--control-radius);
+  background: rgb(var(--gray-50));
+  padding: 0 10px;
+  height: 36px;
+  transition: border-color var(--katana-fast) var(--katana-ease),
+    background-color var(--katana-fast) var(--katana-ease),
+    box-shadow var(--katana-fast) var(--katana-ease);
+}
+.app-search:focus-within {
+  border-color: rgb(var(--accent));
+  background: rgb(var(--surface));
+  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.14);
+}
+.app-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: rgb(var(--ink));
+}
+.app-search input::placeholder { color: rgb(var(--muted)); }
+
+.app-icon-button {
+  display: inline-flex;
+  height: 36px;
+  width: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: rgb(var(--ink));
+  transition: background-color var(--katana-fast) var(--katana-ease);
+}
+.app-icon-button:hover { background: rgb(var(--gray-100)); }
+
+/* Mobile navigation drawer. */
+.app-mobile-nav {
+  border-bottom: 1px solid rgb(var(--gray-200));
+  background: rgb(var(--surface));
+  padding: 8px;
+}
+.app-mobile-nav a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: rgb(var(--ink));
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.app-mobile-nav a:hover { background: rgb(var(--gray-100)); }
+.app-mobile-nav a[aria-current="page"] {
+  background: rgb(var(--accent-soft));
+  color: rgb(var(--accent));
+  font-weight: 600;
+}
+
+/* --- 5. Workspace primitives ------------------------------------ */
+
+.workspace-panel {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: var(--panel-radius);
+  background: rgb(var(--surface));
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+}
+
+.pane-header {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgb(var(--gray-200));
+  padding: 0 14px;
+  background: rgb(var(--surface));
+}
+
+.pane-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+
+/* Underline tabs. */
+.pane-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  border-bottom: 1px solid rgb(var(--gray-200));
+  padding: 0 8px;
+  background: rgb(var(--surface));
+}
+.pane-tab {
+  position: relative;
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--muted));
+  font-size: 13px;
+  font-weight: 600;
+  transition: color var(--katana-fast) var(--katana-ease);
+}
+.pane-tab:hover { color: rgb(var(--ink)); }
+.pane-tab[aria-selected="true"],
+.pane-tab[aria-pressed="true"] {
+  color: rgb(var(--accent));
+}
+.pane-tab[aria-selected="true"]::after,
+.pane-tab[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: rgb(var(--accent));
+}
+
+/* Library table. */
+.library-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.library-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid rgb(var(--gray-200));
+  background: rgb(var(--surface));
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+  white-space: nowrap;
+}
+.library-table tbody tr {
+  border-bottom: 1px solid rgb(var(--gray-200));
+  transition: background-color var(--katana-fast) var(--katana-ease);
+}
+.library-table tbody tr:hover { background: rgb(var(--gray-50)); }
+.library-table tbody tr[aria-selected="true"] {
+  background: rgb(var(--accent-soft));
+  box-shadow: inset 3px 0 0 rgb(var(--accent));
+}
+.library-table td {
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+/* Sidebar collections. */
+.collection-group + .collection-group {
+  margin-top: 14px;
+  border-top: 1px solid rgb(var(--gray-200));
+  padding-top: 12px;
+}
+.collection-label {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+.collection-link {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 5px;
+  padding: 6px 10px;
+  color: rgb(var(--ink));
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color var(--katana-fast) var(--katana-ease);
+}
+.collection-link:hover { background: rgb(var(--gray-100)); }
+.collection-link[aria-current="true"] {
+  background: rgb(var(--accent-soft));
+  color: rgb(var(--accent));
+  font-weight: 600;
+}
+.collection-count {
+  margin-left: auto;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--muted));
+}
+
+/* Details metadata. */
+.meta-grid {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px 12px;
+  font-size: 13px;
+}
+.meta-grid dt {
+  color: rgb(var(--muted));
+  font-weight: 600;
+}
+.meta-grid dd {
+  margin: 0;
+  color: rgb(var(--ink));
+  overflow-wrap: anywhere;
+}
+
+/* --- 6. The classic skin opt-in ---------------------------------- */
+
+html[data-ui="classic"] .modern-only { display: none !important; }
+html[data-ui="modern"] .classic-only { display: none !important; }
+
+/* --- 7. Reduced motion ------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ui="modern"] .animate-route-in,
+  .katana-blade,
+  .katana-fade,
+  .lightbox-pop,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  [data-ui="modern"] .pixel-ease,
+  .app-rail-link,
+  .collection-link,
+  .library-table tbody tr,
+  .pane-tab {
+    transition: none !important;
+  }
+
+  html { scroll-behavior: auto !important; }
+}
+
+/* Responsive variants of the thick outline (one call site today). */
+[data-ui="modern"] .sm\:border-\[3px\] {
+  border-width: 1px !important;
+}
+
+/* ============================================================
+   MODERN MOTION + FORM CHROME (final overrides)
+   ============================================================ */
+
+[data-ui="modern"] .animate-step-in {
+  animation: katana-cut-in 220ms var(--katana-ease) both;
+}
+
+[data-ui="modern"] .animate-pop-in,
+[data-ui="modern"] .animate-coin-pop,
+[data-ui="modern"] .pixel-explode {
+  animation: katana-cut-in 180ms var(--katana-ease) both;
+}
+
+/* Native select popups follow the reference-manager panel. */
+[data-ui="modern"] select:not([multiple]):not([size])::picker(select) {
+  margin-top: 4px;
+  padding: 4px;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 8px;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  box-shadow: 0 8px 24px rgb(16 27 38 / 0.12);
+}
+[data-ui="modern"] select:not([multiple]):not([size]) option {
+  padding: 7px 10px;
+  border-radius: 5px;
+}
+[data-ui="modern"] select:not([multiple]):not([size]) option:checked {
+  background: rgb(var(--accent));
+  color: rgb(var(--on-accent));
+}
+
+/* A quiet scrollbar for the workspace panes. */
+[data-ui="modern"] .app-content,
+[data-ui="modern"] .cat-panel {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--gray-300)) transparent;
+}
+
+/* Chrome's autofill should not repaint the fields yellow. */
+[data-ui="modern"] input:-webkit-autofill,
+[data-ui="modern"] input:-webkit-autofill:hover,
+[data-ui="modern"] input:-webkit-autofill:focus {
+  -webkit-text-fill-color: rgb(var(--ink));
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--surface)) inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* Native select rendering is more predictable than Chrome's
+   experimental base-select inside the compact filter rail. */
+[data-ui="modern"] select:not([multiple]):not([size]) {
+  appearance: auto;
+}
+
+/* ============================================================
+   ARENA — the study console
+   The battle cabinet keeps its structure (query field, depth,
+   high-score table) but drops the arcade paint: a light panel, one
+   accent header, and ordinary field chrome.
+   ============================================================ */
+[data-ui="modern"] [data-arena-cabinet] {
+  border: 1px solid rgb(var(--gray-200)) !important;
+  border-radius: 10px;
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04) !important;
+}
+[data-ui="modern"] [data-arena-cabinet] .bg-gray-950,
+[data-ui="modern"] [data-arena-cabinet] .bg-gray-900 {
+  background-color: rgb(var(--gray-50)) !important;
+}
+[data-ui="modern"] [data-arena-cabinet] [class*="text-onInk"] {
+  color: rgb(var(--ink)) !important;
+}
+[data-ui="modern"] [data-arena-cabinet] [class*="border-onInk"],
+[data-ui="modern"] [data-arena-cabinet] [class*="border-black/60"] {
+  border-color: rgb(var(--gray-300)) !important;
+}
+[data-ui="modern"] [data-arena-cabinet] [class*="border-black/60"] {
+  box-shadow: none !important;
+}
+[data-ui="modern"] [data-arena-cabinet] input::placeholder {
+  color: rgb(var(--muted)) !important;
+}
+[data-ui="modern"] [data-arena-cabinet] input,
+[data-ui="modern"] [data-arena-cabinet] select {
+  background-color: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border-color: rgb(var(--gray-300)) !important;
+  border-radius: 5px;
+}
+[data-ui="modern"] [data-arena-cabinet] .font-pixelify {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+[data-ui="modern"] [data-arena-cabinet] [class*="shadow-[inset"] {
+  box-shadow: none !important;
+}
+
+/* Arena chrome: white section headers instead of the arcade marquee. */
+[data-ui="modern"] [data-arena-cabinet] > div:first-child {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border-bottom: 1px solid rgb(var(--gray-200)) !important;
+}
+[data-ui="modern"] [data-arena-cabinet] > div:first-child svg {
+  display: none;
+}
+[data-ui="modern"] [data-arena-cabinet] > div:first-child .font-pixelify {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 16px;
+}
+[data-ui="modern"] [data-arena-cabinet] > div:first-child [class*="text-onAccent"] {
+  color: rgb(var(--muted)) !important;
+}
+
+[data-ui="modern"] [data-arena-log] {
+  border: 1px solid rgb(var(--gray-200)) !important;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04) !important;
+}
+[data-ui="modern"] [data-arena-log] > div:first-child {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border-bottom: 1px solid rgb(var(--gray-200)) !important;
+}
+[data-ui="modern"] [data-arena-log] > div:first-child .font-pixelify {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+[data-ui="modern"] [data-arena-log] > div:first-child [class*="text-onInk"] {
+  color: rgb(var(--muted)) !important;
+}
+
+/* ============================================================
+   LAB — reference-manager instrument panel
+   The notebook grid and tape strips belong to the classic skin; the
+   modern skin uses a plain sheet and labelled panels.
+   ============================================================ */
+[data-ui="modern"] .lab-sheet {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 10px;
+  background-color: rgb(var(--surface));
+  background-image: none;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+  padding: 1.25rem;
+}
+[data-ui="modern"] .lab-hazard {
+  height: 2px;
+  border-radius: 0;
+  background: rgb(var(--accent) / 0.45);
+}
+[data-ui="modern"] .lab-strip {
+  margin-top: 0.65rem;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgb(var(--muted));
+}
+[data-ui="modern"] .lab-card {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+  padding: 1.35rem 1rem 1rem;
+}
+[data-ui="modern"] .lab-card::after { display: none; }
+[data-ui="modern"] .lab-card--ink {
+  background: rgb(var(--gray-50));
+  color: rgb(var(--ink));
+  border-color: rgb(var(--gray-200));
+}
+[data-ui="modern"] .lab-label {
+  background: rgb(var(--surface));
+  color: rgb(var(--muted));
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 7px;
+}
+[data-ui="modern"] .lab-label--hot {
+  background: rgb(var(--accent-soft));
+  color: rgb(var(--accent));
+  border-color: rgb(var(--accent) / 0.25);
+}
+[data-ui="modern"] .lab-readout {
+  border: 1px solid rgb(var(--gray-300));
+  border-radius: 5px;
+  background: rgb(var(--surface));
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   EVALUATION — modern Arena results, Tournament and Sweep
+   The three instruments keep their structure and copy voice; the
+   modern skin removes the arcade paint and uses the same panel,
+   table and metric language as the rest of the reference manager.
+   ============================================================ */
+
+[data-ui="modern"] [data-tournament-cabinet],
+[data-ui="modern"] [data-tournament-log] {
+  border: 1px solid rgb(var(--gray-200)) !important;
+  border-radius: 10px;
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) .bg-gray-950,
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) .bg-gray-900 {
+  background-color: rgb(var(--gray-50)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) .bg-gray-800 {
+  background-color: rgb(var(--surface)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="border-gray-900"],
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="border-gray-700"],
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="border-onInk"],
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="border-black/60"] {
+  border-color: rgb(var(--gray-200)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="border-[3px]"],
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="border-[2px]"] {
+  border-width: 1px !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-results]) button[class*="bg-accent"] {
+  border-color: rgb(var(--accent)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="text-onInk"] {
+  color: rgb(var(--ink)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="text-onInk/"] {
+  color: rgb(var(--muted)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="divide-gray-900"] > * {
+  border-color: rgb(var(--gray-200)) !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) .font-pixelify {
+  font-family: var(--font-body) !important;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) [class*="shadow-[inset"] {
+  box-shadow: none !important;
+}
+
+[data-ui="modern"] :is([data-arena-results], [data-tournament-cabinet], [data-tournament-results], [data-tournament-log], [data-sweep]) .animate-blink {
+  animation: none !important;
+}
+
+[data-ui="modern"] [data-tournament-cabinet] input,
+[data-ui="modern"] [data-tournament-cabinet] select,
+[data-ui="modern"] [data-sweep] input,
+[data-ui="modern"] [data-sweep] select {
+  background-color: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border-color: rgb(var(--gray-300)) !important;
+  border-radius: 5px;
+}
+
+[data-ui="modern"] [data-tournament-cabinet] input::placeholder {
+  color: rgb(var(--muted)) !important;
+}
+
+[data-ui="modern"] [data-tournament-cabinet] .text-red-300 {
+  color: rgb(var(--brand)) !important;
+}
+
+/* Cabinet chrome: the marquee becomes a normal panel header. */
+[data-ui="modern"] [data-tournament-cabinet] > div:first-child {
+  background: rgb(var(--surface)) !important;
+  color: rgb(var(--ink)) !important;
+  border-bottom: 1px solid rgb(var(--gray-200)) !important;
+}
+
+[data-ui="modern"] [data-tournament-cabinet] > div:first-child svg {
+  display: none;
+}
+
+[data-ui="modern"] [data-tournament-cabinet] > div:first-child .font-pixelify {
+  color: rgb(var(--ink)) !important;
+  font-size: 16px;
+}
+
+[data-ui="modern"] [data-tournament-cabinet] > div:first-child [class*="text-onAccent"] {
+  color: rgb(var(--muted)) !important;
+}
+
+/* The one primary action in the Tournament setup. */
+[data-ui="modern"] [data-tournament-cabinet] [data-tournament-run] {
+  border: 1px solid rgb(var(--accent)) !important;
+  border-radius: 6px;
+  background: rgb(var(--accent)) !important;
+  color: rgb(var(--on-accent)) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding: 0.5rem 1rem;
+  box-shadow: none !important;
+  text-transform: none;
+  transition: filter var(--katana-fast) var(--katana-ease);
+}
+
+[data-ui="modern"] [data-tournament-cabinet] [data-tournament-run]:hover {
+  filter: brightness(1.08);
+}
+
+[data-ui="modern"] [data-tournament-cabinet] [data-tournament-run]:active {
+  transform: none;
+}
+
+/* The tournament result tabs are a segmented control, not cartridges. */
+[data-ui="modern"] [data-tournament-results] > div:first-child {
+  background: rgb(var(--gray-50)) !important;
+  border: 1px solid rgb(var(--gray-200)) !important;
+  border-radius: 8px;
+  padding: 3px;
+}
+
+[data-ui="modern"] [data-tournament-results] > div:first-child button {
+  border-radius: 6px;
+}
+
+/* The Arena result rail follows the same segmented treatment. */
+[data-ui="modern"] [data-arena-results] > div:first-child {
+  background: rgb(var(--gray-50)) !important;
+  border: 1px solid rgb(var(--gray-200)) !important;
+  border-radius: 8px;
+  padding: 3px;
+}
+
+[data-ui="modern"] [data-arena-results] > div:first-child button {
+  border-radius: 6px;
+}
+
+/* The history rows and the tournament log use hairlines. */
+[data-ui="modern"] [data-tournament-log] > div:first-child {
+  background: rgb(var(--surface)) !important;
+  border-bottom: 1px solid rgb(var(--gray-200)) !important;
+}
+
+[data-ui="modern"] [data-tournament-log] > div:first-child .font-pixelify {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+
+[data-ui="modern"] [data-tournament-log] > div:first-child [class*="text-onInk"] {
+  color: rgb(var(--muted)) !important;
+}
+
+/* Sweep: the triangle is a figure, not a pixel diagram. */
+[data-ui="modern"] [data-sweep] svg polygon {
+  stroke: rgb(var(--gray-300));
+}
+
+[data-ui="modern"] [data-sweep] svg text {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+[data-ui="modern"] [data-sweep] table {
+  font-family: var(--font-body);
+}
+
+[data-ui="modern"] [data-sweep] table thead tr {
+  border-bottom-color: rgb(var(--gray-200)) !important;
+}
+
+/* Classic tournament keeps its dark cabinet; the shared progress
+   component uses light-theme utility classes in the modern skin. */
+[data-ui="classic"] [data-tournament-cabinet] .text-ink {
+  color: rgb(var(--on-ink)) !important;
+}
+
+[data-ui="classic"] [data-tournament-cabinet] .text-muted {
+  color: rgb(var(--on-ink) / 0.62) !important;
+}
+
+[data-ui="classic"] [data-tournament-cabinet] [class*="bg-[rgb(var(--gray-50))]"],
+[data-ui="classic"] [data-tournament-cabinet] [class*="bg-[rgb(var(--gray-100))]"] {
+  background-color: rgb(var(--on-ink) / 0.08) !important;
+}
+
+[data-ui="classic"] [data-tournament-cabinet] [class*="border-[rgb(var(--gray-200))]"],
+[data-ui="classic"] [data-tournament-cabinet] [class*="border-[rgb(var(--gray-300))]"] {
+  border-color: rgb(var(--on-ink) / 0.28) !important;
+}
+
+[data-ui="classic"] [data-tournament-cabinet] .bg-surface {
+  background-color: rgb(var(--on-ink) / 0.06) !important;
+}
+
+[data-ui="classic"] [data-tournament-cabinet] [class*="text-[rgb(var(--brand))]"] {
+  color: rgb(252 165 165) !important;
+}
+
+/* ============================================================
+   WALKTHROUGH — documentation chrome
+   ============================================================ */
+[data-ui="modern"] .wt-shell .wt-banner {
+  border-bottom-color: rgb(var(--gray-200));
+}
+[data-ui="modern"] .wt-shell .wt-stamp {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+[data-ui="modern"] .wt-article > h1 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+[data-ui="modern"] .wt-article > h1 + p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+[data-ui="modern"] .wt-railtoggle {
+  border: 1px solid rgb(var(--gray-200));
+  border-left: 3px solid rgb(var(--accent));
+  border-radius: 6px;
+}
+[data-ui="modern"] .wt-railtoggle > span:first-child {
+  font-family: var(--font-body);
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   ENGINE — the reference documentation sheet
+   ============================================================ */
+[data-ui="modern"] .eng-shell .eng-banner {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 8px;
+  box-shadow: none;
+}
+[data-ui="modern"] .eng-shell .eng-banner > * + * {
+  border-left-color: rgb(var(--gray-200));
+}
+[data-ui="modern"] .eng-stamp {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+[data-ui="modern"] .eng-railtoggle {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 6px;
+}
+[data-ui="modern"] .eng-railtoggle > span:first-child {
+  font-family: var(--font-body);
+  letter-spacing: 0.06em;
+}
+[data-ui="modern"] .eng-rail nav {
+  border-color: rgb(var(--gray-200)) !important;
+  border-radius: 8px !important;
+}
+[data-ui="modern"] .eng-rail nav > p {
+  border-bottom-color: rgb(var(--gray-200)) !important;
+}
+[data-ui="modern"] .eng-article {
+  background-image: none;
+  background-color: rgb(var(--surface));
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+}
+[data-ui="modern"] .eng-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+[data-ui="modern"] .eng-article > h1 {
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+}
+[data-ui="modern"] .eng-article section[id]:not(section section) {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 8px;
+  background-image: none;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+[data-ui="modern"] .eng-article section[id] > h2 {
+  font-size: 1.25rem;
+}
+[data-ui="modern"] .eng-article section[id] > h2::before {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid rgb(var(--accent));
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+[data-ui="modern"] .eng-article section[id] > h2::after {
+  height: 1px;
+  border: 0;
+  background: rgb(var(--gray-200));
+}
+[data-ui="modern"] .eng-article section[id] > h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  border-bottom: 1px solid rgb(var(--gray-200));
+}
+[data-ui="modern"] .eng-article table th {
+  font-family: var(--font-body);
+}
+[data-ui="modern"] .eng-article figure {
+  border-radius: 6px;
+}
+[data-ui="modern"] .eng-article aside {
+  border: 1px solid rgb(var(--gray-200)) !important;
+  border-left: 3px solid rgb(var(--accent)) !important;
+  border-radius: 6px;
+  background: rgb(var(--gray-50));
+}
+
+/* Focus areas: the lesson player and the questionnaire are assessed
+   experiences, so the decorative pet stays out of the reading column. */
+body:has(.jr-page) [data-pixel-pet],
+body:has(.q-page) [data-pixel-pet] {
+  display: none !important;
 }

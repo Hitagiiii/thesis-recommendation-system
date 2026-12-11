@@ -1,0 +1,1045 @@
+{
+  "query": null,
+  "seed_paper_id": 5,
+  "top_k": 5,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 1374,
+          "title": "Non-Three-Colourable Common Graphs Exist",
+          "year": 2012,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.901565,
+          "components": {
+            "tfidf": 0.901565,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1655,
+          "title": "Immersing small complete graphs",
+          "year": 2010,
+          "score": 0.721852,
+          "components": {
+            "tfidf": 0.721852,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 4,
+          "title": "THE CHROMATIC NUMBER OF THE PLANE IS AT LEAST 5",
+          "year": 1950,
+          "score": 0.664758,
+          "components": {
+            "tfidf": 0.664758,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 997,
+          "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+          "year": 1980,
+          "score": 0.609058,
+          "components": {
+            "tfidf": 0.609058,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 1374,
+          "title": "Non-Three-Colourable Common Graphs Exist",
+          "year": 2012,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 997,
+          "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+          "year": 1980,
+          "score": 0.981582,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.981582,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1295,
+          "title": "A Disproof of a Conjecture of Erdős in Ramsey Theory",
+          "year": 1989,
+          "score": 0.968431,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.968431,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 11,
+          "title": "Chromatic Number and Hamiltonicity of Graphs",
+          "year": 1984,
+          "score": 0.878372,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.878372,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1342,
+          "title": "The minimum number of subgraphs in a graph and its complement",
+          "year": 1992,
+          "score": 0.870492,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.870492,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 1374,
+          "title": "Non-Three-Colourable Common Graphs Exist",
+          "year": 2012,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.5,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.879942,
+          "components": {
+            "tfidf": 0.450782,
+            "sbert": 0.42916,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 997,
+          "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+          "year": 1980,
+          "score": 0.79532,
+          "components": {
+            "tfidf": 0.304529,
+            "sbert": 0.490791,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1655,
+          "title": "Immersing small complete graphs",
+          "year": 2010,
+          "score": 0.789408,
+          "components": {
+            "tfidf": 0.360926,
+            "sbert": 0.428482,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 4,
+          "title": "THE CHROMATIC NUMBER OF THE PLANE IS AT LEAST 5",
+          "year": 1950,
+          "score": 0.762053,
+          "components": {
+            "tfidf": 0.332379,
+            "sbert": 0.429674,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 1374,
+          "title": "Non-Three-Colourable Common Graphs Exist",
+          "year": 2012,
+          "score": 0.817424,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.150424
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.724125,
+          "components": {
+            "tfidf": 0.601344,
+            "sbert": 0.0,
+            "metadata": 0.122781
+          }
+        },
+        {
+          "paper_id": 1655,
+          "title": "Immersing small complete graphs",
+          "year": 2010,
+          "score": 0.556003,
+          "components": {
+            "tfidf": 0.481476,
+            "sbert": 0.0,
+            "metadata": 0.074528
+          }
+        },
+        {
+          "paper_id": 4,
+          "title": "THE CHROMATIC NUMBER OF THE PLANE IS AT LEAST 5",
+          "year": 1950,
+          "score": 0.504831,
+          "components": {
+            "tfidf": 0.443393,
+            "sbert": 0.0,
+            "metadata": 0.061438
+          }
+        },
+        {
+          "paper_id": 541,
+          "title": "Subgraph Densities in Signed Graphons and the Local Simonovits–Sidorenko Conjecture",
+          "year": 2011,
+          "score": 0.468846,
+          "components": {
+            "tfidf": 0.39872,
+            "sbert": 0.0,
+            "metadata": 0.070126
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 1374,
+          "title": "Non-Three-Colourable Common Graphs Exist",
+          "year": 2012,
+          "score": 0.817424,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.150424
+          }
+        },
+        {
+          "paper_id": 997,
+          "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+          "year": 1980,
+          "score": 0.714036,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.654715,
+            "metadata": 0.059321
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.69528,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.572499,
+            "metadata": 0.122781
+          }
+        },
+        {
+          "paper_id": 1295,
+          "title": "A Disproof of a Conjecture of Erdős in Ramsey Theory",
+          "year": 1989,
+          "score": 0.681985,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.645944,
+            "metadata": 0.036042
+          }
+        },
+        {
+          "paper_id": 11,
+          "title": "Chromatic Number and Hamiltonicity of Graphs",
+          "year": 1984,
+          "score": 0.666103,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.585874,
+            "metadata": 0.080229
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 1374,
+          "title": "Non-Three-Colourable Common Graphs Exist",
+          "year": 2012,
+          "score": 0.890345,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.4,
+            "metadata": 0.090345
+          }
+        },
+        {
+          "paper_id": 12,
+          "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+          "year": 2010,
+          "score": 0.777696,
+          "components": {
+            "tfidf": 0.360626,
+            "sbert": 0.343328,
+            "metadata": 0.073743
+          }
+        },
+        {
+          "paper_id": 1655,
+          "title": "Immersing small complete graphs",
+          "year": 2010,
+          "score": 0.676288,
+          "components": {
+            "tfidf": 0.288741,
+            "sbert": 0.342785,
+            "metadata": 0.044761
+          }
+        },
+        {
+          "paper_id": 997,
+          "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+          "year": 1980,
+          "score": 0.671884,
+          "components": {
+            "tfidf": 0.243623,
+            "sbert": 0.392633,
+            "metadata": 0.035628
+          }
+        },
+        {
+          "paper_id": 4,
+          "title": "THE CHROMATIC NUMBER OF THE PLANE IS AT LEAST 5",
+          "year": 1950,
+          "score": 0.646542,
+          "components": {
+            "tfidf": 0.265903,
+            "sbert": 0.343739,
+            "metadata": 0.0369
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 1374,
+      "title": "Non-Three-Colourable Common Graphs Exist",
+      "year": 2012,
+      "votes": 6,
+      "avg_rank": 1.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 12,
+      "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+      "year": 2010,
+      "votes": 5,
+      "avg_rank": 2.2,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 997,
+      "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+      "year": 1980,
+      "votes": 5,
+      "avg_rank": 3.2,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 1655,
+      "title": "Immersing small complete graphs",
+      "year": 2010,
+      "votes": 4,
+      "avg_rank": 3.25,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 4,
+      "title": "THE CHROMATIC NUMBER OF THE PLANE IS AT LEAST 5",
+      "year": 1950,
+      "votes": 4,
+      "avg_rank": 4.5,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 1295,
+      "title": "A Disproof of a Conjecture of Erdős in Ramsey Theory",
+      "year": 1989,
+      "votes": 2,
+      "avg_rank": 3.5,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 11,
+      "title": "Chromatic Number and Hamiltonicity of Graphs",
+      "year": 1984,
+      "votes": 2,
+      "avg_rank": 4.5,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 541,
+      "title": "Subgraph Densities in Signed Graphons and the Local Simonovits–Sidorenko Conjecture",
+      "year": 2011,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 1342,
+      "title": "The minimum number of subgraphs in a graph and its complement",
+      "year": 1992,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 2,
+      "mean_rank_gap": 1.5
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 5,
+      "mean_rank_gap": 0.8
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 2,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 0.67
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.25
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.0
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert_metadata",
+    "metric": "independence_weighted_consensus",
+    "value": 0.7429,
+    "avg_consensus_rank": 3.0,
+    "margin": 0.0054,
+    "runner_up": "tfidf_sbert",
+    "decisive": false,
+    "contenders": [
+      "tfidf_sbert_metadata",
+      "tfidf_sbert"
+    ],
+    "shares": {
+      "tfidf": 0.7,
+      "sbert": 0.4,
+      "tfidf_sbert": 0.7375,
+      "tfidf_metadata": 0.5263,
+      "sbert_metadata": 0.5895,
+      "tfidf_sbert_metadata": 0.7429
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 192,
+  "judgement": {
+    "basis": "references",
+    "k": 5,
+    "n_relevant": 10,
+    "relevance": {
+      "1998": 2.0,
+      "541": 2.0,
+      "956": 2.0,
+      "965": 2.0,
+      "997": 2.0,
+      "1127": 2.0,
+      "1295": 2.0,
+      "1342": 2.0,
+      "1374": 2.0,
+      "1756": 2.0
+    },
+    "scores": {
+      "tfidf": {
+        "ndcg": 0.47036528278595785,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "recall": 0.2,
+        "relevant_ids": [
+          1374,
+          997
+        ],
+        "returned": 5
+      },
+      "sbert": {
+        "ndcg": 0.8539316501572934,
+        "hits": 4,
+        "hit": 1.0,
+        "precision": 0.8,
+        "mrr": 1.0,
+        "recall": 0.4,
+        "relevant_ids": [
+          1374,
+          997,
+          1295,
+          1342
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert": {
+        "ndcg": 0.5087403079104241,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "recall": 0.2,
+        "relevant_ids": [
+          1374,
+          997
+        ],
+        "returned": 5
+      },
+      "tfidf_metadata": {
+        "ndcg": 0.47036528278595785,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "recall": 0.2,
+        "relevant_ids": [
+          1374,
+          541
+        ],
+        "returned": 5
+      },
+      "sbert_metadata": {
+        "ndcg": 0.6992148198508501,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.3,
+        "relevant_ids": [
+          1374,
+          997,
+          1295
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert_metadata": {
+        "ndcg": 0.48522855511632257,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "recall": 0.2,
+        "relevant_ids": [
+          1374,
+          997
+        ],
+        "returned": 5
+      }
+    },
+    "ranking": [
+      "sbert",
+      "sbert_metadata",
+      "tfidf_sbert",
+      "tfidf_sbert_metadata",
+      "tfidf",
+      "tfidf_metadata"
+    ],
+    "leaders": [
+      "sbert"
+    ],
+    "leader": "sbert",
+    "margin": 0.15471683030644334,
+    "separated": true,
+    "nothing_relevant_found": false
+  },
+  "differences": {
+    "n_pipelines": 6,
+    "union": 9,
+    "shared_by_all": 1,
+    "contested_count": 8,
+    "contested": [
+      {
+        "paper_id": 1655,
+        "title": "Immersing small complete graphs",
+        "year": 2010,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 3,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 3.25,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1295,
+        "title": "A Disproof of a Conjecture of Erdős in Ramsey Theory",
+        "year": 1989,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 3,
+          "sbert_metadata": 4
+        },
+        "spread": 1,
+        "mean_rank": 3.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 4,
+        "title": "THE CHROMATIC NUMBER OF THE PLANE IS AT LEAST 5",
+        "year": 1950,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 4,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 4,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 1,
+        "mean_rank": 4.5,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 11,
+        "title": "Chromatic Number and Hamiltonicity of Graphs",
+        "year": 1984,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 4,
+          "sbert_metadata": 5
+        },
+        "spread": 1,
+        "mean_rank": 4.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 997,
+        "title": "On the Ramsey multiplicities of graphs—problems and recent results",
+        "year": 1980,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "tfidf": 5,
+          "sbert": 2,
+          "tfidf_sbert": 3,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 3,
+        "mean_rank": 3.2,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 12,
+        "title": "THE LIST-CHROMATIC NUMBER AND THE COLORING NUMBER OF UNCOUNTABLE GRAPHS",
+        "year": 2010,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 2,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 2,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 1,
+        "mean_rank": 2.2,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 541,
+        "title": "Subgraph Densities in Signed Graphons and the Local Simonovits–Sidorenko Conjecture",
+        "year": 2011,
+        "in": [
+          "tfidf_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf_metadata": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1342,
+        "title": "The minimum number of subgraphs in a graph and its complement",
+        "year": 1992,
+        "in": [
+          "sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "sbert": "sbert"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 1374,
+        "title": "Non-Three-Colourable Common Graphs Exist",
+        "year": 2012,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 1,
+          "sbert": 1,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 1,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 0,
+        "mean_rank": 1.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 1342,
+            "title": "The minimum number of subgraphs in a graph and its complement",
+            "year": 1992,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.461,
+          "sbert": 0.539,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 541,
+            "title": "Subgraph Densities in Signed Graphons and the Local Simonovits–Sidorenko Conjecture",
+            "year": 2011,
+            "in": [
+              "tfidf_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf_metadata": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "tfidf_metadata": "tfidf"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.8439,
+          "sbert": 0.0,
+          "metadata": 0.1561
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8745,
+          "metadata": 0.1255
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4256,
+          "sbert": 0.4976,
+          "metadata": 0.0768
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

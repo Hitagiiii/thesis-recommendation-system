@@ -530,12 +530,42 @@ class CitationSimilarityTest(unittest.TestCase):
 
         references, _ = citations.citation_maps(self.db)
 
-        self.assertEqual(references[1], {"W100", "local:3"})
-        self.assertEqual(references[2], {"W900", "local:3"})
+        # One key per work: the two different external ids canonicalize
+        # to the same local paper.
+        self.assertEqual(references[1], {"local:3"})
+        self.assertEqual(references[2], {"local:3"})
 
         scores = citations.citation_similarity(self.db)
 
-        # coupling: shared {local:3} / min(2, 2) = 0.5, no citers
+        # coupling: shared {local:3} / min(1, 1) = 1.0, no citers
+        self.assertAlmostEqual(scores[(1, 2)], 0.5, places=6)
+
+    def test_matched_work_is_not_counted_twice(self):
+        # One shared matched work plus one unmatched work on each side:
+        # the shared-work ratio is 1 / min(2, 2) = 0.5, not 2 / 2.
+        self.db.query(PaperCitation).delete()
+        self.db.commit()
+
+        _add_row(
+            self.db, 1, "cites", "W100",
+            matched_paper_id=3, doi="10.1000/three",
+        )
+        _add_row(self.db, 1, "cites", "W-extra-a")
+        _add_row(
+            self.db, 2, "cites", "W100",
+            matched_paper_id=3, doi="10.1000/three",
+        )
+        _add_row(self.db, 2, "cites", "W-extra-b")
+        self.db.commit()
+
+        references, _ = citations.citation_maps(self.db)
+
+        self.assertEqual(references[1], {"local:3", "W-extra-a"})
+        self.assertEqual(references[2], {"local:3", "W-extra-b"})
+
+        scores = citations.citation_similarity(self.db)
+
+        # coupling 0.5, no citers -> combined 0.25
         self.assertAlmostEqual(scores[(1, 2)], 0.25, places=6)
 
 

@@ -1,0 +1,922 @@
+{
+  "query": "influencer marketing advertising disclosure brand loyalty",
+  "seed_paper_id": null,
+  "top_k": 5,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 969,
+          "title": "The Effect of Brand Personality and Brand Satisfaction on Brand Loyalty: A Conceptual Paper",
+          "year": 2015,
+          "score": 0.934931,
+          "components": {
+            "tfidf": 0.934931,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2066,
+          "title": "Influencer marketing and purchase intentions : how does influencer marketing affect purchase intentions?",
+          "year": 2017,
+          "score": 0.924873,
+          "components": {
+            "tfidf": 0.924873,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 260,
+          "title": "How an Advertising Disclosure Alerts Young Adolescents to Sponsored Vlogs: The Moderating Role of a Peer-Based Advertising Literacy Intervention through an Informational Vlog",
+          "year": 2018,
+          "score": 0.921901,
+          "components": {
+            "tfidf": 0.921901,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 348,
+          "title": "The Chain of Effects from Brand Trust and Brand Affect to Brand Performance: The Role of Brand Loyalty",
+          "year": 2001,
+          "score": 0.87066,
+          "components": {
+            "tfidf": 0.87066,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 257,
+          "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+          "year": 2019,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 145,
+          "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+          "year": 2020,
+          "score": 0.984234,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.984234,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 261,
+          "title": "Investigating Consumer Engagement with Influencer- vs. Brand-Promoted Ads: The Roles of Source and Disclosure",
+          "year": 2019,
+          "score": 0.980206,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.980206,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 212,
+          "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+          "year": 2018,
+          "score": 0.972143,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.972143,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1848,
+          "title": "Celebrity Endorsement Advertising: Brand Awareness, Brand Recall, Brand Loyalty as Antecedence of South African Young Consumers' Purchase Behaviour",
+          "year": 2016,
+          "score": 0.964225,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.964225,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.953682,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.453682,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 212,
+          "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+          "year": 2018,
+          "score": 0.920886,
+          "components": {
+            "tfidf": 0.434815,
+            "sbert": 0.486071,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2066,
+          "title": "Influencer marketing and purchase intentions : how does influencer marketing affect purchase intentions?",
+          "year": 2017,
+          "score": 0.914996,
+          "components": {
+            "tfidf": 0.462436,
+            "sbert": 0.452559,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 253,
+          "title": "Sponsorship Disclosure: Effects of Duration on Persuasion Knowledge and Brand Responses",
+          "year": 2012,
+          "score": 0.898614,
+          "components": {
+            "tfidf": 0.427857,
+            "sbert": 0.470756,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 260,
+          "title": "How an Advertising Disclosure Alerts Young Adolescents to Sponsored Vlogs: The Moderating Role of a Peer-Based Advertising Literacy Intervention through an Informational Vlog",
+          "year": 2018,
+          "score": 0.879102,
+          "components": {
+            "tfidf": 0.46095,
+            "sbert": 0.418151,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.755875,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.088875
+          }
+        },
+        {
+          "paper_id": 969,
+          "title": "The Effect of Brand Personality and Brand Satisfaction on Brand Loyalty: A Conceptual Paper",
+          "year": 2015,
+          "score": 0.705827,
+          "components": {
+            "tfidf": 0.623599,
+            "sbert": 0.0,
+            "metadata": 0.082228
+          }
+        },
+        {
+          "paper_id": 2066,
+          "title": "Influencer marketing and purchase intentions : how does influencer marketing affect purchase intentions?",
+          "year": 2017,
+          "score": 0.703135,
+          "components": {
+            "tfidf": 0.61689,
+            "sbert": 0.0,
+            "metadata": 0.086245
+          }
+        },
+        {
+          "paper_id": 260,
+          "title": "How an Advertising Disclosure Alerts Young Adolescents to Sponsored Vlogs: The Moderating Role of a Peer-Based Advertising Literacy Intervention through an Informational Vlog",
+          "year": 2018,
+          "score": 0.690044,
+          "components": {
+            "tfidf": 0.614908,
+            "sbert": 0.0,
+            "metadata": 0.075136
+          }
+        },
+        {
+          "paper_id": 348,
+          "title": "The Chain of Effects from Brand Trust and Brand Affect to Brand Performance: The Role of Brand Loyalty",
+          "year": 2001,
+          "score": 0.666792,
+          "components": {
+            "tfidf": 0.58073,
+            "sbert": 0.0,
+            "metadata": 0.086062
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 145,
+          "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+          "year": 2020,
+          "score": 0.73638,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.656484,
+            "metadata": 0.079896
+          }
+        },
+        {
+          "paper_id": 261,
+          "title": "Investigating Consumer Engagement with Influencer- vs. Brand-Promoted Ads: The Roles of Source and Disclosure",
+          "year": 2019,
+          "score": 0.731429,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.653798,
+            "metadata": 0.077632
+          }
+        },
+        {
+          "paper_id": 212,
+          "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+          "year": 2018,
+          "score": 0.724291,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.648419,
+            "metadata": 0.075872
+          }
+        },
+        {
+          "paper_id": 257,
+          "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+          "year": 2019,
+          "score": 0.706501,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.039501
+          }
+        },
+        {
+          "paper_id": 164,
+          "title": "Social Media Influencer Endorsement",
+          "year": 2022,
+          "score": 0.705599,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.635762,
+            "metadata": 0.069837
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.816324,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.362946,
+            "metadata": 0.053379
+          }
+        },
+        {
+          "paper_id": 2066,
+          "title": "Influencer marketing and purchase intentions : how does influencer marketing affect purchase intentions?",
+          "year": 2017,
+          "score": 0.783795,
+          "components": {
+            "tfidf": 0.369949,
+            "sbert": 0.362047,
+            "metadata": 0.051799
+          }
+        },
+        {
+          "paper_id": 212,
+          "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+          "year": 2018,
+          "score": 0.782278,
+          "components": {
+            "tfidf": 0.347852,
+            "sbert": 0.388857,
+            "metadata": 0.045569
+          }
+        },
+        {
+          "paper_id": 253,
+          "title": "Sponsorship Disclosure: Effects of Duration on Persuasion Knowledge and Brand Responses",
+          "year": 2012,
+          "score": 0.764241,
+          "components": {
+            "tfidf": 0.342286,
+            "sbert": 0.376605,
+            "metadata": 0.04535
+          }
+        },
+        {
+          "paper_id": 969,
+          "title": "The Effect of Brand Personality and Brand Satisfaction on Brand Loyalty: A Conceptual Paper",
+          "year": 2015,
+          "score": 0.751592,
+          "components": {
+            "tfidf": 0.373972,
+            "sbert": 0.328234,
+            "metadata": 0.049386
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 225,
+      "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+      "year": 2017,
+      "votes": 4,
+      "avg_rank": 1.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 2066,
+      "title": "Influencer marketing and purchase intentions : how does influencer marketing affect purchase intentions?",
+      "year": 2017,
+      "votes": 4,
+      "avg_rank": 2.75,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 212,
+      "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+      "year": 2018,
+      "votes": 4,
+      "avg_rank": 3.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 969,
+      "title": "The Effect of Brand Personality and Brand Satisfaction on Brand Loyalty: A Conceptual Paper",
+      "year": 2015,
+      "votes": 3,
+      "avg_rank": 3.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 260,
+      "title": "How an Advertising Disclosure Alerts Young Adolescents to Sponsored Vlogs: The Moderating Role of a Peer-Based Advertising Literacy Intervention through an Informational Vlog",
+      "year": 2018,
+      "votes": 3,
+      "avg_rank": 4.33,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 145,
+      "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+      "year": 2020,
+      "votes": 2,
+      "avg_rank": 1.5,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 257,
+      "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+      "year": 2019,
+      "votes": 2,
+      "avg_rank": 2.5,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 261,
+      "title": "Investigating Consumer Engagement with Influencer- vs. Brand-Promoted Ads: The Roles of Source and Disclosure",
+      "year": 2019,
+      "votes": 2,
+      "avg_rank": 2.5,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 253,
+      "title": "Sponsorship Disclosure: Effects of Duration on Persuasion Knowledge and Brand Responses",
+      "year": 2012,
+      "votes": 2,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 348,
+      "title": "The Chain of Effects from Brand Trust and Brand Affect to Brand Performance: The Role of Brand Loyalty",
+      "year": 2001,
+      "votes": 2,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 164,
+      "title": "Social Media Influencer Endorsement",
+      "year": 2022,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 1848,
+      "title": "Celebrity Endorsement Advertising: Brand Awareness, Brand Recall, Brand Loyalty as Antecedence of South African Young Consumers' Purchase Behaviour",
+      "year": 2016,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 3,
+      "mean_rank_gap": 0.33
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 1,
+      "mean_rank_gap": 2.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 1.5
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 0.33
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 0,
+      "mean_rank_gap": null
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 0.0
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert_metadata",
+    "metric": "independence_weighted_consensus",
+    "value": 0.4571,
+    "avg_consensus_rank": 3.8,
+    "margin": 0.0071,
+    "runner_up": "tfidf_sbert",
+    "decisive": false,
+    "contenders": [
+      "tfidf_sbert_metadata",
+      "tfidf_sbert"
+    ],
+    "shares": {
+      "tfidf": 0.3273,
+      "sbert": 0.1727,
+      "tfidf_sbert": 0.45,
+      "tfidf_metadata": 0.3474,
+      "sbert_metadata": 0.1895,
+      "tfidf_sbert_metadata": 0.4571
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 159,
+  "judgement": null,
+  "differences": {
+    "n_pipelines": 6,
+    "union": 12,
+    "shared_by_all": 0,
+    "contested_count": 12,
+    "contested": [
+      {
+        "paper_id": 969,
+        "title": "The Effect of Brand Personality and Brand Satisfaction on Brand Loyalty: A Conceptual Paper",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 2,
+          "tfidf_metadata": 2,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 3,
+        "mean_rank": 3.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 260,
+        "title": "How an Advertising Disclosure Alerts Young Adolescents to Sponsored Vlogs: The Moderating Role of a Peer-Based Advertising Literacy Intervention through an Informational Vlog",
+        "year": 2018,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 4,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 4
+        },
+        "spread": 1,
+        "mean_rank": 4.33,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 257,
+        "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+        "year": 2019,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 1,
+          "sbert_metadata": 4
+        },
+        "spread": 3,
+        "mean_rank": 2.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 212,
+        "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+        "year": 2018,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert": 4,
+          "tfidf_sbert": 2,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 2,
+        "mean_rank": 3.0,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 145,
+        "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+        "year": 2020,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 2,
+          "sbert_metadata": 1
+        },
+        "spread": 1,
+        "mean_rank": 1.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 261,
+        "title": "Investigating Consumer Engagement with Influencer- vs. Brand-Promoted Ads: The Roles of Source and Disclosure",
+        "year": 2019,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 3,
+          "sbert_metadata": 2
+        },
+        "spread": 1,
+        "mean_rank": 2.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2066,
+        "title": "Influencer marketing and purchase intentions : how does influencer marketing affect purchase intentions?",
+        "year": 2017,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 3,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 1,
+        "mean_rank": 2.75,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 225,
+        "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+        "year": 2017,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 1,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 0,
+        "mean_rank": 1.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      }
+    ],
+    "unanimous": [],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 1848,
+            "title": "Celebrity Endorsement Advertising: Brand Awareness, Brand Recall, Brand Loyalty as Antecedence of South African Young Consumers' Purchase Behaviour",
+            "year": 2016,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.5005,
+          "sbert": 0.4995,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.8812,
+          "sbert": 0.0,
+          "metadata": 0.1188
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 164,
+            "title": "Social Media Influencer Endorsement",
+            "year": 2022,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.9049,
+          "metadata": 0.0951
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4705,
+          "sbert": 0.4665,
+          "metadata": 0.063
+        },
+        "dominant": "tfidf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1910 @@
+{
+  "query": "deep learning neural networks information retrieval",
+  "seed_paper_id": null,
+  "top_k": 15,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 172,
+          "title": "Neural Networks",
+          "year": 2017,
+          "score": 0.997858,
+          "components": {
+            "tfidf": 0.997858,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 621,
+          "title": "A Neural Algorithm of Artistic Style",
+          "year": 2016,
+          "score": 0.842021,
+          "components": {
+            "tfidf": 0.842021,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 194,
+          "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+          "year": 2021,
+          "score": 0.785354,
+          "components": {
+            "tfidf": 0.785354,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1830,
+          "title": "Using very deep autoencoders for content-based image retrieval.",
+          "year": 2011,
+          "score": 0.781692,
+          "components": {
+            "tfidf": 0.781692,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.734376,
+          "components": {
+            "tfidf": 0.734376,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 617,
+          "title": "Generating Sequences With Recurrent Neural Networks",
+          "year": 2013,
+          "score": 0.693733,
+          "components": {
+            "tfidf": 0.693733,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.672724,
+          "components": {
+            "tfidf": 0.672724,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1306,
+          "title": "High-Performance Neural Networks for Visual Object Classification",
+          "year": 2011,
+          "score": 0.646228,
+          "components": {
+            "tfidf": 0.646228,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.561567,
+          "components": {
+            "tfidf": 0.561567,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1430,
+          "title": "Convolutional deep belief networks for scalable unsupervised learning of hierarchical representations",
+          "year": 2009,
+          "score": 0.527768,
+          "components": {
+            "tfidf": 0.527768,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.495791,
+          "components": {
+            "tfidf": 0.495791,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.485999,
+          "components": {
+            "tfidf": 0.485999,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 616,
+          "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+          "year": 2012,
+          "score": 0.470003,
+          "components": {
+            "tfidf": 0.470003,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2101,
+          "title": "Graph Attention Networks",
+          "year": 2017,
+          "score": 0.41861,
+          "components": {
+            "tfidf": 0.41861,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 1830,
+          "title": "Using very deep autoencoders for content-based image retrieval.",
+          "year": 2011,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.947456,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.947456,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.892323,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.892323,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.885049,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.885049,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.881385,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.881385,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1929,
+          "title": "On the Maximum Storage Capacity of the Hopfield Model",
+          "year": 2017,
+          "score": 0.874925,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.874925,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 180,
+          "title": "Attention Is All You Need",
+          "year": 2017,
+          "score": 0.873423,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.873423,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.871441,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.871441,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 0.868454,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.868454,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 545,
+          "title": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+          "year": 2010,
+          "score": 0.860816,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.860816,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1306,
+          "title": "High-Performance Neural Networks for Visual Object Classification",
+          "year": 2011,
+          "score": 0.849297,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.849297,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 194,
+          "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+          "year": 2021,
+          "score": 0.845986,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.845986,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 191,
+          "title": "Machine Reading at Scale: A Search Engine for Scientific and Academic Research",
+          "year": 2022,
+          "score": 0.845894,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.845894,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 616,
+          "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+          "year": 2012,
+          "score": 0.842552,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.842552,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.838788,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.838788,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 0.934227,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.434227,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1830,
+          "title": "Using very deep autoencoders for content-based image retrieval.",
+          "year": 2011,
+          "score": 0.890846,
+          "components": {
+            "tfidf": 0.390846,
+            "sbert": 0.5,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 172,
+          "title": "Neural Networks",
+          "year": 2017,
+          "score": 0.864397,
+          "components": {
+            "tfidf": 0.498929,
+            "sbert": 0.365468,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.840916,
+          "components": {
+            "tfidf": 0.367188,
+            "sbert": 0.473728,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 194,
+          "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+          "year": 2021,
+          "score": 0.81567,
+          "components": {
+            "tfidf": 0.392677,
+            "sbert": 0.422993,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 621,
+          "title": "A Neural Algorithm of Artistic Style",
+          "year": 2016,
+          "score": 0.77811,
+          "components": {
+            "tfidf": 0.421011,
+            "sbert": 0.357099,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.777054,
+          "components": {
+            "tfidf": 0.336362,
+            "sbert": 0.440692,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1306,
+          "title": "High-Performance Neural Networks for Visual Object Classification",
+          "year": 2011,
+          "score": 0.747763,
+          "components": {
+            "tfidf": 0.323114,
+            "sbert": 0.424649,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.694057,
+          "components": {
+            "tfidf": 0.247896,
+            "sbert": 0.446161,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 617,
+          "title": "Generating Sequences With Recurrent Neural Networks",
+          "year": 2013,
+          "score": 0.688813,
+          "components": {
+            "tfidf": 0.346867,
+            "sbert": 0.341946,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.686937,
+          "components": {
+            "tfidf": 0.280784,
+            "sbert": 0.406154,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.67872,
+          "components": {
+            "tfidf": 0.242999,
+            "sbert": 0.435721,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 616,
+          "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+          "year": 2012,
+          "score": 0.656277,
+          "components": {
+            "tfidf": 0.235002,
+            "sbert": 0.421276,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1430,
+          "title": "Convolutional deep belief networks for scalable unsupervised learning of hierarchical representations",
+          "year": 2009,
+          "score": 0.655443,
+          "components": {
+            "tfidf": 0.263884,
+            "sbert": 0.391559,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1929,
+          "title": "On the Maximum Storage Capacity of the Hopfield Model",
+          "year": 2017,
+          "score": 0.643542,
+          "components": {
+            "tfidf": 0.206079,
+            "sbert": 0.437463,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 172,
+          "title": "Neural Networks",
+          "year": 2017,
+          "score": 0.775092,
+          "components": {
+            "tfidf": 0.665572,
+            "sbert": 0.0,
+            "metadata": 0.109521
+          }
+        },
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 0.754703,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.087703
+          }
+        },
+        {
+          "paper_id": 621,
+          "title": "A Neural Algorithm of Artistic Style",
+          "year": 2016,
+          "score": 0.639757,
+          "components": {
+            "tfidf": 0.561628,
+            "sbert": 0.0,
+            "metadata": 0.078129
+          }
+        },
+        {
+          "paper_id": 1830,
+          "title": "Using very deep autoencoders for content-based image retrieval.",
+          "year": 2011,
+          "score": 0.605315,
+          "components": {
+            "tfidf": 0.521388,
+            "sbert": 0.0,
+            "metadata": 0.083926
+          }
+        },
+        {
+          "paper_id": 194,
+          "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+          "year": 2021,
+          "score": 0.595283,
+          "components": {
+            "tfidf": 0.523831,
+            "sbert": 0.0,
+            "metadata": 0.071452
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.56038,
+          "components": {
+            "tfidf": 0.489829,
+            "sbert": 0.0,
+            "metadata": 0.070551
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.528811,
+          "components": {
+            "tfidf": 0.448707,
+            "sbert": 0.0,
+            "metadata": 0.080104
+          }
+        },
+        {
+          "paper_id": 617,
+          "title": "Generating Sequences With Recurrent Neural Networks",
+          "year": 2013,
+          "score": 0.526433,
+          "components": {
+            "tfidf": 0.46272,
+            "sbert": 0.0,
+            "metadata": 0.063713
+          }
+        },
+        {
+          "paper_id": 1306,
+          "title": "High-Performance Neural Networks for Visual Object Classification",
+          "year": 2011,
+          "score": 0.487604,
+          "components": {
+            "tfidf": 0.431034,
+            "sbert": 0.0,
+            "metadata": 0.056569
+          }
+        },
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.409193,
+          "components": {
+            "tfidf": 0.374565,
+            "sbert": 0.0,
+            "metadata": 0.034628
+          }
+        },
+        {
+          "paper_id": 1430,
+          "title": "Convolutional deep belief networks for scalable unsupervised learning of hierarchical representations",
+          "year": 2009,
+          "score": 0.407416,
+          "components": {
+            "tfidf": 0.352021,
+            "sbert": 0.0,
+            "metadata": 0.055395
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.361388,
+          "components": {
+            "tfidf": 0.330693,
+            "sbert": 0.0,
+            "metadata": 0.030695
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.360196,
+          "components": {
+            "tfidf": 0.324161,
+            "sbert": 0.0,
+            "metadata": 0.036034
+          }
+        },
+        {
+          "paper_id": 616,
+          "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+          "year": 2012,
+          "score": 0.358225,
+          "components": {
+            "tfidf": 0.313492,
+            "sbert": 0.0,
+            "metadata": 0.044733
+          }
+        },
+        {
+          "paper_id": 2101,
+          "title": "Graph Attention Networks",
+          "year": 2017,
+          "score": 0.322575,
+          "components": {
+            "tfidf": 0.279213,
+            "sbert": 0.0,
+            "metadata": 0.043362
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 1830,
+          "title": "Using very deep autoencoders for content-based image retrieval.",
+          "year": 2011,
+          "score": 0.750926,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.083926
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.702504,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.631953,
+            "metadata": 0.070551
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.667988,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.587884,
+            "metadata": 0.080104
+          }
+        },
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 0.666963,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.579259,
+            "metadata": 0.087703
+          }
+        },
+        {
+          "paper_id": 194,
+          "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+          "year": 2021,
+          "score": 0.635725,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.564273,
+            "metadata": 0.071452
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.625875,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.595179,
+            "metadata": 0.030695
+          }
+        },
+        {
+          "paper_id": 1306,
+          "title": "High-Performance Neural Networks for Visual Object Classification",
+          "year": 2011,
+          "score": 0.623051,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.566481,
+            "metadata": 0.056569
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.617286,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.581251,
+            "metadata": 0.036034
+          }
+        },
+        {
+          "paper_id": 1929,
+          "title": "On the Maximum Storage Capacity of the Hopfield Model",
+          "year": 2017,
+          "score": 0.612683,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.583575,
+            "metadata": 0.029108
+          }
+        },
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.612476,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.590328,
+            "metadata": 0.022148
+          }
+        },
+        {
+          "paper_id": 616,
+          "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+          "year": 2012,
+          "score": 0.606715,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.561982,
+            "metadata": 0.044733
+          }
+        },
+        {
+          "paper_id": 172,
+          "title": "Neural Networks",
+          "year": 2017,
+          "score": 0.597055,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.487534,
+            "metadata": 0.109521
+          }
+        },
+        {
+          "paper_id": 191,
+          "title": "Machine Reading at Scale: A Search Engine for Scientific and Academic Research",
+          "year": 2022,
+          "score": 0.59445,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.564211,
+            "metadata": 0.030239
+          }
+        },
+        {
+          "paper_id": 180,
+          "title": "Attention Is All You Need",
+          "year": 2017,
+          "score": 0.591187,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.582573,
+            "metadata": 0.008614
+          }
+        },
+        {
+          "paper_id": 1430,
+          "title": "Convolutional deep belief networks for scalable unsupervised learning of hierarchical representations",
+          "year": 2009,
+          "score": 0.577735,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.52234,
+            "metadata": 0.055395
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 0.800056,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.347382,
+            "metadata": 0.052675
+          }
+        },
+        {
+          "paper_id": 1830,
+          "title": "Using very deep autoencoders for content-based image retrieval.",
+          "year": 2011,
+          "score": 0.763083,
+          "components": {
+            "tfidf": 0.312677,
+            "sbert": 0.4,
+            "metadata": 0.050406
+          }
+        },
+        {
+          "paper_id": 172,
+          "title": "Neural Networks",
+          "year": 2017,
+          "score": 0.757296,
+          "components": {
+            "tfidf": 0.399143,
+            "sbert": 0.292374,
+            "metadata": 0.065778
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.715106,
+          "components": {
+            "tfidf": 0.293751,
+            "sbert": 0.378982,
+            "metadata": 0.042373
+          }
+        },
+        {
+          "paper_id": 194,
+          "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+          "year": 2021,
+          "score": 0.69545,
+          "components": {
+            "tfidf": 0.314142,
+            "sbert": 0.338394,
+            "metadata": 0.042914
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.669754,
+          "components": {
+            "tfidf": 0.269089,
+            "sbert": 0.352554,
+            "metadata": 0.048111
+          }
+        },
+        {
+          "paper_id": 621,
+          "title": "A Neural Algorithm of Artistic Style",
+          "year": 2016,
+          "score": 0.669412,
+          "components": {
+            "tfidf": 0.336809,
+            "sbert": 0.28568,
+            "metadata": 0.046924
+          }
+        },
+        {
+          "paper_id": 1306,
+          "title": "High-Performance Neural Networks for Visual Object Classification",
+          "year": 2011,
+          "score": 0.632186,
+          "components": {
+            "tfidf": 0.258491,
+            "sbert": 0.339719,
+            "metadata": 0.033975
+          }
+        },
+        {
+          "paper_id": 617,
+          "title": "Generating Sequences With Recurrent Neural Networks",
+          "year": 2013,
+          "score": 0.589316,
+          "components": {
+            "tfidf": 0.277493,
+            "sbert": 0.273557,
+            "metadata": 0.038266
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.573681,
+          "components": {
+            "tfidf": 0.198316,
+            "sbert": 0.356929,
+            "metadata": 0.018436
+          }
+        },
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.570347,
+          "components": {
+            "tfidf": 0.224627,
+            "sbert": 0.324923,
+            "metadata": 0.020797
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.564618,
+          "components": {
+            "tfidf": 0.194399,
+            "sbert": 0.348576,
+            "metadata": 0.021642
+          }
+        },
+        {
+          "paper_id": 1430,
+          "title": "Convolutional deep belief networks for scalable unsupervised learning of hierarchical representations",
+          "year": 2009,
+          "score": 0.557625,
+          "components": {
+            "tfidf": 0.211107,
+            "sbert": 0.313247,
+            "metadata": 0.03327
+          }
+        },
+        {
+          "paper_id": 616,
+          "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+          "year": 2012,
+          "score": 0.551888,
+          "components": {
+            "tfidf": 0.188001,
+            "sbert": 0.337021,
+            "metadata": 0.026866
+          }
+        },
+        {
+          "paper_id": 1929,
+          "title": "On the Maximum Storage Capacity of the Hopfield Model",
+          "year": 2017,
+          "score": 0.532316,
+          "components": {
+            "tfidf": 0.164864,
+            "sbert": 0.34997,
+            "metadata": 0.017482
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 1830,
+      "title": "Using very deep autoencoders for content-based image retrieval.",
+      "year": 2011,
+      "votes": 6,
+      "avg_rank": 2.5,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 171,
+      "title": "Dropout: a simple way to prevent neural networks from overfitting",
+      "year": 2014,
+      "votes": 6,
+      "avg_rank": 3.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1595,
+      "title": "Best practices for convolutional neural networks applied to visual document analysis",
+      "year": 2005,
+      "votes": 6,
+      "avg_rank": 4.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 170,
+      "title": "ImageNet classification with deep convolutional neural networks",
+      "year": 2017,
+      "votes": 6,
+      "avg_rank": 6.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 194,
+      "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+      "year": 2021,
+      "votes": 6,
+      "avg_rank": 6.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 1235,
+      "title": "Going deeper with convolutions",
+      "year": 2015,
+      "votes": 6,
+      "avg_rank": 8.67,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 1306,
+      "title": "High-Performance Neural Networks for Visual Object Classification",
+      "year": 2011,
+      "votes": 6,
+      "avg_rank": 8.67,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 2409,
+      "title": "Gradient-based learning applied to document recognition",
+      "year": 1998,
+      "votes": 6,
+      "avg_rank": 11.0,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 616,
+      "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+      "year": 2012,
+      "votes": 6,
+      "avg_rank": 13.33,
+      "best_rank": 11
+    },
+    {
+      "paper_id": 172,
+      "title": "Neural Networks",
+      "year": 2017,
+      "votes": 5,
+      "avg_rank": 4.2,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1430,
+      "title": "Convolutional deep belief networks for scalable unsupervised learning of hierarchical representations",
+      "year": 2009,
+      "votes": 5,
+      "avg_rank": 12.8,
+      "best_rank": 11
+    },
+    {
+      "paper_id": 621,
+      "title": "A Neural Algorithm of Artistic Style",
+      "year": 2016,
+      "votes": 4,
+      "avg_rank": 4.75,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 617,
+      "title": "Generating Sequences With Recurrent Neural Networks",
+      "year": 2013,
+      "votes": 4,
+      "avg_rank": 8.5,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 1586,
+      "title": "Recurrent Models of Visual Attention",
+      "year": 2014,
+      "votes": 4,
+      "avg_rank": 10.5,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 1929,
+      "title": "On the Maximum Storage Capacity of the Hopfield Model",
+      "year": 2017,
+      "votes": 4,
+      "avg_rank": 11.25,
+      "best_rank": 6
+    },
+    {
+      "paper_id": 1713,
+      "title": "Long Short-Term Memory-Networks for Machine Reading",
+      "year": 2016,
+      "votes": 2,
+      "avg_rank": 7.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 180,
+      "title": "Attention Is All You Need",
+      "year": 2017,
+      "votes": 2,
+      "avg_rank": 10.5,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 191,
+      "title": "Machine Reading at Scale: A Search Engine for Scientific and Academic Research",
+      "year": 2022,
+      "votes": 2,
+      "avg_rank": 13.0,
+      "best_rank": 13
+    },
+    {
+      "paper_id": 2101,
+      "title": "Graph Attention Networks",
+      "year": 2017,
+      "votes": 2,
+      "avg_rank": 15.0,
+      "best_rank": 15
+    },
+    {
+      "paper_id": 545,
+      "title": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+      "year": 2010,
+      "votes": 1,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 496,
+      "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+      "year": 2015,
+      "votes": 1,
+      "avg_rank": 15.0,
+      "best_rank": 15
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 9,
+      "mean_rank_gap": 4.78
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 14,
+      "mean_rank_gap": 1.71
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 15,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 11,
+      "mean_rank_gap": 4.27
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 14,
+      "mean_rank_gap": 1.57
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 10,
+      "mean_rank_gap": 4.3
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 4.33
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 13,
+      "mean_rank_gap": 3.08
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 10,
+      "mean_rank_gap": 4.2
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 14,
+      "mean_rank_gap": 1.57
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 12,
+      "mean_rank_gap": 3.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 15,
+      "mean_rank_gap": 0.4
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 11,
+      "mean_rank_gap": 4.0
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 14,
+      "mean_rank_gap": 1.43
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 12,
+      "mean_rank_gap": 3.17
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert",
+    "metric": "independence_weighted_consensus",
+    "value": 0.8583,
+    "avg_consensus_rank": 8.0,
+    "margin": 0.0107,
+    "runner_up": "tfidf_sbert_metadata",
+    "decisive": false,
+    "contenders": [
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "shares": {
+      "tfidf": 0.797,
+      "sbert": 0.6576,
+      "tfidf_sbert": 0.8583,
+      "tfidf_metadata": 0.7965,
+      "sbert_metadata": 0.7754,
+      "tfidf_sbert_metadata": 0.8476
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 179,
+  "judgement": null,
+  "differences": {
+    "n_pipelines": 6,
+    "union": 21,
+    "shared_by_all": 9,
+    "contested_count": 12,
+    "contested": [
+      {
+        "paper_id": 1929,
+        "title": "On the Maximum Storage Capacity of the Hopfield Model",
+        "year": 2017,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert": 6,
+          "tfidf_sbert": 15,
+          "sbert_metadata": 9,
+          "tfidf_sbert_metadata": 15
+        },
+        "spread": 9,
+        "mean_rank": 11.25,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 180,
+        "title": "Attention Is All You Need",
+        "year": 2017,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 7,
+          "sbert_metadata": 14
+        },
+        "spread": 7,
+        "mean_rank": 10.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1713,
+        "title": "Long Short-Term Memory-Networks for Machine Reading",
+        "year": 2016,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 4,
+          "sbert_metadata": 10
+        },
+        "spread": 6,
+        "mean_rank": 7.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 621,
+        "title": "A Neural Algorithm of Artistic Style",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 6,
+          "tfidf_metadata": 3,
+          "tfidf_sbert_metadata": 7
+        },
+        "spread": 4,
+        "mean_rank": 4.75,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 617,
+        "title": "Generating Sequences With Recurrent Neural Networks",
+        "year": 2013,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 7,
+          "tfidf_sbert": 10,
+          "tfidf_metadata": 8,
+          "tfidf_sbert_metadata": 9
+        },
+        "spread": 3,
+        "mean_rank": 8.5,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1586,
+        "title": "Recurrent Models of Visual Attention",
+        "year": 2014,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 10,
+          "tfidf_sbert": 11,
+          "tfidf_metadata": 10,
+          "tfidf_sbert_metadata": 11
+        },
+        "spread": 1,
+        "mean_rank": 10.5,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 191,
+        "title": "Machine Reading at Scale: A Search Engine for Scientific and Academic Research",
+        "year": 2022,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 13,
+          "sbert_metadata": 13
+        },
+        "spread": 0,
+        "mean_rank": 13.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2101,
+        "title": "Graph Attention Networks",
+        "year": 2017,
+        "in": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 15,
+          "tfidf_metadata": 15
+        },
+        "spread": 0,
+        "mean_rank": 15.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_metadata": "tfidf"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 1830,
+        "title": "Using very deep autoencoders for content-based image retrieval.",
+        "year": 2011,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 5,
+          "sbert": 1,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 4,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 4,
+        "mean_rank": 2.5,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 171,
+        "title": "Dropout: a simple way to prevent neural networks from overfitting",
+        "year": 2014,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 1,
+          "sbert": 9,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 2,
+          "sbert_metadata": 4,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 8,
+        "mean_rank": 3.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1595,
+        "title": "Best practices for convolutional neural networks applied to visual document analysis",
+        "year": 2005,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 6,
+          "sbert": 2,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 6,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 4,
+        "mean_rank": 4.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 170,
+        "title": "ImageNet classification with deep convolutional neural networks",
+        "year": 2017,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 8,
+          "sbert": 5,
+          "tfidf_sbert": 7,
+          "tfidf_metadata": 7,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 6
+        },
+        "spread": 5,
+        "mean_rank": 6.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 194,
+        "title": "DIG: A Turnkey Library for Diving into Graph Deep Learning Research",
+        "year": 2021,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 4,
+          "sbert": 12,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 5,
+          "sbert_metadata": 5,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 8,
+        "mean_rank": 6.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1235,
+        "title": "Going deeper with convolutions",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 12,
+          "sbert": 3,
+          "tfidf_sbert": 9,
+          "tfidf_metadata": 12,
+          "sbert_metadata": 6,
+          "tfidf_sbert_metadata": 10
+        },
+        "spread": 9,
+        "mean_rank": 8.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1306,
+        "title": "High-Performance Neural Networks for Visual Object Classification",
+        "year": 2011,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 9,
+          "sbert": 11,
+          "tfidf_sbert": 8,
+          "tfidf_metadata": 9,
+          "sbert_metadata": 7,
+          "tfidf_sbert_metadata": 8
+        },
+        "spread": 4,
+        "mean_rank": 8.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2409,
+        "title": "Gradient-based learning applied to document recognition",
+        "year": 1998,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 13,
+          "sbert": 8,
+          "tfidf_sbert": 12,
+          "tfidf_metadata": 13,
+          "sbert_metadata": 8,
+          "tfidf_sbert_metadata": 12
+        },
+        "spread": 5,
+        "mean_rank": 11.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 2,
+        "unique": [
+          {
+            "paper_id": 545,
+            "title": "Rectified Linear Units Improve Restricted Boltzmann Machines",
+            "year": 2010,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 10
+            },
+            "spread": 0,
+            "mean_rank": 10.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 496,
+            "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+            "year": 2015,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 15
+            },
+            "spread": 0,
+            "mean_rank": 15.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4451,
+          "sbert": 0.5549,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.877,
+          "sbert": 0.0,
+          "metadata": 0.123
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.9139,
+          "metadata": 0.0861
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4193,
+          "sbert": 0.5226,
+          "metadata": 0.0581
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

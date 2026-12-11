@@ -11,7 +11,7 @@ import { Link } from "react-router-dom";
 
 import { getAnnouncements, type Announcement } from "../api";
 import StaggerIn from "./retro/StaggerIn";
-import { Star, Warning } from "./retro/PixelIcons";
+import { AlertTriangle, Star } from "lucide-react";
 
 const LEVEL_LABEL: Record<Announcement["level"], string> = {
   info: "NOTICE",
@@ -38,7 +38,7 @@ export default function AnnouncementsPanel({
     <section data-tips="library-announcements">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h2 className="font-pixelify text-xl font-bold text-ink">
+          <h2 className="text-lg font-semibold text-ink">
             Announcements
           </h2>
 
@@ -49,21 +49,21 @@ export default function AnnouncementsPanel({
 
         <Link
           to="/admin"
-          className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-muted hover:text-accent"
+          className="text-[11px] font-semibold uppercase tracking-[0.06em] text-muted hover:text-accent"
         >
           Site editor →
         </Link>
       </div>
 
       {announcements === null ? (
-        <p className="rounded border-[3px] border-dashed border-gray-900 bg-canvas px-4 py-6 text-center text-sm text-muted">
+        <p className="rounded-lg border border-dashed border-[rgb(var(--gray-300))] bg-surfaceAlt px-4 py-6 text-center text-sm text-muted">
           Loading announcements…
         </p>
       ) : announcements.length === 0 ? (
-        <div className="rounded border-[3px] border-dashed border-gray-900 bg-canvas px-6 py-10 text-center">
-          <Star className="mx-auto h-5 w-5 text-muted" />
+        <div className="rounded-lg border border-dashed border-[rgb(var(--gray-300))] bg-surfaceAlt px-6 py-10 text-center">
+          <Star className="mx-auto h-5 w-5 text-muted" aria-hidden="true" />
 
-          <p className="mt-3 text-sm font-bold text-ink">
+          <p className="mt-3 text-sm font-semibold text-ink">
             No announcements yet
           </p>
 
@@ -79,50 +79,48 @@ export default function AnnouncementsPanel({
           }`}
         >
           {announcements.map((announcement) => (
-            <StaggerIn
-              key={announcement.id}
-              index={announcements.indexOf(announcement)}
-            >
-              <li
-                data-announcement-level={announcement.level}
-                className={`rounded border-[3px] border-gray-900 p-4 ${
-                  announcement.level === "important"
-                    ? "bg-accent text-onAccent"
-                    : announcement.level === "event"
-                      ? "border-dashed bg-canvas text-ink"
-                      : "bg-white text-ink"
-                }`}
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`rounded border-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-[0.12em] ${
-                      announcement.level === "important"
-                        ? "border-onAccent/60 bg-white/20 text-onAccent"
-                        : "border-gray-900 bg-white text-ink"
-                    }`}
-                  >
-                    {announcement.level === "important" ? (
-                      <Warning className="mr-1 inline-block h-2.5 w-2.5" />
-                    ) : null}
-                    {LEVEL_LABEL[announcement.level]}
-                  </span>
+            <li key={announcement.id}>
+              <StaggerIn index={announcements.indexOf(announcement)}>
+                <div
+                  data-announcement-level={announcement.level}
+                  className={`h-full rounded-lg border p-4 shadow-sm ${
+                    announcement.level === "important"
+                      ? "border-[rgb(214_170_176)] bg-surface"
+                      : announcement.level === "event"
+                        ? "border-dashed border-[rgb(var(--gray-300))] bg-surfaceAlt text-ink"
+                        : "border-[rgb(var(--gray-200))] bg-surface text-ink"
+                  }`}
+                  style={
+                    announcement.level === "important"
+                      ? { borderLeft: "3px solid rgb(176 32 50)" }
+                      : undefined
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.05em] ${
+                        announcement.level === "important"
+                          ? "bg-[rgb(253_242_243)] text-[rgb(160_30_45)]"
+                          : "bg-[rgb(var(--gray-100))] text-muted"
+                      }`}
+                    >
+                      {announcement.level === "important" ? (
+                        <AlertTriangle className="h-2.5 w-2.5" aria-hidden="true" />
+                      ) : null}
+                      {LEVEL_LABEL[announcement.level]}
+                    </span>
 
-                  <p className="min-w-0 flex-1 text-sm font-bold">
-                    {announcement.title}
+                    <p className="min-w-0 flex-1 text-sm font-semibold">
+                      {announcement.title}
+                    </p>
+                  </div>
+
+                  <p className="mt-2 whitespace-pre-line text-sm leading-6 text-muted">
+                    {announcement.body}
                   </p>
                 </div>
-
-                <p
-                  className={`mt-2 whitespace-pre-line text-sm leading-6 ${
-                    announcement.level === "important"
-                      ? "text-onAccent"
-                      : "text-muted"
-                  }`}
-                >
-                  {announcement.body}
-                </p>
-              </li>
-            </StaggerIn>
+              </StaggerIn>
+            </li>
           ))}
         </ul>
       )}

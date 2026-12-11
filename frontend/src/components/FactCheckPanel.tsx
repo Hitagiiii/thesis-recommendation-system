@@ -8,8 +8,8 @@ import type { ClaimCheck, ClaimVerdict, FactCheckReport } from "../api";
    back, then each claim with its verdict, the source sentence that
    supports (or fails to support) it, and why.
 
-   Colour is never the only signal: every verdict has a label and a
-   symbol, so the panel reads the same in greyscale or for colour-blind
+   Color is never the only signal: every verdict has a label and a
+   symbol, so the panel reads the same in grayscale or for color-blind
    readers.
    ============================================================ */
 

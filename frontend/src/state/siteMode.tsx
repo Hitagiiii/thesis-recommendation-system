@@ -69,10 +69,6 @@ export function SiteModeProvider({
 }) {
   const [mode, setModeState] = useState<SiteMode>(readStoredMode);
 
-  // Non-null while the switching screen plays; the mode change is
-  // applied when the timer completes.
-  const [switchingTo, setSwitchingTo] = useState<SiteMode | null>(null);
-
   const [features, setFeatures] = useState<
     Record<string, SiteFeatureState>
   >(DEFAULT_LIBRARY_FEATURES);
@@ -107,13 +103,9 @@ export function SiteModeProvider({
       );
   }, [refreshFeatures]);
 
-  // Library mode reads friendlier: a larger root font scales every
-  // rem-based size (type, spacing, controls) up together, while
-  // Researcher mode keeps the dense console scale.
-  useEffect(() => {
-    document.documentElement.style.fontSize =
-      mode === "researcher" ? "" : "18px";
-  }, [mode]);
+  // Library mode and Researcher mode share one type scale now; the
+  // reference-manager layout is already readable at 16px, and letting
+  // the browser keep the user's own base size avoids double scaling.
 
   const setMode = useCallback(
     (next: SiteMode) => {
@@ -121,36 +113,28 @@ export function SiteModeProvider({
         return;
       }
 
-      // Play the switching screen as a deliberate beat while the
-      // feature menu refreshes in the background, then apply the
-      // mode together with the persisted choice.
-      setSwitchingTo(next);
       refreshFeatures();
 
-      window.setTimeout(() => {
-        try {
-          if (next === "presentation") {
-            enterPresentation(window.localStorage);
-          } else if (mode === "presentation") {
-            leavePresentation(window.localStorage, next);
-          } else {
-            window.localStorage.setItem(MODE_KEY, next);
-          }
-        } catch {
-          // Persisting is best-effort.
+      try {
+        if (next === "presentation") {
+          enterPresentation(window.localStorage);
+        } else if (mode === "presentation") {
+          leavePresentation(window.localStorage, next);
+        } else {
+          window.localStorage.setItem(MODE_KEY, next);
         }
+      } catch {
+        // Persisting is best-effort.
+      }
 
-        // Presentation sets every preference aside (or puts them back), and
-        // the stores have already read storage: start the app afresh.
-        if (next === "presentation" || mode === "presentation") {
-          window.location.assign("/repository");
+      // Presentation sets every preference aside (or puts them back), and
+      // the stores have already read storage: start the app afresh.
+      if (next === "presentation" || mode === "presentation") {
+        window.location.assign("/repository");
+        return;
+      }
 
-          return;
-        }
-
-        setModeState(next);
-        setSwitchingTo(null);
-      }, 950);
+      setModeState(next);
     },
     [mode, refreshFeatures]
   );
@@ -188,50 +172,7 @@ export function SiteModeProvider({
   return (
     <SiteModeContext.Provider value={value}>
       {children}
-      {switchingTo && <ModeSwitchScreen target={switchingTo} />}
     </SiteModeContext.Provider>
-  );
-}
-
-/**
- * The deliberate beat between modes: a retro loading screen while
- * the nav's feature states are refetched underneath.
- */
-function ModeSwitchScreen({ target }: { target: SiteMode }) {
-  const entering =
-    target === "researcher"
-      ? "RESEARCHER MODE"
-      : target === "presentation"
-        ? "PRESENTATION MODE"
-        : "LIBRARY MODE";
-
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      data-mode-switch-screen
-      className="fixed inset-0 z-[9500] flex flex-col items-center justify-center gap-6 bg-canvas px-6 text-center"
-    >
-      <p className="font-mono text-xs font-bold uppercase tracking-[0.3em] text-muted">
-        Switching mode
-      </p>
-
-      <h2 className="font-pixelify text-3xl font-bold text-ink">
-        {entering}
-      </h2>
-
-      <div className="h-4 w-64 overflow-hidden rounded border-[3px] border-gray-900 bg-white">
-        <div className="animate-loader-fill h-full bg-accent" />
-      </div>
-
-      <p className="font-mono text-xs text-muted">
-        {target === "researcher"
-          ? "Warming up pipelines, arenas, and labs…"
-          : target === "presentation"
-            ? "Setting everything to the shipped version…"
-            : "Waking the librarian…"}
-      </p>
-    </div>
   );
 }
 

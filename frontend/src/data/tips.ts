@@ -335,8 +335,8 @@ export const EXTRA_TIPS: DeepTip[] = [
       "consensus (how many pipelines ranked a paper; the more, the " +
       "stronger the signal), pairwise overlap and mean rank gap " +
       "(lower gap = more agreement), and a winner crowned by " +
-      "independence-weighted consensus so a pipeline cannot be " +
-      "confirmed by its own hybrids.",
+      "independence-weighted consensus so a pipeline's own hybrids " +
+      "cannot confirm it at full weight.",
   },
   {
     id: "deep-import",

@@ -66,8 +66,10 @@ def _independence_weight(
     Disjoint pipelines weigh 1.0; a two-signal hybrid weighs 0.5
     against a pipeline built from one of its own components, and the
     three-signal hybrid weighs at most 2/3 against a single-signal
-    pipeline, so a pipeline can never be confirmed by its own
-    offspring.
+    pipeline. Agreement from a hybrid is therefore down-weighted, not
+    discarded: a pipeline can still lead with support from its own
+    offspring, but it cannot receive full-weight confirmation from
+    them.
     """
 
     components_a = component_sets[a]
@@ -146,8 +148,10 @@ class WinnerResult(BaseModel):
     vote from pipeline Q weighs independence(P, Q) = 1 - Jaccard of
     the two pipelines' component sets. Agreement with a pipeline built
     from the same signals is weak evidence; agreement with a disjoint
-    pipeline is strong evidence — so no pipeline can win by having its
-    hybrids re-confirm its own output.
+    pipeline is strong evidence — so agreement from a pipeline's own
+    hybrids is down-weighted, not treated as independent confirmation.
+    A pure pipeline can still lead with their support, but it cannot
+    receive full-weight confirmation from them.
 
     The reported value is the pipeline's captured share (0..1) of its
     maximum possible weighted consensus, which puts pure and hybrid
@@ -156,8 +160,8 @@ class WinnerResult(BaseModel):
 
     DESCRIPTIVE ONLY. This measures agreement with the other
     pipelines on one query, not quality: it uses no ground truth and
-    carries no uncertainty, and it favours whichever pipeline sits
-    nearest the centre of the group. For a verdict about which
+    carries no uncertainty, and it favors whichever pipeline sits
+    nearest the center of the group. For a verdict about which
     pipeline is better, run a tournament (evaluation/tournament.py),
     which scores many queries against known relevance and tests the
     differences.

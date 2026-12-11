@@ -1,0 +1,702 @@
+{
+  "k": 10,
+  "step": 10,
+  "n_queries": 100,
+  "skipped": 0,
+  "metric": "nDCG@10",
+  "grid": [
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 0,
+        "metadata": 100
+      },
+      "mean": 0.20837172402954265
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 10,
+        "metadata": 90
+      },
+      "mean": 0.22461628761793265
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 20,
+        "metadata": 80
+      },
+      "mean": 0.23681252060194605
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 30,
+        "metadata": 70
+      },
+      "mean": 0.2398768106309945
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 40,
+        "metadata": 60
+      },
+      "mean": 0.24903429010608125
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 50,
+        "metadata": 50
+      },
+      "mean": 0.2514380643677322
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 60,
+        "metadata": 40
+      },
+      "mean": 0.24458210819729798
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 70,
+        "metadata": 30
+      },
+      "mean": 0.24390067046740044
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 80,
+        "metadata": 20
+      },
+      "mean": 0.24341987524975844
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 90,
+        "metadata": 10
+      },
+      "mean": 0.24334041337522122
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 100,
+        "metadata": 0
+      },
+      "mean": 0.2387890690347073
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 0,
+        "metadata": 90
+      },
+      "mean": 0.21356917894108965
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 10,
+        "metadata": 80
+      },
+      "mean": 0.22327560356135553
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 20,
+        "metadata": 70
+      },
+      "mean": 0.2335400128119681
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 30,
+        "metadata": 60
+      },
+      "mean": 0.242893873895978
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 40,
+        "metadata": 50
+      },
+      "mean": 0.24437098945246316
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 50,
+        "metadata": 40
+      },
+      "mean": 0.2497241768851954
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 60,
+        "metadata": 30
+      },
+      "mean": 0.2437706297874277
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 70,
+        "metadata": 20
+      },
+      "mean": 0.2434309801010319
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 80,
+        "metadata": 10
+      },
+      "mean": 0.23726930068510094
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 90,
+        "metadata": 0
+      },
+      "mean": 0.24249168915399866
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 0,
+        "metadata": 80
+      },
+      "mean": 0.2109054009769253
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 10,
+        "metadata": 70
+      },
+      "mean": 0.22230956724318676
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 20,
+        "metadata": 60
+      },
+      "mean": 0.23117428869244375
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 30,
+        "metadata": 50
+      },
+      "mean": 0.23493557984005625
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 40,
+        "metadata": 40
+      },
+      "mean": 0.24156625618400365
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 50,
+        "metadata": 30
+      },
+      "mean": 0.24079281580339743
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 60,
+        "metadata": 20
+      },
+      "mean": 0.24149535944914938
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 70,
+        "metadata": 10
+      },
+      "mean": 0.2412011432928875
+    },
+    {
+      "weights": {
+        "tfidf": 20,
+        "sbert": 80,
+        "metadata": 0
+      },
+      "mean": 0.23841333893114072
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 0,
+        "metadata": 70
+      },
+      "mean": 0.20993085186767707
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 10,
+        "metadata": 60
+      },
+      "mean": 0.22434679997723156
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 20,
+        "metadata": 50
+      },
+      "mean": 0.230013707652579
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 30,
+        "metadata": 40
+      },
+      "mean": 0.23458828474929433
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 40,
+        "metadata": 30
+      },
+      "mean": 0.24202960221666475
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 50,
+        "metadata": 20
+      },
+      "mean": 0.23881320500018954
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 60,
+        "metadata": 10
+      },
+      "mean": 0.2387044774102216
+    },
+    {
+      "weights": {
+        "tfidf": 30,
+        "sbert": 70,
+        "metadata": 0
+      },
+      "mean": 0.24204189597050607
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 0,
+        "metadata": 60
+      },
+      "mean": 0.21020898233175114
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 10,
+        "metadata": 50
+      },
+      "mean": 0.22375070874704162
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 20,
+        "metadata": 40
+      },
+      "mean": 0.23005783034322558
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 30,
+        "metadata": 30
+      },
+      "mean": 0.23543650359058999
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 40,
+        "metadata": 20
+      },
+      "mean": 0.23964260163618814
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 50,
+        "metadata": 10
+      },
+      "mean": 0.23772807842331964
+    },
+    {
+      "weights": {
+        "tfidf": 40,
+        "sbert": 60,
+        "metadata": 0
+      },
+      "mean": 0.23732246906224486
+    },
+    {
+      "weights": {
+        "tfidf": 50,
+        "sbert": 0,
+        "metadata": 50
+      },
+      "mean": 0.20949474867378345
+    },
+    {
+      "weights": {
+        "tfidf": 50,
+        "sbert": 10,
+        "metadata": 40
+      },
+      "mean": 0.22360225979166487
+    },
+    {
+      "weights": {
+        "tfidf": 50,
+        "sbert": 20,
+        "metadata": 30
+      },
+      "mean": 0.2310862990674598
+    },
+    {
+      "weights": {
+        "tfidf": 50,
+        "sbert": 30,
+        "metadata": 20
+      },
+      "mean": 0.2329802144300071
+    },
+    {
+      "weights": {
+        "tfidf": 50,
+        "sbert": 40,
+        "metadata": 10
+      },
+      "mean": 0.2354383589174225
+    },
+    {
+      "weights": {
+        "tfidf": 50,
+        "sbert": 50,
+        "metadata": 0
+      },
+      "mean": 0.23515298182023547
+    },
+    {
+      "weights": {
+        "tfidf": 60,
+        "sbert": 0,
+        "metadata": 40
+      },
+      "mean": 0.20882518503221012
+    },
+    {
+      "weights": {
+        "tfidf": 60,
+        "sbert": 10,
+        "metadata": 30
+      },
+      "mean": 0.22368294199691086
+    },
+    {
+      "weights": {
+        "tfidf": 60,
+        "sbert": 20,
+        "metadata": 20
+      },
+      "mean": 0.23086327693558517
+    },
+    {
+      "weights": {
+        "tfidf": 60,
+        "sbert": 30,
+        "metadata": 10
+      },
+      "mean": 0.2322236707097405
+    },
+    {
+      "weights": {
+        "tfidf": 60,
+        "sbert": 40,
+        "metadata": 0
+      },
+      "mean": 0.23406760133756493
+    },
+    {
+      "weights": {
+        "tfidf": 70,
+        "sbert": 0,
+        "metadata": 30
+      },
+      "mean": 0.2106335762516873
+    },
+    {
+      "weights": {
+        "tfidf": 70,
+        "sbert": 10,
+        "metadata": 20
+      },
+      "mean": 0.21852503910078228
+    },
+    {
+      "weights": {
+        "tfidf": 70,
+        "sbert": 20,
+        "metadata": 10
+      },
+      "mean": 0.22613078311941626
+    },
+    {
+      "weights": {
+        "tfidf": 70,
+        "sbert": 30,
+        "metadata": 0
+      },
+      "mean": 0.2294564059952744
+    },
+    {
+      "weights": {
+        "tfidf": 80,
+        "sbert": 0,
+        "metadata": 20
+      },
+      "mean": 0.20946363202921506
+    },
+    {
+      "weights": {
+        "tfidf": 80,
+        "sbert": 10,
+        "metadata": 10
+      },
+      "mean": 0.21815003839670322
+    },
+    {
+      "weights": {
+        "tfidf": 80,
+        "sbert": 20,
+        "metadata": 0
+      },
+      "mean": 0.22403979255944023
+    },
+    {
+      "weights": {
+        "tfidf": 90,
+        "sbert": 0,
+        "metadata": 10
+      },
+      "mean": 0.20848399623592123
+    },
+    {
+      "weights": {
+        "tfidf": 90,
+        "sbert": 10,
+        "metadata": 0
+      },
+      "mean": 0.21736885459282543
+    },
+    {
+      "weights": {
+        "tfidf": 100,
+        "sbert": 0,
+        "metadata": 0
+      },
+      "mean": 0.2097057702488144
+    }
+  ],
+  "top": [
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 50,
+        "metadata": 50
+      },
+      "mean": 0.2514380643677322
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 50,
+        "metadata": 40
+      },
+      "mean": 0.2497241768851954
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 40,
+        "metadata": 60
+      },
+      "mean": 0.24903429010608125
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 60,
+        "metadata": 40
+      },
+      "mean": 0.24458210819729798
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 40,
+        "metadata": 50
+      },
+      "mean": 0.24437098945246316
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 70,
+        "metadata": 30
+      },
+      "mean": 0.24390067046740044
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 60,
+        "metadata": 30
+      },
+      "mean": 0.2437706297874277
+    },
+    {
+      "weights": {
+        "tfidf": 10,
+        "sbert": 70,
+        "metadata": 20
+      },
+      "mean": 0.2434309801010319
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 80,
+        "metadata": 20
+      },
+      "mean": 0.24341987524975844
+    },
+    {
+      "weights": {
+        "tfidf": 0,
+        "sbert": 90,
+        "metadata": 10
+      },
+      "mean": 0.24334041337522122
+    }
+  ],
+  "preset_means": {
+    "tfidf": 0.2097057702488144,
+    "sbert": 0.2387890690347073,
+    "tfidf_sbert": 0.23515298182023547,
+    "tfidf_metadata": 0.21136103773896128,
+    "sbert_metadata": 0.24479949074366616,
+    "tfidf_sbert_metadata": 0.23964260163618814
+  },
+  "heldout": {
+    "n_select": 50,
+    "n_confirm": 50,
+    "chosen": {
+      "tfidf": 0,
+      "sbert": 50,
+      "metadata": 50
+    },
+    "chosen_select_mean": 0.2390824424702261,
+    "chosen_confirm": {
+      "mean": 0.26379368626523836,
+      "lo": 0.2000866500491992,
+      "hi": 0.3307741823800277,
+      "n": 50
+    },
+    "comparisons": [
+      {
+        "preset": "tfidf",
+        "preset_mean": 0.22038173375601858,
+        "mean_diff": 0.04341195250921979,
+        "lo": 0.012517089800093502,
+        "hi": 0.074425477682532,
+        "clear": true,
+        "worse": false
+      },
+      {
+        "preset": "sbert",
+        "preset_mean": 0.2521040474520994,
+        "mean_diff": 0.011689638813138921,
+        "lo": -0.014536050226197424,
+        "hi": 0.03682719808979976,
+        "clear": false,
+        "worse": false
+      },
+      {
+        "preset": "tfidf_sbert",
+        "preset_mean": 0.24460113504667966,
+        "mean_diff": 0.019192551218558708,
+        "lo": 0.005201759661044565,
+        "hi": 0.035061006558866424,
+        "clear": true,
+        "worse": false
+      },
+      {
+        "preset": "tfidf_metadata",
+        "preset_mean": 0.22147890988227478,
+        "mean_diff": 0.042314776382963624,
+        "lo": 0.012481583532801882,
+        "hi": 0.07304870097055484,
+        "clear": true,
+        "worse": false
+      },
+      {
+        "preset": "sbert_metadata",
+        "preset_mean": 0.2592079928639736,
+        "mean_diff": 0.00458569340126476,
+        "lo": -0.008618783259308916,
+        "hi": 0.017731727966003804,
+        "clear": false,
+        "worse": false
+      },
+      {
+        "preset": "tfidf_sbert_metadata",
+        "preset_mean": 0.2465865613928276,
+        "mean_diff": 0.01720712487241076,
+        "lo": 0.0015140039943408747,
+        "hi": 0.03573746155095354,
+        "clear": true,
+        "worse": false
+      }
+    ],
+    "strongest_preset": "sbert_metadata",
+    "outcome": "no_difference"
+  },
+  "reason": null
+}

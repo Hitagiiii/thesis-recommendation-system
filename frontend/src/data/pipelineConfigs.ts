@@ -278,5 +278,32 @@ export function customPipelineConfig(
  * formal name (TF-IDF, S-BERT + Metadata, ...) in the shipped Presentation.
  */
 export function pipelineName(config: Pick<PipelineConfig, "label" | "codename">): string {
-  return isPresentationStored() ? config.label : config.codename;
+  if (isPresentationStored()) return config.label;
+
+  // The modern reference-manager skin uses the descriptive name; the
+  // arcade codenames stay available in the classic skin.
+  const modern =
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.ui === "modern";
+
+  return modern ? config.label : config.codename;
+}
+
+/**
+ * The compact label used in tight chips and specimen trays. In the
+ * modern skin it is the descriptive name shortened to fit; the classic
+ * skin keeps the arcade codename.
+ */
+export function pipelineShortName(config: PipelineConfig): string {
+  if (isPresentationStored()) return config.label;
+
+  const modern =
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.ui === "modern";
+
+  if (!modern) return config.codename;
+
+  if (config.id === "tfidf_sbert_metadata") return "Full hybrid";
+
+  return config.label.replace("Metadata", "Meta");
 }

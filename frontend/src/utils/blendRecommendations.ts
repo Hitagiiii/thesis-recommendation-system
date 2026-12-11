@@ -3,7 +3,7 @@
  * recommendation lists into one ranked list.
  *
  * Both lists come from the same pipeline weights, but each one min-max
- * normalises its TF-IDF / S-BERT signals across ITS OWN candidate set,
+ * normalizes its TF-IDF / S-BERT signals across ITS OWN candidate set,
  * so a "1.0" in one list is not the same evidence as a "1.0" in the
  * other. To compare them, every list is rescaled by its own best score
  * (the top of each list becomes 1), which keeps each list's internal

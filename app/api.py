@@ -36,6 +36,7 @@ from app.services import library_folders
 from app.services.catalog import (
     DEFAULT_CATEGORIES,
     DEFAULT_DOCUMENT_TYPES,
+    DEFAULT_DOMAINS,
     DEFAULT_SUBJECTS,
     merge_defaults,
 )
@@ -468,6 +469,7 @@ def list_papers(
     search: str | None = None,
     subject: str | None = None,
     category: str | None = None,
+    domain: str | None = None,
     document_type: str | None = None,
     min_year: int | None = None,
     max_year: int | None = None,
@@ -480,6 +482,7 @@ def list_papers(
         search=search,
         subject=subject,
         category=category,
+        domain=domain,
         document_type=document_type,
         min_year=min_year,
         max_year=max_year,
@@ -1077,6 +1080,7 @@ def _paper_preview_payload(
         "publication_year": paper.publication_year,
         "doi": paper.doi,
         "subject_category": paper.subject_category,
+        "application_domain": paper.application_domain,
         "document_type": paper.document_type,
         "citation_count": paper.citation_count,
         "is_valid_for_recommendation": (
@@ -1327,6 +1331,7 @@ def preview_identifier(
         publication_year=resolved.get("publication_year"),
         doi=resolved.get("doi"),
         subject_category=resolved.get("subject_category"),
+        application_domain=resolved.get("application_domain"),
         document_type=resolved.get("document_type"),
         citation_count=resolved.get("citation_count"),
         source_filename=resolved.get("source_filename"),
@@ -1384,6 +1389,7 @@ def upload_paper(
     publication_year: str | None = Form(None),
     doi: str | None = Form(None),
     subject_category: str | None = Form(None),
+    application_domain: str | None = Form(None),
     document_type: str | None = Form(None),
     citation_count: str | None = Form(None),
     cleared: str | None = Form(None),
@@ -1407,6 +1413,7 @@ def upload_paper(
         "keywords": keywords,
         "doi": doi,
         "subject_category": subject_category,
+        "application_domain": application_domain,
         "document_type": document_type,
     }
 
@@ -1589,6 +1596,7 @@ def _save_metadata_import(
             publication_year=payload.publication_year,
             doi=payload.doi,
             subject_category=payload.subject_category,
+            application_domain=payload.application_domain,
             document_type=payload.document_type,
             citation_count=payload.citation_count,
             source_filename=payload.source_filename,
@@ -2795,7 +2803,7 @@ def _clean_tag(value: str | None) -> str | None:
 
     An empty string in the database is a lie of omission: it reads as
     "the researcher labelled this run" to anything that only checks
-    for presence. Normalising here means the split in
+    for presence. Normalizing here means the split in
     evaluation/battle_log.py can treat "" and NULL as the same
     untagged bucket.
     """
@@ -2821,7 +2829,7 @@ def _record_battle_run(
     run_label: str | None,
     subject_class: str | None,
 ) -> BattleRun:
-    """Write one recorded battle, with everything needed to analyse it later.
+    """Write one recorded battle, with everything needed to analyze it later.
 
     Kept apart from the route for one reason: once the campaign is
     collecting data, this function must never be able to influence a
@@ -3117,7 +3125,7 @@ class SeriesQueriesRequest(BaseModel):
 
 @app.post("/api/evaluation/battle-series/queries")
 def clean_battle_series_queries(request: SeriesQueriesRequest):
-    """Normalise a pasted query list (one per line)."""
+    """Normalize a pasted query list (one per line)."""
 
     return battle_series.clean_queries(request.text)
 
@@ -3426,6 +3434,7 @@ def recommend_from_web(
 def get_battle_history(
     page: int = 1,
     page_size: int = 20,
+    label_prefix: str | None = None,
     db: Session = Depends(get_session),
 ):
     """
@@ -3440,11 +3449,18 @@ def get_battle_history(
     page = max(1, page)
     page_size = max(1, min(page_size, 100))
 
-    total = db.query(BattleRun).count()
+    base_query = db.query(BattleRun)
+
+    if label_prefix:
+        base_query = base_query.filter(
+            BattleRun.run_label.startswith(label_prefix)
+        )
+
+    total = base_query.count()
     pages = max(1, (total + page_size - 1) // page_size)
 
     runs = (
-        db.query(BattleRun)
+        base_query
         .order_by(
             BattleRun.created_at.desc(),
             BattleRun.id.desc(),
@@ -3458,16 +3474,21 @@ def get_battle_history(
     # near coin-flip most of the time, so wins by a hair are not wins. Runs
     # scored by the older vote-count rule, and runs whose margin cannot be
     # recovered, are counted separately instead of being mixed in.
-    tally_rows = (
+    tally_query = (
         db.query(
             BattleRun.winner_pipeline_id,
             func.count(BattleRun.id),
         )
         .filter(BattleRun.winner_metric == CURRENT_BATTLE_METRIC)
         .filter(BattleRun.decisive.is_(True))
-        .group_by(BattleRun.winner_pipeline_id)
-        .all()
     )
+
+    if label_prefix:
+        tally_query = tally_query.filter(
+            BattleRun.run_label.startswith(label_prefix)
+        )
+
+    tally_rows = tally_query.group_by(BattleRun.winner_pipeline_id).all()
 
     return {
         "runs": [_battle_run_dict(run) for run in runs],
@@ -3482,20 +3503,30 @@ def get_battle_history(
             }
             for pipeline_id, wins in tally_rows
         ],
-        "verdicts": _battle_verdict_counts(db),
+        "verdicts": _battle_verdict_counts(db, label_prefix),
     }
 
 
 CURRENT_BATTLE_METRIC = "independence_weighted_consensus"
 
 
-def _battle_verdict_counts(db: Session) -> dict:
+def _battle_verdict_counts(
+    db: Session,
+    label_prefix: str | None = None,
+) -> dict:
     """How the recorded battles split by how trustworthy their verdict is."""
+
+    base_query = db.query(BattleRun)
+
+    if label_prefix:
+        base_query = base_query.filter(
+            BattleRun.run_label.startswith(label_prefix)
+        )
 
     current = BattleRun.winner_metric == CURRENT_BATTLE_METRIC
 
     def count(*conditions) -> int:
-        return db.query(BattleRun).filter(*conditions).count()
+        return base_query.filter(*conditions).count()
 
     return {
         "decisive": count(current, BattleRun.decisive.is_(True)),
@@ -3596,21 +3627,28 @@ def _battle_run_payload(run) -> dict:
     return payload
 
 
-def _iter_battle_runs(db: Session):
+def _iter_battle_runs(
+    db: Session,
+    label_prefix: str | None = None,
+):
     """Every recorded run, oldest first, as plain dicts.
 
-    Ordered oldest-first because an exported file read by a person
-    should run in the order the campaign did. The session is yielded
-    rows one at a time rather than .all() so the export never holds
-    the whole table -- and, more importantly, so the response body can
-    start arriving while the rows are still being read.
+    ``label_prefix`` narrows the export to a campaign (or any other
+    named block of runs) without changing the shape. Ordered oldest-
+    first because an exported file read by a person should run in the
+    order the campaign did. The session is yielded rows one at a time
+    rather than .all() so the export never holds the whole table.
     """
 
-    for run in (
-        db.query(*_BATTLE_EXPORT_COLUMNS)
-        .order_by(BattleRun.created_at.asc(), BattleRun.id.asc())
-        .yield_per(200)
-    ):
+    query = db.query(*_BATTLE_EXPORT_COLUMNS).order_by(
+        BattleRun.created_at.asc(),
+        BattleRun.id.asc(),
+    )
+
+    if label_prefix:
+        query = query.filter(BattleRun.run_label.startswith(label_prefix))
+
+    for run in query.yield_per(200):
         yield _battle_run_payload(run)
 
 
@@ -3845,7 +3883,7 @@ def reanalyze_tournament(run_id: int, db: Session = Depends(get_session)):
             status_code=409,
             detail=(
                 "Only a finished tournament started from this version can be "
-                "re-analysed (older runs have no saved settings)."
+                "re-analyzed (older runs have no saved settings)."
             ),
         )
 
@@ -4017,15 +4055,24 @@ def judge_battle(
 
 
 @app.get("/api/evaluation/battles/judged")
-def judged_battles_summary(db: Session = Depends(get_session)):
+def judged_battles_summary(
+    label_prefix: str | None = None,
+    db: Session = Depends(get_session),
+):
     """Quality per pipeline over every judged battle, with a verdict only
     once there are enough of them to support one."""
 
+    query = (
+        db.query(BattleRun.judgement_json)
+        .filter(BattleRun.judgement_json.isnot(None))
+    )
+
+    if label_prefix:
+        query = query.filter(BattleRun.run_label.startswith(label_prefix))
+
     rows = [
         {"judgement_json": text}
-        for (text,) in db.query(BattleRun.judgement_json)
-        .filter(BattleRun.judgement_json.isnot(None))
-        .all()
+        for (text,) in query.all()
     ]
 
     return battle_judge.judged_summary(rows)
@@ -4096,12 +4143,15 @@ def backfill_battle_verdicts(db: Session) -> int:
 
 
 @app.get("/api/evaluation/battles/export")
-def export_battle_history(format: str = "csv"):
+def export_battle_history(
+    format: str = "csv",
+    label_prefix: str | None = None,
+):
     """
     The whole run history as a download: one row per run.
 
     `format=csv` is flattened for a spreadsheet -- scalars plus the
-    consensus and pairwise figures summarised out of the stored
+    consensus and pairwise figures summarized out of the stored
     response. `format=jsonl` is one JSON object per line carrying each
     run's CompareResponse in full, so the per-pipeline ranked lists,
     vote counts and overlap@k survive into analysis.
@@ -4138,7 +4188,7 @@ def export_battle_history(format: str = "csv"):
 
         try:
             for chunk in iter_export(
-                _iter_battle_runs(db_stream),
+                _iter_battle_runs(db_stream, label_prefix),
                 format,
             ):
                 yield chunk
@@ -4173,7 +4223,7 @@ def archive_battle_history(db: Session = Depends(get_session)):
     tally can only be describing formal runs.
 
     JSONL rather than CSV because the archive is the copy that has to
-    stay analysable -- it carries every run's consensus and pairwise
+    stay analyzable -- it carries every run's consensus and pairwise
     structure, which a flattened row cannot.
 
     The file is written in full before a single row is deleted. If the
@@ -4264,7 +4314,10 @@ def delete_battle_history(
 
 
 @app.get("/api/evaluation/battles/stats")
-def get_battle_stats(db: Session = Depends(get_session)):
+def get_battle_stats(
+    label_prefix: str | None = None,
+    db: Session = Depends(get_session),
+):
     """
     Win shares per pipeline over the recorded runs: overall, split by
     query kind, and split by subject class.
@@ -4279,6 +4332,16 @@ def get_battle_stats(db: Session = Depends(get_session)):
     all; they appear as (untagged) buckets rather than being dropped.
     """
 
+    query = db.query(
+        BattleRun.winner_pipeline_id,
+        BattleRun.run_label,
+        BattleRun.subject_class,
+        BattleRun.query_kind,
+    ).order_by(BattleRun.id.asc())
+
+    if label_prefix:
+        query = query.filter(BattleRun.run_label.startswith(label_prefix))
+
     runs = [
         {
             "winner_pipeline_id": pipeline_id,
@@ -4286,16 +4349,7 @@ def get_battle_stats(db: Session = Depends(get_session)):
             "subject_class": subject_class,
             "query_kind": query_kind,
         }
-        for pipeline_id, run_label, subject_class, query_kind in (
-            db.query(
-                BattleRun.winner_pipeline_id,
-                BattleRun.run_label,
-                BattleRun.subject_class,
-                BattleRun.query_kind,
-            )
-            .order_by(BattleRun.id.asc())
-            .all()
-        )
+        for pipeline_id, run_label, subject_class, query_kind in query.all()
     ]
 
     return battle_stats(runs)
@@ -4323,16 +4377,17 @@ def get_catalog(
     """
 
     rows = (
-        db.query(Paper.subject_category, Paper.document_type)
+        db.query(Paper.subject_category, Paper.application_domain, Paper.document_type)
         .all()
     )
 
     stored_subjects: list[str] = []
     stored_categories: list[str] = []
+    stored_domains: list[str] = []
     stored_document_types: list[str] = []
     subject_categories: dict[str, list[str]] = {}
 
-    for subject_category, document_type in rows:
+    for subject_category, application_domain, document_type in rows:
         parts = (subject_category or "").split(":", 2)
 
         subject = parts[0].strip()
@@ -4349,17 +4404,29 @@ def get_catalog(
                 if category not in subject_categories[subject]:
                     subject_categories[subject].append(category)
 
+        if application_domain and application_domain.strip():
+            stored_domains.append(application_domain.strip())
+
         if document_type and document_type.strip():
             stored_document_types.append(document_type.strip())
 
     # Every known subject gets a suggestion list: stored
-    # co-occurrences first, seed defaults as the fallback for
-    # subjects the reference set hasn't classified yet.
+    # co-occurrences first, then the seed classes from the same MSC
+    # top-level subject. Never suggest a class from another subject.
     for subject in merge_defaults(
         DEFAULT_SUBJECTS,
         stored_subjects,
     ):
-        subject_categories.setdefault(subject, list(DEFAULT_CATEGORIES))
+        if subject in subject_categories:
+            continue
+
+        match = re.search(r"\(MSC (\d{2})\)", subject)
+        code = match.group(1) if match else None
+        subject_categories[subject] = [
+            category
+            for category in DEFAULT_CATEGORIES
+            if code and category.startswith(code)
+        ]
 
     return {
         "subjects": merge_defaults(
@@ -4369,6 +4436,10 @@ def get_catalog(
         "categories": merge_defaults(
             DEFAULT_CATEGORIES,
             stored_categories,
+        ),
+        "domains": merge_defaults(
+            DEFAULT_DOMAINS,
+            stored_domains,
         ),
         "document_types": merge_defaults(
             DEFAULT_DOCUMENT_TYPES,
@@ -4950,7 +5021,7 @@ def _run_sync_job(force: bool, rebuild_index: bool) -> None:
         summary["index_rebuilt"] = False
 
         # Even with nothing to change, the index may already be stale
-        # (edits made earlier), so Sync still honours its old job.
+        # (edits made earlier), so Sync still honors its old job.
         if rebuild_index:
             _sync_update(phase="indexing")
 

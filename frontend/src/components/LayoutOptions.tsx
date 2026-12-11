@@ -12,10 +12,10 @@ import { useLayoutPrefs, type LayoutPreset } from "../state/layoutPrefs";
    ============================================================ */
 
 const OPTIONS: { id: LayoutPreset; label: string; hint: string }[] = [
-  { id: "full", label: "FULL", hint: "Sidebar and details" },
-  { id: "list", label: "LIST", hint: "Panels hidden" },
-  { id: "filters", label: "FILTERS", hint: "Sidebar only" },
-  { id: "details", label: "DETAILS", hint: "Details only" },
+  { id: "full", label: "All", hint: "Filters and details" },
+  { id: "list", label: "List", hint: "Hide both side panes" },
+  { id: "filters", label: "Filters", hint: "Filters only" },
+  { id: "details", label: "Details", hint: "Details only" },
 ];
 
 export default function LayoutOptions() {
@@ -23,29 +23,33 @@ export default function LayoutOptions() {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-muted">
-        Layout
-      </span>
+      <span className="text-xs font-semibold text-muted">View</span>
 
-      <div className="flex rounded border-[3px] border-gray-900">
-        {OPTIONS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            title={option.hint}
-            aria-pressed={preset === option.id}
-            onClick={() => setPreset(option.id)}
-            className={`px-2.5 py-1 font-mono text-xs font-semibold tracking-[0.1em] transition-colors pixel-ease ${
-              option.id !== "full" ? "-ml-[3px]" : ""
-            } ${
-              preset === option.id
-                ? "bg-accent text-onAccent"
-                : "bg-white text-ink hover:bg-accentSoft"
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
+      <div
+        role="group"
+        aria-label="Workspace layout"
+        className="inline-flex items-center rounded-md border border-[rgb(var(--gray-200))] bg-surface p-0.5"
+      >
+        {OPTIONS.map((option) => {
+          const active = preset === option.id;
+
+          return (
+            <button
+              key={option.id}
+              type="button"
+              title={option.hint}
+              aria-pressed={active}
+              onClick={() => setPreset(option.id)}
+              className={`min-h-8 rounded-[4px] px-2.5 text-xs font-semibold transition-colors ${
+                active
+                  ? "bg-accentSoft text-accent"
+                  : "text-muted hover:bg-[rgb(var(--gray-100))] hover:text-ink"
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

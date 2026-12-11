@@ -33,6 +33,7 @@ import BattleDifferencesPanel from "../../components/BattleDifferences";
 import BattleSeries from "../../components/BattleSeries";
 
 import { pipelineConfigs, pipelineName } from "../../data/pipelineConfigs";
+import { SUBJECTS } from "../../data/catalog";
 import { isPresentationStored } from "../../utils/presentation";
 import { triggerSlimeAnimation } from "../../utils/slimeEvents";
 import PixelProgress from "../../components/retro/PixelProgress";
@@ -42,6 +43,7 @@ import RetroDialog from "../../components/retro/RetroDialog";
 import PageTabs from "../../components/PageTabs";
 import ErrorBoundary from "../../components/ErrorBoundary";
 import TournamentPanel from "../../components/TournamentPanel";
+import ResearchPanel from "./ResearchPanel";
 import FreqBars from "../../components/retro/FreqBars";
 import Pagination from "../../components/retro/Pagination";
 import { ArrowRight, Star } from "../../components/retro/PixelIcons";
@@ -105,14 +107,7 @@ function formatScore(value: number | null): string {
    else is still a legitimate run to record, and rejecting it would
    push people into leaving the field blank, which tells an analyst
    strictly less than an unfamiliar value does. */
-const SUBJECT_CLASSES = [
-  "Machine Learning",
-  "Natural Language Processing",
-  "Information Retrieval",
-  "Data Mining",
-  "Computer Vision",
-  "Software Engineering",
-];
+const SUBJECT_CLASSES = [...SUBJECTS];
 
 /* Namespace prefix for a formal campaign run. Free text on purpose --
    the campaign names runs after the query they hold, and a dropdown
@@ -221,7 +216,9 @@ export default function Evaluation() {
   const [logNotice, setLogNotice] = useState<string | null>(null);
 
   /* Page-level view: the battle, or the ranking math. */
-  const [pageTab, setPageTab] = useState<"battle" | "tournament">("battle");
+  const [pageTab, setPageTab] = useState<
+    "battle" | "tournament" | "research"
+  >("battle");
 
   /* Arena results are tab-separated instead of one long stack. */
   const [resultsTab, setResultsTab] = useState<
@@ -681,8 +678,8 @@ export default function Evaluation() {
         : "") +
       " Agreement is interpreted with independence weighting, so a " +
       "pipeline's consensus is discounted when the agreeing pipeline " +
-      "shares its signals, which prevents a hybrid from being " +
-      "confirmed by its own components.";
+      "shares its signals, which down-weights a hybrid's agreement " +
+      "with its own components.";
 
     return [
       {
@@ -757,15 +754,23 @@ export default function Evaluation() {
       <HuntItem item={HUNT_ITEMS.find((item) => item.id === "hunt-key")!} />
       <PageHeader
         eyebrow="Arena"
-        title={pageTab === "tournament" ? "Pipeline tournament" : "Pipeline battle"}
+        title={
+          pageTab === "tournament"
+            ? "Pipeline tournament"
+            : pageTab === "research"
+              ? "Research results"
+              : "Pipeline battle"
+        }
         description={
           pageTab === "tournament"
             ? "Score all six pipelines on many papers whose references are known, then test whether any of them is genuinely better."
-            : "Run all six pipelines on one query. Compare the consensus ranking, the per-pipeline ranks, and the pairwise agreement."
+            : pageTab === "research"
+              ? "Turn the tagged Arena campaign, the judged seed battles, and the Tournament into one research bundle."
+              : "Run all six pipelines on one query. Compare the consensus ranking, the per-pipeline ranks, and the pairwise agreement."
         }
       />
 
-      <div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <PageTabs
           label="Arena view"
           active={pageTab}
@@ -773,13 +778,28 @@ export default function Evaluation() {
           options={[
             { id: "battle", label: "Battle" },
             { id: "tournament" as const, label: "Tournament" },
+            { id: "research" as const, label: "Research" },
           ]}
         />
+        <p className="text-xs text-muted">
+          Sweeping a custom blend?{" "}
+          <Link
+            to="/lab?tab=sweep"
+            className="font-semibold text-accent hover:underline"
+          >
+            Open the Lab sweep
+          </Link>
+          .
+        </p>
       </div>
 
       {pageTab === "tournament" ? (
         <ErrorBoundary label="The tournament">
           <TournamentPanel />
+        </ErrorBoundary>
+      ) : pageTab === "research" ? (
+        <ErrorBoundary label="The research results">
+          <ResearchPanel onOpenTournament={() => setPageTab("tournament")} />
         </ErrorBoundary>
       ) : (
         <>
@@ -813,7 +833,7 @@ export default function Evaluation() {
                 : `${finishedCount} of ${totalCount} pipelines done`
               : battle
                 ? "Battle complete"
-                : "Insert query"}
+                : "Enter a query"}
           </p>
         </div>
 
@@ -859,7 +879,7 @@ export default function Evaluation() {
               htmlFor="arena-query"
               className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-onInk"
             >
-              {isPresentationStored() ? "Search query" : "Player one · enter query"}
+              Search query
             </label>
             <div className="mt-1.5 flex items-center gap-2 border-b-[3px] border-accent pb-1.5">
               <span aria-hidden="true" className="font-pixelify text-xl font-bold text-onInk">
@@ -946,7 +966,7 @@ export default function Evaluation() {
                   !loading && hasInput ? "animate-blink" : ""
                 }`}
               >
-                {loading ? "Running…" : isPresentationStored() ? "Run Arena" : "Press start"}
+                {loading ? "Running…" : isPresentationStored() ? "Run Arena" : "Run battle"}
               </button>
             </div>
 
@@ -1114,7 +1134,7 @@ export default function Evaluation() {
           >
             <p className="flex items-center gap-1.5 font-pixelify text-sm font-bold uppercase tracking-[0.2em] text-onInk">
               <Trophy className="h-4 w-4" aria-hidden="true" />
-              {isPresentationStored() ? "Decisive wins" : "High scores"}
+              {isPresentationStored() ? "Decisive wins" : "Top pipelines"}
             </p>
             <ol className="mt-2 space-y-1.5">
               {tally.map((entry, index) => {
@@ -1168,7 +1188,7 @@ export default function Evaluation() {
           ====================================================== */}
 
       {!loading && battle && (
-        <div className="space-y-4">
+        <div className="space-y-4" data-arena-results="">
           {/* ------------------------------------------------
               RESULT TABS — one panel per result type, the first
               one is the summary, the last the recorded history
@@ -1261,8 +1281,8 @@ export default function Evaluation() {
                       : ""}
                     . Agreement with a rival pipeline counts only as
                     much as that rival is built from different
-                    signals, a pipeline cannot be confirmed by its
-                    own hybrids. This is agreement on one query, not
+                    signals, so a pipeline's own hybrids cannot confirm
+                    it at full weight. This is agreement on one query, not
                     accuracy: use the Tournament tab to test which
                     pipeline is actually better.
                   </p>
@@ -1838,14 +1858,14 @@ export default function Evaluation() {
       />
 
       <section
-        aria-label="Battle log"
+        aria-label="Run history"
         data-arena-log=""
         className="overflow-hidden rounded-lg border-[3px] border-gray-900 bg-white shadow-[4px_4px_0_rgba(0,0,0,0.2)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-gray-900 bg-gray-900 px-3 py-1.5 text-onInk">
           <p className="flex items-center gap-2 font-pixelify text-sm font-bold uppercase tracking-[0.2em]">
             <History className="h-4 w-4 text-accent" aria-hidden="true" />
-            Battle log
+            Run history
           </p>
           <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-onInk/80">
             {historyTotal} {historyTotal === 1 ? "run" : "runs"} · page {historyPage} of {historyPages}
@@ -1916,7 +1936,7 @@ export default function Evaluation() {
             <p className="animate-blink font-pixelify text-lg font-bold uppercase tracking-[0.2em] text-ink">
               No battles yet
             </p>
-            <p className="mt-1 text-xs text-muted">Enter a query above and press start. Every battle is logged here.</p>
+            <p className="mt-1 text-xs text-muted">Enter a query above and run a battle. Every run is logged here.</p>
           </div>
         ) : (
           <>

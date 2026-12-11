@@ -52,3 +52,90 @@
 .upl-stamp[data-tone="ok"] { background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
 .upl-stamp[data-tone="warn"] { border-style: dashed; }
 .upl-stamp[data-tone="idle"] { color: rgb(var(--muted)); border-color: rgb(var(--gray-400)); outline-color: transparent; }
+
+/* ============================================================
+   MODERN UPLOAD DESK
+   A normal form sheet: white panel, hairline dividers, one accent
+   outline for the drop zone. The stamped-corner decoration belongs
+   to the classic skin.
+   ============================================================ */
+[data-ui="modern"] .upl-rail {
+  border-left: 1px solid rgb(var(--gray-200));
+}
+[data-ui="modern"] .upl-rail li {
+  border-top: 0;
+  padding: 0.65rem 0 0.65rem 1.1rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgb(var(--muted));
+}
+[data-ui="modern"] .upl-rail li::before {
+  left: -0.42rem;
+  top: 0.9rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid rgb(var(--gray-400));
+  border-radius: 999px;
+  background: rgb(var(--surface));
+}
+[data-ui="modern"] .upl-rail li[data-state="done"] { color: rgb(var(--ink)); }
+[data-ui="modern"] .upl-rail li[data-state="done"]::before { background: rgb(var(--accent)); border-color: rgb(var(--accent)); }
+[data-ui="modern"] .upl-rail li[data-state="now"] { background: transparent; color: rgb(var(--accent)); font-weight: 600; }
+[data-ui="modern"] .upl-rail li[data-state="now"]::before { background: rgb(var(--accent)); border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent-soft)); }
+[data-ui="modern"] .upl-rail li small { opacity: 0.9; }
+
+[data-ui="modern"] .upl-sheet {
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 8px;
+  background: rgb(var(--surface));
+  background-image: none;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+  padding: 1.35rem 1.25rem 1.25rem;
+}
+[data-ui="modern"] .upl-sheet::before,
+[data-ui="modern"] .upl-sheet::after { display: none; }
+[data-ui="modern"] .upl-tab {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  background: transparent;
+  color: rgb(var(--muted));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+[data-ui="modern"] .upl-drop {
+  border: 1px dashed rgb(var(--gray-300)) !important;
+  border-radius: 8px !important;
+  background-color: rgb(var(--gray-50));
+}
+[data-ui="modern"] .upl-drop:hover {
+  border-color: rgb(var(--accent)) !important;
+  background-color: rgb(var(--accent-soft));
+}
+[data-ui="modern"] .upl-manifest { border-top: 1px solid rgb(var(--gray-200)); }
+[data-ui="modern"] .upl-row {
+  min-height: 44px;
+  border-bottom: 1px solid rgb(var(--gray-200));
+  border-radius: 4px;
+}
+[data-ui="modern"] .upl-row:hover { background: rgb(var(--gray-100)); }
+[data-ui="modern"] .upl-row[aria-current="true"] {
+  background: rgb(var(--accent-soft));
+  box-shadow: inset 3px 0 0 rgb(var(--accent));
+}
+[data-ui="modern"] .upl-stamp {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid rgb(var(--gray-300));
+  outline: none;
+  border-radius: 3px;
+  transform: none;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgb(var(--muted));
+  background: rgb(var(--surface));
+}
+[data-ui="modern"] .upl-stamp[data-tone="ok"] { background: rgb(var(--accent-soft)); color: rgb(var(--accent)); border-color: rgb(var(--accent) / 0.35); }
+[data-ui="modern"] .upl-stamp[data-tone="warn"] { border-style: dashed; color: rgb(var(--ink)); }

@@ -90,7 +90,7 @@ export function resolveVariant(species: string, id: string | null | undefined): 
 }
 
 /* ------------------------------------------------------------ */
-/* Color maths                                                  */
+/* Color math                                                  */
 /* ------------------------------------------------------------ */
 
 type Rgb = number[];

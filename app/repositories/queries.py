@@ -70,6 +70,7 @@ def _apply_sidebar_filters(
     q,
     subject: str | None,
     category: str | None,
+    domain: str | None,
     document_type: str | None,
     min_year: int | None,
     max_year: int | None,
@@ -80,6 +81,8 @@ def _apply_sidebar_filters(
         q = q.filter(Paper.subject_category.ilike(f"%{subject}%"))
     if category and category.lower() != "all categories":
         q = q.filter(Paper.subject_category.ilike(f"%{category}%"))
+    if domain and domain.lower() not in ("all domains", "all"):
+        q = q.filter(Paper.application_domain == domain)
     if document_type and document_type.lower() != "all":
         q = q.filter(Paper.document_type == document_type)
     if min_year is not None:
@@ -217,6 +220,7 @@ def _relevance_search(
     search: str,
     subject: str | None,
     category: str | None,
+    domain: str | None,
     document_type: str | None,
     min_year: int | None,
     max_year: int | None,
@@ -250,6 +254,7 @@ def _relevance_search(
         q,
         subject,
         category,
+        domain,
         document_type,
         min_year,
         max_year,
@@ -277,6 +282,7 @@ def filter_papers(
     search: str | None = None,
     subject: str | None = None,
     category: str | None = None,
+    domain: str | None = None,
     document_type: str | None = None,
     min_year: int | None = None,
     max_year: int | None = None,
@@ -287,8 +293,10 @@ def filter_papers(
 
     `subject` and `category` both match against Paper.subject_category
     (substring match) since that's currently one field storing both --
-    e.g. a row with subject_category "Computer Science: Machine Learning"
-    matches subject="Computer Science" and also category="Machine Learning".
+    e.g. a row with subject_category
+    "Computer science (MSC 68): 68T05 Learning and adaptive systems in artificial intelligence"
+    matches subject="Computer science (MSC 68)" and also category="68T05".
+    `domain` matches the separate broad application field exactly.
 
     sort_by="relevance" with a search term ranks by BM25 (best first);
     without a search term it behaves like the default date_added view.
@@ -302,6 +310,7 @@ def filter_papers(
             search=search,
             subject=subject,
             category=category,
+            domain=domain,
             document_type=document_type,
             min_year=min_year,
             max_year=max_year,
@@ -324,6 +333,7 @@ def filter_papers(
         q,
         subject,
         category,
+        domain,
         document_type,
         min_year,
         max_year,

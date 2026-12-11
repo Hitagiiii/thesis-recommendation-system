@@ -50,6 +50,7 @@ from __future__ import annotations
 
 import heapq
 import json
+from itertools import combinations
 
 from sqlalchemy.orm import object_session
 
@@ -146,13 +147,30 @@ def _pair_weight(
     vector_a = vectors[paper_a.id]
     vector_b = vectors[paper_b.id]
 
+    # Appendix B.8 treats every term as a relatedness in [0, 1]. A raw
+    # cosine can be negative (S-BERT especially), which would let a
+    # semantically opposite paper *lower* an edge below its other
+    # signals; clamp each component the way MMR clamps its redundancy
+    # similarity.
     tfidf_part = 0.0
     if vector_a["tfidf"] is not None and vector_b["tfidf"] is not None:
-        tfidf_part = cosine_similarity(vector_a["tfidf"], vector_b["tfidf"])
+        tfidf_part = max(
+            0.0,
+            min(
+                1.0,
+                cosine_similarity(vector_a["tfidf"], vector_b["tfidf"]),
+            ),
+        )
 
     sbert_part = 0.0
     if vector_a["sbert"] is not None and vector_b["sbert"] is not None:
-        sbert_part = cosine_similarity(vector_a["sbert"], vector_b["sbert"])
+        sbert_part = max(
+            0.0,
+            min(
+                1.0,
+                cosine_similarity(vector_a["sbert"], vector_b["sbert"]),
+            ),
+        )
 
     author_part = AUTHOR_OVERLAP_BONUS * _jaccard(
         names[paper_a.id],
@@ -336,25 +354,23 @@ def build_connected_graph(
     # Metadata component per unordered pair -- exactly what
     # score_candidates computes for the recommendation layer
     # (0.25 * title + 0.25 * abstract + 0.25 * keywords +
-    #  0.25 * year), computed once per pair by walking rows.
+    #  0.25 * year). The candidate set is the pair itself, so the
+    #  field vectorizers see the same two texts in either order and
+    #  w(a, b) is genuinely a function of the unordered pair.
     # --------------------------------------------------------
     metadata_scores: dict[tuple[int, int], float] = {}
 
-    for index, paper_a in enumerate(papers):
-        if index + 1 >= len(papers):
-            break
-
+    for paper_a, paper_b in combinations(papers, 2):
         row = score_candidates(
             query=None,
             seed_paper=paper_a,
-            candidates=papers[index + 1:],
+            candidates=[paper_b],
         )
 
-        for paper_b in papers[index + 1:]:
-            metadata_scores[(paper_a.id, paper_b.id)] = row.get(
-                paper_b.id,
-                0.0,
-            )
+        metadata_scores[(paper_a.id, paper_b.id)] = row.get(
+            paper_b.id,
+            0.0,
+        )
 
     def metadata_for(paper_a: Paper, paper_b: Paper) -> float:
         key = (paper_a.id, paper_b.id)

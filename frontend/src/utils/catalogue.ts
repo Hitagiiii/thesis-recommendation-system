@@ -1,11 +1,11 @@
 /**
  * Card-catalogue helpers for the Repository list: an accession number
- * (the paper's id, zero-padded) and a spine colour per subject.
+ * (the paper's id, zero-padded) and a spine color per subject.
  *
  * The spine is a mix of the theme's accent and ink, in one of six
  * steps picked by a hash of the subject name, so papers of one subject
  * share a spine and different subjects usually differ, while every
- * colour still follows the active skin and dark mode.
+ * color still follows the active skin and dark mode.
  */
 
 export const SPINE_STEPS = 6;
@@ -27,7 +27,7 @@ export function subjectHash(subject: string): number {
   return hash;
 }
 
-/** A CSS colour for the subject's spine, or null when it has no subject. */
+/** A CSS color for the subject's spine, or null when it has no subject. */
 export function spineColor(subject: string | null | undefined): string | null {
   if (!subject || !subject.trim()) return null;
 

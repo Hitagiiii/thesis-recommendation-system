@@ -85,7 +85,7 @@ function findClose(
   }
 }
 
-/** Closing `$` of an inline formula, honouring the "$5 and $10" rule. */
+/** Closing `$` of an inline formula, honoring the "$5 and $10" rule. */
 function findMathClose(text: string, from: number): number {
   let at = from;
 

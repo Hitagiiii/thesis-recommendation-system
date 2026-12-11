@@ -19,7 +19,7 @@ Re:Search keeps a local repository of papers, ranks related literature with thre
 | **Find** | Search your own papers, rank them against a query or a seed paper, or rank the open scholarly web (OpenAlex, Crossref, arXiv) with the same algorithms. |
 | **Add** | Drop PDFs, BibTeX, RIS or EndNote files, paste DOIs and arXiv ids, or send a Google Scholar citation. Everything is checked before it is saved. |
 | **Compare** | The Arena runs all six pipelines on one query and tells you where they agree, where they split and which one wins, or that the call is too close to make. A tournament then tests them on many papers with known references. |
-| **Keep** | A personal library you can organise into your own nested folders, with a dashboard, a similarity graph and a research chat that cites its sources. |
+| **Keep** | A personal library you can organize into your own nested folders, with a dashboard, a similarity graph and a research chat that cites its sources. |
 | **Explore** | A Lab for designing your own weights, dueling them against the presets and sweeping the whole blend triangle, plus a few playful extras we'd rather you discover than read about. |
 
 ---
@@ -55,11 +55,12 @@ Six fixed pipelines combine them (each alone, three pairs, and all three togethe
 
 ---
 
-## Organising and checking
+## Organizing and checking
 
 | | |
 | --- | --- |
-| **Folders** | My Library keeps folders like Zotero or Mendeley: nested, a paper can sit in several, and nothing is deleted when a folder is. Drag papers onto a folder (the ghost turns into a folder as you reach it), or right-click a paper and pick one. Right-click menus always open fully inside the window. |
+| **Folders** | My Library keeps nested folders: a paper can sit in several, and nothing is deleted when a folder is. Drag papers onto a folder (the ghost turns into a folder as you reach it), or right-click a paper and pick one. Right-click menus always open fully inside the window. |
+| **Subjects** | Records are classified with the 2020 Mathematics Subject Classification (MSC2020): 63 top-level subjects and 6,000+ classes. Classification reads the title and author keywords; a paper with no honest MSC slot keeps a broad application-domain label (Education, Business and Marketing, Psychology, ...) instead of a forced code. See `docs/MSC2020.md`. |
 | **Honest verdicts** | A battle's winner is the pipeline most others agree with, which is not the same as the best one. A lead of under two points is shown as *too close to call*, and only decisive wins are tallied. |
 | **Judging** | A battle on a seed paper is scored against that paper's own references; a text battle can be judged by ticking what is relevant, blind to which pipeline found it. Judged battles pool into a board that states a verdict only once there are enough of them. |
 | **Series** | Run many queries, or sampled library papers, under one label and read them as one board with intervals. |

@@ -4,7 +4,7 @@ Web-based scholarly search across legitimate, keyless APIs.
 Google Scholar offers no official API, and scraping it breaks its
 ToS (the same conclusion documented in pdf_finder.py). The sources
 used here are the legitimate equivalents that reference managers --
-including Zotero -- actually build on:
+including reference managers -- actually build on:
 
     OpenAlex   open catalog of 250M+ works; citation counts, reliable
                open-access status, abstracts, retraction flags.

@@ -68,6 +68,7 @@ export default function SpeciesPreview({
           cssScale={1}
           variantId={variantId}
           static
+          smooth
         />
       </div>
       {dim && <div className="absolute inset-0 bg-black/30" />}

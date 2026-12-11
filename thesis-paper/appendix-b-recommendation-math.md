@@ -149,7 +149,9 @@ The similar-papers graph (`GET /api/papers/{paper_id}/similar-graph`) follows th
   meta(a, b) = 0.25 * s_title(a, b)
              + 0.25 * s_abstract(a, b)
              + 0.25 * s_keywords(a, b)
-             + 0.25 * s_year(a, b)        (same formula as B.4)
+             + 0.25 * s_year(a, b)        (same formula as B.4,
+                                           with the pair as the
+                                           candidate set)
 
   J = Jaccard similarity over the papers' author last names
       (lowercased); 0 if either paper has no authors
@@ -161,14 +163,14 @@ The similar-papers graph (`GET /api/papers/{paper_id}/similar-graph`) follows th
   contributes 0.
 ```
 
-Unlike the request-time ranking (Section B.5), the graph edges use the raw component similarities without min-max normalization, and the metadata term uses the full four-signal score of Section B.4.
+Unlike the request-time ranking (Section B.5), the graph edges use the raw component similarities without min-max normalization, and the metadata term uses the full four-signal score of Section B.4. Each raw cosine is clipped to [0, 1] before weighting, so a semantically opposite paper contributes zero rather than reducing the edge below its other signals. The metadata score is computed for the unordered pair alone: the field vectorizers of B.4 see only a and b, so meta(a, b) = meta(b, a) and w(a, b) does not depend on where the pair sits in the ranked list.
 
 **Edge filtering.** Every origin-to-node edge is always drawn (the origin star guarantees the graph is connected); any other pair is drawn only when its weight is at least the minimum edge weight of 0.15.
 
 **Shortest paths.** The route from the origin to every node is computed with Dijkstra's algorithm (Dijkstra, 1959) over the undirected graph G = (V, E, w) defined by the node set and edge filtering above, with the hop cost of an edge defined as (1 − w), so a high-similarity edge is a short hop. Each similar-paper node carries the shortest weighted path back to the origin and its total length; the interface highlights that route when a node is selected.
 
 ```
-  V = { o } ∪ top_k results                    |V| = k + 1   (o = origin)
+  V = { o } ∪ top_k results                    |V| ≤ k + 1   (o = origin)
   E = { (o, v) : v ≠ o }                       the origin star
     ∪ { (a, b) : w(a, b) ≥ 0.15 }              the strong pairs
 
@@ -192,7 +194,7 @@ The implementation uses a binary min-heap ordered by (distance, paper id) and sk
   output  d(v) rounded to four decimals, and path(v), for every node reached
 ```
 
-*Correctness.* Dijkstra's algorithm requires non-negative edge costs, which the clamp in c guarantees. Its invariant is that when u is popped no unsettled node can offer a shorter route to u: such a route would have to leave the settled set through a node whose tentative distance is already at least δ and then add a cost of zero or more. Hence d(u) is final when u is settled, and each node is settled exactly once.
+*Correctness.* Dijkstra's algorithm requires non-negative edge costs, which the clamp in c guarantees. Its invariant is that when u is popped no unsettled node can offer a shorter route to u: such a route would have to leave the settled set through a node whose tentative distance is already at least δ and then add a cost of zero or more. Hence d(u) is final when u is settled, and each node is settled exactly once. The implementation relaxes a tentative distance only when it improves on the stored one by more than 10⁻⁹, so this statement holds to that tolerance; the reported distances are rounded to four decimals, well inside it.
 
 *Bound.* The origin star joins the origin to every node, so every node is reachable and d(v) ≤ c(o, v) = 1 − w(o, v) ≤ 1.
 
@@ -209,7 +211,7 @@ Both hops must therefore be strong: 0.60 + 0.60 beats a direct weight of 0.19 bu
 
 *Determinism.* The heap orders entries by (distance, paper id), so among equal distances the smaller id is settled first; a later route replaces a stored predecessor only if it is cheaper by more than 10⁻⁹, so floating-point noise cannot change a path; and the output does not depend on the order of the edge list.
 
-*Complexity.* Each undirected edge is relaxed from both ends, so there are at most 2|E| pushes, each pop or push costing O(log |V|): the total work is O((|V| + |E|) log |V|). With |V| ≤ 41 in the interface (top_k up to 40) and |E| ≤ |V|(|V| − 1)/2 ≤ 820, this is negligible next to computing the |E| edge weights.
+*Complexity.* Each undirected edge is relaxed from both ends, so there are at most 2|E| pushes, each pop or push costing O(log |V|): the heap work is O((|V| + |E|) log |V|). Reconstructing every predecessor chain costs O(|V|²) in the worst case (a chain graph), so the shortest-path step is O((|V| + |E|) log |V| + |V|²). With |V| ≤ 41 in the interface (top_k up to 40) and |E| ≤ |V|(|V| − 1)/2 ≤ 820, both terms are negligible next to computing the |E| edge weights.
 
 *Worked example.* Take four papers A (the origin), B, C, and D with edge weights A–B 0.278, A–C 0.764, A–D 0.310, B–C 0.176, and C–D 0.820 (B–D falls below 0.15 and is not drawn), so the costs are 0.722, 0.236, 0.690, 0.824, and 0.180.
 
@@ -223,7 +225,7 @@ Both hops must therefore be strong: 0.60 + 0.60 beats a direct weight of 0.19 bu
 
 The result is A→C = [A, C] at 0.236, A→D = [A, C, D] at 0.416 (the direct edge costs 0.690), and A→B = [A, B] at 0.722. The condition above predicts the detour: w(A, C) + w(C, D) = 1.584 > 1 + w(A, D) = 1.310.
 
-*Verification.* `test/test_shortest_paths.py` pins these statements: this worked example, the condition w₁ + w₂ > 1 + w_d over a grid of weights, the tie-breaking and edge-order rules, the 10⁻⁹ tolerance, the non-negative clamp, and agreement of the distances with an independent Bellman–Ford implementation on 300 random graphs, where every returned path costs exactly its reported distance and, with the origin star present, no distance exceeds 1.
+*Verification.* `test/test_shortest_paths.py` pins these statements: this worked example, the condition w₁ + w₂ > 1 + w_d over a grid of weights, the tie-breaking and edge-order rules, the 10⁻⁹ tolerance, the non-negative clamp, and agreement of the distances with an independent Bellman–Ford implementation on 300 random graphs, where every returned path costs its reported distance to the four-decimal output precision (within 10⁻⁴) and, with the origin star present, no distance exceeds 1. `test/test_connected_graph.py` pins the per-pair weight: meta(a, b) = meta(b, a), the same pair gets the same weight in any result order, a negative S-BERT cosine contributes zero, and the origin star is drawn even below the 0.15 threshold.
 
 **Shared groups.** The graph reports authors shared by at least two graph papers, topics (keyword tokens and subject/category parts) shared by at least two papers, and the citation groups of Section B.13: references and citers shared by at least two graph papers, cached from OpenAlex. The citation groups realize the Connected Papers common-reference and common-citation measures directly; the topic groups remain available as a fallback for papers whose citation neighbourhood has not been refreshed, which is why both are reported.
 
@@ -259,7 +261,7 @@ creating false merges.
 
 ### B.10 Precomputed Vector Matrices
 
-The rebuild materializes the per-paper TF-IDF and S-BERT vectors a second time as dense float32 matrices, with one L2-normalized row per paper, a parallel sorted paper-id vector, and a metadata sidecar (build time, counts, dimensions, model name). At request time each component score is one matrix-vector product, so per-row JSON parsing disappears from the request path. Any gap (a candidate missing from the matrix, a dimension mismatch, a stale sidecar) makes the component fall back to the per-paper loop, and the two paths return identical cosines; the test suite asserts parity within 1e-6.
+The rebuild materializes the per-paper TF-IDF and S-BERT vectors a second time as dense float32 matrices with a parallel sorted paper-id vector and a metadata sidecar (build time, counts, dimensions, model name). At load time `VectorIndex` normalizes each row to unit length (a zero row stays zero), and at request time each component score is one matrix-vector product, so per-row JSON parsing disappears from the request path. Any gap (a candidate missing from the matrix, a dimension mismatch, a stale sidecar) makes the component fall back to the per-paper loop, and the two paths return identical cosines; the test suite asserts parity within 1e-6.
 
 ```
   M in R^(n x d);  row_i = v(d_i) / ||v(d_i)||_2
@@ -309,7 +311,7 @@ A deterministic offline learner searches the fusion simplex for the weight vecto
 
 ### B.13 Citation-Based Relatedness
 
-The prototype caches each refreshed paper's OpenAlex citation neighbourhood in the paper_citations table: references the paper cites and works that cite it (Kessler, 1963; Small, 1973). Each cached work contributes a key that is `local:<paper_id>` when its DOI matches a local paper and otherwise the OpenAlex work id, so two papers couple through shared references or shared citers whether or not the external work itself is in the repository. The graph uses the combined score as the citation bonus of Section B.8 and reports shared reference and citer groups. With no cached rows the score is exactly 0, so an unrefreshed repository scores as before.
+The prototype caches each refreshed paper's OpenAlex citation neighbourhood in the paper_citations table: references the paper cites and works that cite it (Kessler, 1963; Small, 1973). Each cached work contributes exactly one key: `local:<paper_id>` when its DOI matches a local paper (directly, or through another cached row for the same external id), and otherwise the OpenAlex work id. Two papers therefore couple through shared references or shared citers whether or not the external work itself is in the repository, and a matched work is not counted twice in the shared-key ratio. The graph uses the combined score as the citation bonus of Section B.8 and reports shared reference and citer groups. With no cached rows the score is exactly 0, so an unrefreshed repository scores as before.
 
 ```
   R(d), C(d) = cached reference and citer key sets of paper d

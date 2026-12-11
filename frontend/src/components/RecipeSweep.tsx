@@ -9,6 +9,7 @@
  */
 
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 
 import {
   runRecipeSweep,
@@ -16,7 +17,7 @@ import {
   type SweepResult,
   type SweepWeights,
 } from "../api";
-import PixelProgress from "./retro/PixelProgress";
+import EvalMeter from "./evaluation/EvalMeter";
 import { readSweep, recipeText } from "../utils/sweepReading.ts";
 
 interface Props {
@@ -107,14 +108,18 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
   const best = result?.top[0];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-sweep="">
       <section className="lab-card">
         <p className="lab-label lab-label--hot">Recipe sweep · experimental</p>
         <h2 className="font-pixelify text-lg font-bold text-ink">Where does quality live on the blend triangle?</h2>
         <p className="mt-1 text-xs leading-5 text-muted">
           Scores a grid of blends on papers whose references are known, and draws where on the triangle the
           quality is. Each query is searched once and every blend is re-ranked from the same component scores, so
-          it is fast. Nothing is saved.
+          it is fast. Nothing is saved. Fixed pipelines?{" "}
+          <Link to="/evaluation" className="font-semibold text-accent hover:underline">
+            Open the Arena
+          </Link>
+          .
         </p>
 
         <div className="mt-3 flex flex-wrap items-end gap-3">
@@ -160,7 +165,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
             />
           </label>
           {running ? (
-            <button type="button" className="ui-button ui-button-danger" onClick={() => abort.current?.abort()}>
+            <button type="button" className="ui-button ui-button-secondary" onClick={() => abort.current?.abort()}>
               Cancel
             </button>
           ) : (
@@ -171,10 +176,15 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
         </div>
 
         {running && (
-          <div className="mt-3" aria-live="polite">
-            <PixelProgress
+          <div className="mt-3">
+            <EvalMeter
               value={progress ? progress.done / progress.total : null}
-              stage={progress ? `QUERY ${progress.done} OF ${progress.total}` : "PREPARING QUERIES"}
+              label="Sweeping the blend triangle"
+              detail={
+                progress
+                  ? `Query ${progress.done} of ${progress.total}`
+                  : "Preparing the queries…"
+              }
             />
           </div>
         )}
@@ -203,7 +213,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                 <polygon
                   points={`${CORNER.tfidf.join(",")} ${CORNER.sbert.join(",")} ${CORNER.metadata.join(",")}`}
                   fill="none"
-                  stroke="rgb(var(--gray-900))"
+                  stroke="rgb(var(--gray-300))"
                   strokeWidth={2}
                 />
                 {result.grid.map((cell) => {
@@ -220,7 +230,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                       r={radius}
                       fill="rgb(var(--accent))"
                       fillOpacity={0.12 + 0.88 * norm}
-                      stroke="rgb(var(--gray-900))"
+                      stroke="rgb(var(--gray-300))"
                       strokeWidth={isPicked ? 3 : isBest ? 2 : 0.5}
                       className="cursor-pointer"
                       onClick={() => setPicked(cell)}
@@ -234,7 +244,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
 
                   return (
                     <g key={id} pointerEvents="none">
-                      <rect x={x - 3} y={y - 3} width={6} height={6} transform={`rotate(45 ${x} ${y})`} fill="rgb(var(--gray-900))" />
+                      <rect x={x - 3} y={y - 3} width={6} height={6} transform={`rotate(45 ${x} ${y})`} fill="rgb(var(--muted))" />
                     </g>
                   );
                 })}
@@ -252,13 +262,13 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                 Darker is better. Corners are single signals. ◆ marks the six presets. Click a blend to inspect it.
               </p>
               {picked && (
-                <div className="mt-2 rounded border-[2px] border-gray-900 bg-canvas p-2 font-mono text-xs text-ink">
-                  <p className="font-bold">
+                <div className="mt-2 rounded-md border border-[rgb(var(--gray-300))] bg-surface p-2.5 text-xs text-ink">
+                  <p className="font-mono font-semibold">
                     {recipeText(picked.weights)} · {picked.mean.toFixed(3)}
                   </p>
                   <button
                     type="button"
-                    className="mt-1 rounded border-[2px] border-gray-900 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] hover:bg-accentSoft"
+                    className="mt-1.5 rounded-md border border-[rgb(var(--gray-300))] bg-surface px-2.5 py-1 text-[11px] font-semibold text-ink transition-colors hover:bg-[rgb(var(--gray-50))]"
                     onClick={() => onLoad(picked.weights)}
                   >
                     Load on the bench
@@ -272,7 +282,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                 <p className="lab-label">Best blends · exploratory</p>
                 <table className="mt-1 w-full border-collapse text-left font-mono text-xs">
                   <thead>
-                    <tr className="border-b-[3px] border-gray-900 text-[10px] uppercase tracking-[0.12em] text-muted">
+                    <tr className="border-b border-[rgb(var(--gray-200))] text-[10px] uppercase tracking-[0.07em] text-muted">
                       <th className="py-1">TF-IDF / S-BERT / meta</th>
                       <th className="text-right">{result.metric}</th>
                       <th />
@@ -280,11 +290,11 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                   </thead>
                   <tbody>
                     {result.top.map((cell) => (
-                      <tr key={recipeText(cell.weights)} className="border-b border-gray-300 text-ink">
+                      <tr key={recipeText(cell.weights)} className="border-b border-[rgb(var(--gray-100))] text-ink">
                         <td className="py-1 font-bold">{recipeText(cell.weights)}</td>
                         <td className="text-right">{cell.mean.toFixed(3)}</td>
                         <td className="text-right">
-                          <button type="button" className="px-1 font-bold underline hover:text-accent" onClick={() => onLoad(cell.weights)}>
+                          <button type="button" className="px-1 font-semibold text-accent hover:underline" onClick={() => onLoad(cell.weights)}>
                             load
                           </button>
                         </td>
@@ -313,7 +323,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                   </p>
                   <table className="mt-2 w-full border-collapse text-left font-mono text-xs">
                     <thead>
-                      <tr className="border-b-[3px] border-gray-900 text-[10px] uppercase tracking-[0.12em] text-muted">
+                      <tr className="border-b border-[rgb(var(--gray-200))] text-[10px] uppercase tracking-[0.07em] text-muted">
                         <th className="py-1">vs preset</th>
                         <th className="text-right">Preset</th>
                         <th className="text-right">Difference</th>
@@ -324,7 +334,7 @@ export default function RecipeSweep({ presetName, onLoad }: Props) {
                       {[...result.heldout.comparisons]
                         .sort((a, b) => b.preset_mean - a.preset_mean)
                         .map((row) => (
-                          <tr key={row.preset} className="border-b border-gray-300 text-ink">
+                          <tr key={row.preset} className="border-b border-[rgb(var(--gray-100))] text-ink">
                             <td className="py-1 font-bold">
                               {presetName(row.preset)}
                               {row.clear && " ✓"}

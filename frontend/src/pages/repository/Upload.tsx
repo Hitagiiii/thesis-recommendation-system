@@ -25,6 +25,7 @@ import { triggerSlimeAnimation } from "../../utils/slimeEvents";
 import {
   SUBJECTS,
   CATEGORIES,
+  DOMAINS,
   DOCUMENT_TYPES,
 } from "../../data/catalog";
 import { useCatalog } from "../../hooks/useCatalog";
@@ -160,6 +161,7 @@ interface PaperPreview {
   publication_year: number | null;
   doi: string | null;
   subject_category: string | null;
+  application_domain: string | null;
   document_type: string | null;
   citation_count: number | null;
   is_valid_for_recommendation: boolean;
@@ -212,6 +214,7 @@ function previewFields(preview: PaperPreview): ReviewedFields {
     author: preview.author ?? null,
     doi: preview.doi ?? null,
     subject_category: preview.subject_category ?? null,
+    application_domain: preview.application_domain ?? null,
     document_type: preview.document_type ?? null,
     citation_count: preview.citation_count ?? null,
   };
@@ -458,6 +461,7 @@ export default function Upload() {
   const [doi, setDoi] = useState("");
   const [subject, setSubject] = useState("");
   const [category, setCategory] = useState("");
+  const [domain, setDomain] = useState("");
   const [docType, setDocType] = useState("");
 
   // Backend-owned taxonomy; seed lists until the catalog loads.
@@ -471,14 +475,22 @@ export default function Upload() {
 
   // Categories auto-suggest from the imported-reference taxonomy,
   // scoped to the selected subject (subject_categories is the
-  // subject -> category co-occurrence map the backend derives from
-  // stored papers). Falls back to the flat list for subjects the
-  // reference set hasn't classified yet.
+  // subject -> category map the backend derives from stored papers).
+  // A subject with no stored rows falls back to the seed classes from
+  // the same MSC2020 top-level subject, never another subject's list.
+  const subjectCode = subject.match(/\(MSC (\d{2})\)/)?.[1] ?? null;
+  const seenForSubject = catalog?.subject_categories?.[subject] ?? [];
+  const fallbackCategories = (catalog?.categories ?? CATEGORIES).filter(
+    (option) => !subjectCode || option.startsWith(subjectCode)
+  );
+
   const categoryOptions = withOption(
-    catalog?.subject_categories?.[subject] ??
-      catalog?.categories ??
-      CATEGORIES,
+    seenForSubject.length > 0 ? seenForSubject : fallbackCategories,
     category
+  );
+  const domainOptions = withOption(
+    catalog?.domains ?? DOMAINS,
+    domain
   );
   const docTypeOptions = withOption(
     catalog?.document_types ?? DOCUMENT_TYPES,
@@ -493,7 +505,7 @@ export default function Upload() {
   const [year, setYear] = useState("");
 
   // The only fields that can be typed wrongly: say so before saving,
-  // not through a failed request afterwards.
+  // not through a failed request afterward.
   const latestYear = new Date().getFullYear() + 1;
   const yearProblem =
     year.trim() !== "" &&
@@ -526,6 +538,7 @@ export default function Upload() {
         subjectText && categoryText
           ? `${subjectText}: ${categoryText}`
           : subjectText || null,
+      application_domain: domain.trim() || null,
       document_type: docType.trim() || null,
       citation_count: citations.trim() ? Number(citations.trim()) : null,
     };
@@ -643,6 +656,7 @@ export default function Upload() {
     // that would quietly file it under Machine Learning).
     setSubject(classifiedSubject ?? "");
     setCategory(classifiedCategory ?? "");
+    setDomain(result.application_domain ?? "");
     setDocType(result.document_type ?? "");
 
     setCitations(
@@ -1485,6 +1499,7 @@ export default function Upload() {
     setDoi("");
     setSubject("");
     setCategory("");
+    setDomain("");
     setDocType("");
     setCitations("");
 
@@ -1578,7 +1593,7 @@ export default function Upload() {
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
 
-          // Allow choosing the same file again afterwards.
+          // Allow choosing the same file again afterward.
           e.target.value = "";
 
           if (files.length > 0) {
@@ -2180,7 +2195,7 @@ export default function Upload() {
                   htmlFor="subject"
                   className="mb-1 field-label"
                 >
-                  Subject
+                  MSC2020 subject
                 </label>
 
                 <AutoSuggest
@@ -2188,7 +2203,7 @@ export default function Upload() {
                   value={subject}
                   onChange={setSubject}
                   suggestions={subjectOptions}
-                  placeholder="Type or pick a subject…"
+                  placeholder="Pick an MSC2020 subject…"
                 />
               </div>
 
@@ -2197,7 +2212,7 @@ export default function Upload() {
                   htmlFor="category"
                   className="mb-1 field-label"
                 >
-                  Category
+                  MSC2020 class
                 </label>
 
                 <AutoSuggest
@@ -2205,9 +2220,32 @@ export default function Upload() {
                   value={category}
                   onChange={setCategory}
                   suggestions={categoryOptions}
-                  placeholder="Type or pick a category…"
+                  placeholder="Pick an MSC2020 class…"
                 />
               </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="domain"
+                className="mb-1 field-label"
+              >
+                Application domain
+              </label>
+
+              <AutoSuggest
+                id="domain"
+                value={domain}
+                onChange={setDomain}
+                suggestions={domainOptions}
+                placeholder="Pick an application domain…"
+              />
+
+              <p className="mt-1 text-xs text-muted">
+                Broad area independent of the MSC2020 class — useful for
+                education, language, or business papers that have no
+                mathematical classification.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

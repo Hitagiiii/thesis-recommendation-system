@@ -28,7 +28,7 @@ Lexical retrieval fails when the query and the document say the same thing in di
 
 #### Fusion and Normalization of Heterogeneous Signals
 
-Combining signals requires handling scales that do not share units: a TF-IDF cosine, a transformer cosine, and a metadata score each live on their own distribution. Burke (2002) observed that weighted hybrids are only as sound as the score normalization underneath them. Robertson and Zaragoza (2009), in the probabilistic relevance framework, show that BM25-family models combine term-frequency and document-length evidence under principled normalization, a reminder that combination formulas deserve the same care as the signals themselves. The prototype min-max normalizes TF-IDF and S-BERT scores into the 0-1 range before weighting, while metadata scores are already bounded and pass through unchanged; its metadata formula gives each of four signals a fixed quarter weight with missing fields contributing zero, so a paper cannot inflate its score by omitting fields. Empirical hybrid studies show the same attention to fusion. Polignano et al. (2021) combine graph embeddings with contextualized word representations in a hybrid architecture and report that the learned fusion improves over single-signal baselines. Bhagavatula et al. (2018), working in content-based citation recommendation, found that adding metadata improves standard ranking metrics but favors self-citations, a warning that metadata fusion can distort ranking goals even when it lifts scores. The Arena answers that warning with an explicit rule: agreement between two pipelines counts only in proportion to the independence of their component sets, so no pipeline can be confirmed by its own hybrids.
+Combining signals requires handling scales that do not share units: a TF-IDF cosine, a transformer cosine, and a metadata score each live on their own distribution. Burke (2002) observed that weighted hybrids are only as sound as the score normalization underneath them. Robertson and Zaragoza (2009), in the probabilistic relevance framework, show that BM25-family models combine term-frequency and document-length evidence under principled normalization, a reminder that combination formulas deserve the same care as the signals themselves. The prototype min-max normalizes TF-IDF and S-BERT scores into the 0-1 range before weighting, while metadata scores are already bounded and pass through unchanged; its metadata formula gives each of four signals a fixed quarter weight with missing fields contributing zero, so a paper cannot inflate its score by omitting fields. Empirical hybrid studies show the same attention to fusion. Polignano et al. (2021) combine graph embeddings with contextualized word representations in a hybrid architecture and report that the learned fusion improves over single-signal baselines. Bhagavatula et al. (2018), working in content-based citation recommendation, found that adding metadata improves standard ranking metrics but favors self-citations, a warning that metadata fusion can distort ranking goals even when it lifts scores. The Arena answers that warning with an explicit rule: agreement between two pipelines counts only in proportion to the independence of their component sets, so a pipeline's own hybrids cannot confirm it at full weight.
 
 #### Offline Evaluation Conventions
 
@@ -52,7 +52,7 @@ SPECTER, introduced by Cohan et al. (2020), pre-trains a transformer on citation
 
 ##### Content-Based Citation Recommendation with Metadata
 
-Bhagavatula et al. (2018) propose a content-based method that embeds a query document, retrieves nearest neighbors, and reranks candidates with a discriminative model, outperforming prior results on PubMed and DBLP by wide margins without using metadata at all. Their secondary finding bears directly on this study: adding metadata improved standard metrics but favored self-citations, which are less useful in a citation recommendation setting (Bhagavatula et al., 2018). The present study's metadata design internalizes that caution: metadata enters only through a fixed equal-weight formula, its share of the final score is fixed at one third or one fifth, and the Arena's independence weighting ensures that a pipeline cannot be confirmed by its own metadata-enriched hybrids.
+Bhagavatula et al. (2018) propose a content-based method that embeds a query document, retrieves nearest neighbors, and reranks candidates with a discriminative model, outperforming prior results on PubMed and DBLP by wide margins without using metadata at all. Their secondary finding bears directly on this study: adding metadata improved standard metrics but favored self-citations, which are less useful in a citation recommendation setting (Bhagavatula et al., 2018). The present study's metadata design internalizes that caution: metadata enters only through a fixed equal-weight formula, its share of the final score is fixed at one third or one fifth, and the Arena's independence weighting down-weights agreement from a pipeline's own metadata-enriched hybrids rather than counting it as independent confirmation.
 
 ##### Hybrid Fusion of Heterogeneous Representations
 
@@ -80,7 +80,7 @@ The literature disagrees on which representation is best. Beel et al. (2016) rep
 
 3. **Agreement-quantification gap.** The lexical and semantic mismatch is described theoretically (Manning et al., 2008; Reimers & Gurevych, 2019) but rarely measured as pairwise agreement between pipelines on the same corpus.
 
-4. **Anti-confounding gap.** No verified study prevents a hybrid from being validated by its own components, a design flaw the prototype's independence-weighted consensus rule addresses explicitly.
+4. **Anti-confounding gap.** No verified study down-weights a hybrid's validation by its own components, a design gap the prototype's independence-weighted consensus rule addresses explicitly.
 
 5. **Local-evidence gap.** No verified Philippine study evaluates a thesis or paper recommender (De la Cruz & Diesta, 2019).
 
@@ -89,7 +89,7 @@ Each gap maps to a design decision in the prototype:
 1. *Same-family comparison gap* → the Arena runs all six configurations against the same query with the same top-k and logs every run.
 2. *Weighted metadata fusion gap* → a fixed equal-weight metadata formula (0.25 × title, abstract, keywords, year; missing fields score zero) enters hybrids at fixed one-third or one-fifth shares.
 3. *Agreement-quantification gap* → the Arena reports consensus votes, average rank, pairwise overlap, and mean rank gap for every pair of pipelines.
-4. *Anti-confounding gap* → the winner metric weights each vote by one minus the Jaccard overlap of the two pipelines' component sets, so a pipeline cannot be confirmed by its own hybrids.
+4. *Anti-confounding gap* → the winner metric weights each vote by one minus the Jaccard overlap of the two pipelines' component sets, so a pipeline's own hybrids cannot confirm it at full weight.
 5. *Local-evidence gap* → the study will produce the first verified comparative evidence for content-based thesis recommendation in a Philippine university setting.
 
 ### Conceptual Framework

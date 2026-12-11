@@ -11,6 +11,7 @@ import test from "node:test";
 
 import {
   MOTION_HZ,
+  MOTION_SAMPLE_HZ,
   makeRoots,
   motionTick,
   rootAt,
@@ -30,12 +31,14 @@ function lcg(seed) {
   };
 }
 
-test("motion advances in whole ticks, ten to the second", () => {
+test("motion samples the ten-unit clock twenty times a second", () => {
   assert.equal(MOTION_HZ, 10);
+  assert.equal(MOTION_SAMPLE_HZ, 20);
   assert.equal(motionTick(0), 0);
-  assert.equal(motionTick(0.099), 0);
+  assert.equal(motionTick(0.049), 0);
+  assert.equal(motionTick(0.05), 0.5);
   assert.equal(motionTick(0.1), 1);
-  assert.equal(motionTick(2.55), 25);
+  assert.equal(motionTick(2.55), 25.5);
 });
 
 test("smoothstep clamps and eases", () => {
