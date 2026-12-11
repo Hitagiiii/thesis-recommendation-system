@@ -3,6 +3,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { ThemeProvider } from "./theme";
+import { SkinProvider } from "./state/skin";
 import { PipelineModeProvider } from "./state/pipelineMode";
 import { HuntProvider } from "./state/hunt";
 import { AchievementsProvider } from "./state/achievements";
@@ -16,7 +17,8 @@ import "./index.css";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ThemeProvider>
-      <HuntProvider>
+      <SkinProvider>
+        <HuntProvider>
         <AchievementsProvider>
           <PipelineModeProvider>
             <LayoutPrefsProvider>
@@ -31,6 +33,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           </PipelineModeProvider>
         </AchievementsProvider>
       </HuntProvider>
+      </SkinProvider>
     </ThemeProvider>
   </React.StrictMode>
 );

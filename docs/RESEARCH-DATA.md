@@ -19,7 +19,7 @@ mechanism that makes the campaign's data defensible. If you cannot reset and
 export cleanly on the morning of the campaign, you cannot honestly claim the
 tally reflects only formal runs.
 
-The same applies to selling the data afterwards: you cannot sell a dataset
+The same applies to selling the data afterward: you cannot sell a dataset
 whose provenance you cannot state.
 
 ---
@@ -83,7 +83,7 @@ winnerValue, createdAt
 So the Lab's history:
 
 - lives in one browser profile and vanishes on clear-site-data
-- cannot be exported, analysed, or reproduced by anyone else
+- cannot be exported, analyzed, or reproduced by anyone else
 - **discards the recipe id, the diversify/MMR settings, the web sources and
   sort mode, and the whole consensus/pairwise structure** — the exact
   variables a researcher would want
@@ -175,7 +175,7 @@ directory:
 ```
 research-dataset-v1/
   README.md              # what it is, how it was collected, how to cite
-  DATA_LICENCE.md        # terms for redistribution
+  DATA_LICENSE.md        # terms for redistribution
   MANIFEST.json          # every file, row count, sha256, generated-at
   corpus/
     papers.csv           # metadata + provenance, no vectors
@@ -193,7 +193,7 @@ research-dataset-v1/
     evaluation_results.json
   environment/
     requirements-lock.txt
-    model_card.md        # all-MiniLM-L6-v2, its licence, its limits
+    model_card.md        # all-MiniLM-L6-v2, its license, its limits
 ```
 
 The README is what makes it sellable, so it needs more than file listings:
@@ -216,7 +216,7 @@ README) and solve nothing your panel will ask about.
 
 **Do not treat "sell the data" as the driver of the design.** Build the
 instrument first, for your own campaign. The dataset is a byproduct you
-package afterwards. Designing the schema around a sale will make it worse for
+package afterward. Designing the schema around a sale will make it worse for
 the paper, which is the thing that is actually graded.
 
 ---
@@ -229,7 +229,7 @@ that aren't obvious until after you've built it.
 **Paper abstracts are not yours to sell.** Titles, abstracts, keywords and
 DOIs are third-party copyrighted or licensed content. You aggregated
 metadata for personal study use. Redistributing 181 abstracts commercially is
-a different act, and the licences vary per publisher.
+a different act, and the licenses vary per publisher.
 
 **What is genuinely yours:**
 - Derived measurements (win shares, agreement statistics, overlap@k)
@@ -245,7 +245,7 @@ IDs, DOIs, years, classes, and metrics, without abstracts. DOIs let a buyer
 retrieve the originals themselves, so you've lost no reproducibility while
 redistributing no copyrighted text.
 
-If you want to include full text, that needs either a licence audit per
+If you want to include full text, that needs either a license audit per
 record or explicit publisher permission. I'd treat that as a separate
 project, not part of this one.
 
@@ -266,7 +266,7 @@ the corpus. Worth a paragraph in both.
 | 4 | `scripts/export_research_dataset.py` + README | 2, 3 | selling data |
 | 5 | `lab_runs` table + write-through | 1 | Lab analysis |
 | 6 | Lab export UI | 5 | — |
-| 7 | Licence review of what ships | — | selling data |
+| 7 | License review of what ships | — | selling data |
 
 **Steps 1–3 are on the critical path for the campaign.** Everything else can
 follow. I'd do 1–3 now, then 4, and treat 5–6 as a stretch if the campaign is

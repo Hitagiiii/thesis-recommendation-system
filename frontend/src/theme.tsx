@@ -35,6 +35,7 @@ import {
    ============================================================ */
 
 export type AccentId =
+  | "reference"
   | "amber"
   | "coral"
   | "violet"
@@ -72,6 +73,34 @@ export interface AccentOption extends PaletteTokens {
 }
 
 export const ACCENTS: AccentOption[] = [
+  {
+    id: "reference",
+    label: "Cobalt",
+    accent: "15 98 168",       // reference-manager blue
+    soft: "230 240 250",
+    canvas: "245 247 250",
+    surface: "255 255 255",
+    surfaceAlt: "237 241 245",
+    hairline: "222 228 234",
+    ink: "27 42 56",
+    muted: "82 98 115",
+    field: "255 255 255",
+    gray: {
+      "50": "248 250 252",
+      "100": "243 246 249",
+      "200": "232 237 242",
+      "300": "214 222 230",
+      "400": "166 178 190",
+      "500": "124 138 152",
+      "600": "82 98 115",
+      "700": "63 78 93",
+      "800": "43 58 72",
+      "900": "27 42 56",
+      "950": "16 27 38",
+    },
+    signals: { tfidf: "15 98 168", sbert: "20 132 116", meta: "178 106 20" },
+  },
+
   {
     id: "amber",
     label: "Amber",
@@ -419,7 +448,7 @@ export function readStoredAccent(): AccentId {
     // localStorage can be unavailable (private mode); fall through.
   }
 
-  return "amber";
+  return "reference";
 }
 
 export function readStoredMode(): ThemeMode {
@@ -433,14 +462,9 @@ export function readStoredMode(): ThemeMode {
     // localStorage can be unavailable (private mode); fall through.
   }
 
-  // No stored choice: follow the operating system's preference.
-  try {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  } catch {
-    return "light";
-  }
+  // No stored choice: the reference-manager look is light by default.
+  // The mode toggle still persists an explicit dark choice.
+  return "light";
 }
 
 /* ============================================================
@@ -730,7 +754,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  accent: "amber",
+  accent: "reference",
   setAccent: () => {},
   mode: "light",
   setMode: () => {},

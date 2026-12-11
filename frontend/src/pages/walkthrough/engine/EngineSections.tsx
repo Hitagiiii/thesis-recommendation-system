@@ -53,8 +53,8 @@ const COMPLEXITY_ROWS = [
   ["One search (any pipeline)", "Score all valid candidates", "O(n·d) cosine work per active component; O(n) small metadata fits"],
   ["Diversify (MMR, optional)", "Greedy rerank of the top-50 positive-score pool", "pool(pool − 1)/2 pair similarities, each O(d): 1,225 at the default pool, never an n × n matrix"],
   ["Arena battle", "Six searches + comparisons", "6 × search, then O(36·k) pairwise and O(6n) consensus"],
-  ["Similar-papers graph: weights", "A blended weight for every pair of the V = k + 1 papers", "O(V²·d) cosines, plus metadata per node: 3 field vectorizers over the other papers, O(V²·L̄) text work"],
-  ["Similar-papers graph: Dijkstra", "Binary-heap shortest paths from the origin over V nodes and E edges", "O((V + E) log V); with V ≤ 41 in the UI and E ≤ V(V − 1)/2 ≤ 820 it is negligible"],
+  ["Similar-papers graph: weights", "A blended weight for every pair of the V ≤ k + 1 papers", "O(V²·d) cosines, plus metadata per pair: 3 field vectorizers over the two papers, O(V²·L̄) text work"],
+  ["Similar-papers graph: Dijkstra", "Binary-heap shortest paths from the origin over V nodes and E edges", "O((V + E) log V + V²) with path reconstruction; V ≤ 41 in the UI and E ≤ V(V − 1)/2 ≤ 820, so it is negligible"],
   ["Duplicate check (upload)", "Compare the new title/DOI to existing papers", "O(m) title-similarity passes over m stored papers"],
 ] as const;
 
@@ -503,7 +503,8 @@ export function Graph() {
                 "    coupling   = |shared references| / min(|refs(a)|,   |refs(b)|)",
                 "    cocitation = |shared citing works| / min(|citers(a)|, |citers(b)|)",
                 "    C = 0 for a pair with no cached citation rows",
-                "w(a,b) clamped to [0, 1]; missing vector contributes 0",
+                "each cosine clipped to [0, 1]; missing vector contributes 0",
+                "w(a,b) clamped to [0, 1]",
                 "",
                 "Edges: origin star always drawn; other pairs",
                 "       drawn only if w(a,b) >= 0.15",
@@ -543,7 +544,7 @@ export function Graph() {
               <MathBlock
                 lines={[
                   "G = (V, E, w), undirected",
-                  "V = { o } + the top_k results            |V| = k + 1",
+                  "V = { o } + the top_k results            |V| ≤ k + 1",
                   "E = { (o, v) : v != o }                  the origin star",
                   "  + { (a, b) : w(a,b) >= 0.15 }          the strong pairs",
                   "",
@@ -866,7 +867,7 @@ export function WorkedExample() {
                 ]}
               />
               <WikiTable
-                headers={["Step", "Pop and settle", "Relaxations", "Distances afterwards"]}
+                headers={["Step", "Pop and settle", "Relaxations", "Distances afterward"]}
                 rows={[
                   ["1", "A (0)", "B ← 0.722, C ← 0.236, D ← 0.690", "A 0 · B 0.722 · C 0.236 · D 0.690"],
                   ["2", "C (0.236)", "B: 0.236 + 0.824 = 1.060 is not better. D: 0.236 + 0.180 = 0.416 beats 0.690, so D ← 0.416 via C", "B 0.722 · C 0.236 · D 0.416"],

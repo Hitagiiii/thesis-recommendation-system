@@ -1,7 +1,7 @@
 /* ENGINE — "Blueprint".
    A wide drawing sheet: title block, sheet index, thin lines, registration
    marks, dimension-style labels and numbered callouts that tie the diagram
-   to the text. Colours come only from the theme tokens. */
+   to the text. Colors come only from the theme tokens. */
 
 .eng-shell { max-width: 1520px; }
 

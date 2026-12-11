@@ -20,7 +20,7 @@
    twice in a row and nothing is ever generated.
    ============================================================ */
 
-import { triviaAtStage, type Trivia } from "./trivia";
+import { triviaAtStage, type Trivia } from "./trivia.ts";
 
 export const KNOWLEDGE_STAGES = [
   "Seed",
@@ -257,8 +257,8 @@ export const SPECIES_STAGE_FT: Record<TreeSpeciesId, number[]> = {
   oak: [31, 268, 780, 953, 1000, 1000, 1000],
   birch: [31, 276, 693, 953, 1000, 1000, 1000],
   elm: [31, 291, 669, 953, 1000, 1000, 1000],
-  redwood: [24, 228, 661, 961, 953, 1000, 1000],
-  beanstalk: [24, 228, 661, 961, 953, 1000, 1000],
+  redwood: [24, 228, 661, 961, 961, 1000, 1000],
+  beanstalk: [24, 228, 661, 961, 961, 1000, 1000],
   rosevine: [31, 268, 740, 953, 1000, 1000, 1000],
 };
 
@@ -271,11 +271,26 @@ export function treeHeightByFertilizer(
 ): number {
   const ferts = SPECIES_STAGE_FERT[species];
   const fts = SPECIES_STAGE_FT[species];
-  const t = Math.min(1, Math.max(0, fert / TREE_GROWTH_TARGET));
-  const pos = t * (ferts.length - 1);
-  const i = Math.min(ferts.length - 2, Math.max(0, Math.floor(pos)));
-  const f = Math.min(1, pos - i);
+  const n = Math.min(
+    TREE_GROWTH_TARGET,
+    Math.max(0, Number.isFinite(fert) ? fert : 0),
+  );
+
+  /* Find the stage interval this fertilizer count actually falls in.
+     The old code spread the stages evenly over the 0..1 fraction and
+     never read the ferts values, so a species whose stages are not
+     500 packets apart reported the wrong height (and the wrong
+     distance to the next stage) for most of its life. */
+  let i = 0;
+
+  while (i < ferts.length - 2 && n >= ferts[i + 1]) {
+    i += 1;
+  }
+
+  const span = Math.max(1, ferts[i + 1] - ferts[i]);
+  const f = Math.min(1, Math.max(0, (n - ferts[i]) / span));
   const ease = f * f * (3 - 2 * f);
+
   return Math.round(fts[i] + (fts[i + 1] - fts[i]) * ease);
 }
 

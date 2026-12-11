@@ -270,12 +270,12 @@ function DaisyGlyph() {
 }
 
 export default function PixelPet() {
-  // Settings toggle: paperrec_pet_visible must not be "0".
+  // The pet is opt-in: paperrec_pet_visible must be "1" to show it.
   const [hidden, setHidden] = useState(() => {
     try {
-      return window.localStorage.getItem("paperrec_pet_visible") === "0";
+      return window.localStorage.getItem("paperrec_pet_visible") !== "1";
     } catch {
-      return false;
+      return true;
     }
   });
 
@@ -283,9 +283,9 @@ export default function PixelPet() {
     function refresh() {
       let next = false;
       try {
-        next = window.localStorage.getItem("paperrec_pet_visible") === "0";
+        next = window.localStorage.getItem("paperrec_pet_visible") !== "1";
       } catch {
-        next = false;
+        next = true;
       }
       setHidden(next);
     }
@@ -1451,6 +1451,7 @@ export default function PixelPet() {
     <div
       className="fixed z-[9980]"
       style={{ right: petPos.right, bottom: petPos.bottom }}
+      data-pixel-pet=""
       data-drop-zone="pet"
       data-drop-label="Remove from library"
       onDragOver={handleDragOver}
@@ -1589,7 +1590,7 @@ export default function PixelPet() {
                 ? dropFx.mode
                 : petAnim ?? (chatLine ? `chat-${chatLine.key}` : speechIndex)
             }
-            className={`animate-pop-in absolute z-20 max-w-[min(220px,calc(100vw-40px))] rounded border-[3px] border-gray-900 bg-white px-2 py-1 font-mono text-xs leading-4 text-ink ${
+            className={`pet-speech-bubble animate-pop-in absolute z-20 max-w-[min(220px,calc(100vw-40px))] rounded border-[3px] border-gray-900 bg-white px-2 py-1 font-mono text-xs leading-4 text-ink ${
               speechFlipY ? "top-full mt-2" : "bottom-full mb-2"
             } ${speechFlipX ? "left-0" : "right-0"}`}
           >

@@ -3,7 +3,7 @@ Resolves a pasted identifier -- DOI, arXiv id, or a link to either --
 into preview metadata for the "Add by identifier" import flow.
 
 Design: identify by a cheap, high-precision identifier first instead
-of parsing a document. This mirrors Zotero's RecognizeDocument, which
+of parsing a document. This mirrors a reference manager's document recognizer, which
 tries a DOI-based lookup through its search translators before falling
 back to heavier processing (recognizeDocument.js:434-461 does the DOI
 first, the recognizer service after).

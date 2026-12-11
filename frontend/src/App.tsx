@@ -19,6 +19,7 @@ import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 
 import { SiteModeProvider } from "./state/siteMode";
+import { useSkin } from "./state/skin";
 import { isPresentationStored } from "./utils/presentation";
 
 // Every page after sign-in is its own chunk, so the login screen does not
@@ -32,6 +33,8 @@ const Evaluation = lazy(() => import("./pages/evaluation/Evaluation"));
 const Lab = lazy(() => import("./pages/lab/Lab"));
 const Walkthrough = lazy(() => import("./pages/walkthrough/Walkthrough"));
 const MathWalkthrough = lazy(() => import("./pages/walkthrough/MathWalkthrough"));
+const Questionnaire = lazy(() => import("./pages/questionnaire/Questionnaire"));
+const Journey = lazy(() => import("./pages/journey/Journey"));
 const Changelog = lazy(() => import("./pages/Changelog"));
 const LibraryHome = lazy(() => import("./pages/home/LibraryHome"));
 const Admin = lazy(() => import("./pages/admin/Admin"));
@@ -143,6 +146,30 @@ function AppRoutes() {
             }
           />
           <Route
+            path="/questionnaire"
+            element={
+              <FeatureGate feature="survey">
+                <Questionnaire />
+              </FeatureGate>
+            }
+          />
+          <Route
+            path="/journey"
+            element={
+              <FeatureGate feature="journey">
+                <Journey />
+              </FeatureGate>
+            }
+          />
+          <Route
+            path="/journey/:courseId"
+            element={
+              <FeatureGate feature="journey">
+                <Journey />
+              </FeatureGate>
+            }
+          />
+          <Route
             path="/faq"
             element={
               <FeatureGate feature="faq">
@@ -178,10 +205,13 @@ function AppRoutes() {
 const router = createBrowserRouter([{ path: "*", element: <AppRoutes /> }]);
 
 export default function App() {
+  const { classic } = useSkin();
+  const showArcadeChrome = classic && !isPresentationStored();
+
   return (
     <>
-      {!isPresentationStored() && <ScanlineOverlay />}
-      {!isPresentationStored() && <BootSplash />}
+      {showArcadeChrome && <ScanlineOverlay />}
+      {showArcadeChrome && <BootSplash />}
       <RouterProvider router={router} />
     </>
   );

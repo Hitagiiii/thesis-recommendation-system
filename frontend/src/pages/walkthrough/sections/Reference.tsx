@@ -99,7 +99,7 @@ export function TriviaPage() {
   return (
       <WikiSection id="trivia" title="Tips and trivia">
         <ul className="list-inside list-disc space-y-1.5 text-sm leading-6 text-ink">
-          <li>The Arena's tagline is "6 modes enter. 1 leaves." The winner is crowned by independence-weighted consensus, so no pipeline wins by confirmation from its own hybrids.</li>
+          <li>The Arena's tagline is "6 modes enter. 1 leaves." The winner is crowned by independence-weighted consensus, so a pipeline's own hybrids cannot confirm it at full weight.</li>
           <li>The six codenames (PIXEL PUNCH, GHOST WIRE, DUO MODE, TRIVIA QUEST, ARCHIVE MAGE, FINAL BOSS) map one to one to the six pipelines; Presentation mode swaps them for the formal names.</li>
           <li>Pressing an algorithm re-ranks the query on screen, in the Repository's Recommend and Web scopes. The header always names the algorithm behind the list.</li>
           <li>A free-text query has no publication year, so its Metadata score tops out at 0.75; a seed-paper search can reach 1. The Arena analysis is stratified by query type for this reason.</li>

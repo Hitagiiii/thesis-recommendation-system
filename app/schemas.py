@@ -34,6 +34,7 @@ class PaperOut(BaseModel):
     publication_year: int | None = None
     doi: str | None = None
     subject_category: str | None = None
+    application_domain: str | None = None
     document_type: str | None = None
     citation_count: int | None = None
     is_valid_for_recommendation: bool
@@ -63,6 +64,7 @@ class PaperUpdate(BaseModel):
     publication_year: int | None = None
     doi: str | None = None
     subject_category: str | None = None
+    application_domain: str | None = None
     document_type: str | None = None
     citation_count: int | None = None
 
@@ -127,6 +129,7 @@ class MetadataImportRequest(BaseModel):
     publication_year: int | None = None
     doi: str | None = None
     subject_category: str | None = None
+    application_domain: str | None = None
     document_type: str | None = None
     citation_count: int | None = None
     source_filename: str | None = None

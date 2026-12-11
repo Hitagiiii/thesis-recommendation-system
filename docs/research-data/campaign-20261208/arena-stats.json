@@ -1,0 +1,184 @@
+{
+  "total_runs": 36,
+  "labelled_runs": 36,
+  "classified_runs": 36,
+  "min_battles_per_split": 2,
+  "overall": [
+    {
+      "pipeline_id": "tfidf_sbert",
+      "wins": 21,
+      "battles": 36,
+      "win_share": 0.5833
+    },
+    {
+      "pipeline_id": "tfidf_sbert_metadata",
+      "wins": 14,
+      "battles": 36,
+      "win_share": 0.3889
+    },
+    {
+      "pipeline_id": "sbert_metadata",
+      "wins": 1,
+      "battles": 36,
+      "win_share": 0.0278
+    }
+  ],
+  "by_query_kind": [
+    {
+      "query_kind": "seed",
+      "total_runs": 18,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 11,
+          "battles": 18,
+          "win_share": 0.6111
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 7,
+          "battles": 18,
+          "win_share": 0.3889
+        }
+      ]
+    },
+    {
+      "query_kind": "text",
+      "total_runs": 18,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 10,
+          "battles": 18,
+          "win_share": 0.5556
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 7,
+          "battles": 18,
+          "win_share": 0.3889
+        },
+        {
+          "pipeline_id": "sbert_metadata",
+          "wins": 1,
+          "battles": 18,
+          "win_share": 0.0556
+        }
+      ]
+    }
+  ],
+  "by_subject_class": [
+    {
+      "subject_class": "Combinatorics (MSC 05)",
+      "total_runs": 6,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 5,
+          "battles": 6,
+          "win_share": 0.8333
+        },
+        {
+          "pipeline_id": "sbert_metadata",
+          "wins": 1,
+          "battles": 6,
+          "win_share": 0.1667
+        }
+      ]
+    },
+    {
+      "subject_class": "Computer science (MSC 68)",
+      "total_runs": 6,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 5,
+          "battles": 6,
+          "win_share": 0.8333
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 1,
+          "battles": 6,
+          "win_share": 0.1667
+        }
+      ]
+    },
+    {
+      "subject_class": "Game theory, economics, finance, and other social and behavioral sciences (MSC 91)",
+      "total_runs": 6,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 5,
+          "battles": 6,
+          "win_share": 0.8333
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 1,
+          "battles": 6,
+          "win_share": 0.1667
+        }
+      ]
+    },
+    {
+      "subject_class": "Linear and multilinear algebra; matrix theory (MSC 15)",
+      "total_runs": 6,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 4,
+          "battles": 6,
+          "win_share": 0.6667
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 2,
+          "battles": 6,
+          "win_share": 0.3333
+        }
+      ]
+    },
+    {
+      "subject_class": "Operations research, mathematical programming (MSC 90)",
+      "total_runs": 6,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 4,
+          "battles": 6,
+          "win_share": 0.6667
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 2,
+          "battles": 6,
+          "win_share": 0.3333
+        }
+      ]
+    },
+    {
+      "subject_class": "Statistics (MSC 62)",
+      "total_runs": 6,
+      "overall": [
+        {
+          "pipeline_id": "tfidf_sbert",
+          "wins": 3,
+          "battles": 6,
+          "win_share": 0.5
+        },
+        {
+          "pipeline_id": "tfidf_sbert_metadata",
+          "wins": 3,
+          "battles": 6,
+          "win_share": 0.5
+        }
+      ]
+    }
+  ],
+  "omitted": {
+    "query_kind": [],
+    "subject_class": []
+  }
+}

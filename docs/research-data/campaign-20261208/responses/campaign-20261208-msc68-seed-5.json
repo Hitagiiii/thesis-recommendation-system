@@ -1,0 +1,1211 @@
+{
+  "query": null,
+  "seed_paper_id": 180,
+  "top_k": 5,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.759144,
+          "components": {
+            "tfidf": 0.759144,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.755371,
+          "components": {
+            "tfidf": 0.755371,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.692798,
+          "components": {
+            "tfidf": 0.692798,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2409,
+          "title": "Gradient-based learning applied to document recognition",
+          "year": 1998,
+          "score": 0.648959,
+          "components": {
+            "tfidf": 0.648959,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.835734,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.835734,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.825874,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.825874,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1428,
+          "title": "Connectionist temporal classification",
+          "year": 2006,
+          "score": 0.795658,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.795658,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.766954,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.766954,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.912937,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.412937,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.879572,
+          "components": {
+            "tfidf": 0.379572,
+            "sbert": 0.5,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.795552,
+          "components": {
+            "tfidf": 0.377686,
+            "sbert": 0.417867,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.713229,
+          "components": {
+            "tfidf": 0.346399,
+            "sbert": 0.36683,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1595,
+          "title": "Best practices for convolutional neural networks applied to visual document analysis",
+          "year": 2005,
+          "score": 0.674891,
+          "components": {
+            "tfidf": 0.291414,
+            "sbert": 0.383477,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.723654,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.056654
+          }
+        },
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.579237,
+          "components": {
+            "tfidf": 0.506349,
+            "sbert": 0.0,
+            "metadata": 0.072888
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.565612,
+          "components": {
+            "tfidf": 0.503832,
+            "sbert": 0.0,
+            "metadata": 0.06178
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.504897,
+          "components": {
+            "tfidf": 0.462096,
+            "sbert": 0.0,
+            "metadata": 0.042801
+          }
+        },
+        {
+          "paper_id": 414,
+          "title": "Using Blended Learning to Enhance Student Learning in American Literature Courses",
+          "year": 2016,
+          "score": 0.475054,
+          "components": {
+            "tfidf": 0.414264,
+            "sbert": 0.0,
+            "metadata": 0.060791
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.739888,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.072888
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.619214,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.557435,
+            "metadata": 0.06178
+          }
+        },
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.607512,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.550858,
+            "metadata": 0.056654
+          }
+        },
+        {
+          "paper_id": 170,
+          "title": "ImageNet classification with deep convolutional neural networks",
+          "year": 2017,
+          "score": 0.599838,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.505599,
+            "metadata": 0.09424
+          }
+        },
+        {
+          "paper_id": 2101,
+          "title": "Graph Attention Networks",
+          "year": 2017,
+          "score": 0.591973,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.475913,
+            "metadata": 0.11606
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 1586,
+          "title": "Recurrent Models of Visual Attention",
+          "year": 2014,
+          "score": 0.764376,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.33035,
+            "metadata": 0.034026
+          }
+        },
+        {
+          "paper_id": 1713,
+          "title": "Long Short-Term Memory-Networks for Machine Reading",
+          "year": 2016,
+          "score": 0.747434,
+          "components": {
+            "tfidf": 0.303658,
+            "sbert": 0.4,
+            "metadata": 0.043776
+          }
+        },
+        {
+          "paper_id": 496,
+          "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+          "year": 2015,
+          "score": 0.673547,
+          "components": {
+            "tfidf": 0.302148,
+            "sbert": 0.334294,
+            "metadata": 0.037105
+          }
+        },
+        {
+          "paper_id": 1235,
+          "title": "Going deeper with convolutions",
+          "year": 2015,
+          "score": 0.59629,
+          "components": {
+            "tfidf": 0.277119,
+            "sbert": 0.293464,
+            "metadata": 0.025707
+          }
+        },
+        {
+          "paper_id": 171,
+          "title": "Dropout: a simple way to prevent neural networks from overfitting",
+          "year": 2014,
+          "score": 0.565153,
+          "components": {
+            "tfidf": 0.251728,
+            "sbert": 0.283349,
+            "metadata": 0.030076
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 1586,
+      "title": "Recurrent Models of Visual Attention",
+      "year": 2014,
+      "votes": 6,
+      "avg_rank": 1.67,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1713,
+      "title": "Long Short-Term Memory-Networks for Machine Reading",
+      "year": 2016,
+      "votes": 6,
+      "avg_rank": 1.67,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 496,
+      "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+      "year": 2015,
+      "votes": 6,
+      "avg_rank": 2.67,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 1235,
+      "title": "Going deeper with convolutions",
+      "year": 2015,
+      "votes": 4,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 1595,
+      "title": "Best practices for convolutional neural networks applied to visual document analysis",
+      "year": 2005,
+      "votes": 2,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 170,
+      "title": "ImageNet classification with deep convolutional neural networks",
+      "year": 2017,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 1428,
+      "title": "Connectionist temporal classification",
+      "year": 2006,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 171,
+      "title": "Dropout: a simple way to prevent neural networks from overfitting",
+      "year": 2014,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 414,
+      "title": "Using Blended Learning to Enhance Student Learning in American Literature Courses",
+      "year": 2016,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 2101,
+      "title": "Graph Attention Networks",
+      "year": 2017,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 2409,
+      "title": "Gradient-based learning applied to document recognition",
+      "year": 1998,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 4,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 1.33
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert",
+    "metric": "independence_weighted_consensus",
+    "value": 0.75,
+    "avg_consensus_rank": 3.0,
+    "margin": 0.0357,
+    "runner_up": "tfidf_sbert_metadata",
+    "decisive": true,
+    "contenders": [
+      "tfidf_sbert"
+    ],
+    "shares": {
+      "tfidf": 0.6909,
+      "sbert": 0.6273,
+      "tfidf_sbert": 0.75,
+      "tfidf_metadata": 0.6947,
+      "sbert_metadata": 0.6,
+      "tfidf_sbert_metadata": 0.7143
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 180,
+  "judgement": {
+    "basis": "references",
+    "k": 5,
+    "n_relevant": 20,
+    "relevance": {
+      "496": 2.0,
+      "536": 2.0,
+      "617": 2.0,
+      "621": 2.0,
+      "978": 2.0,
+      "1070": 2.0,
+      "1215": 2.0,
+      "1361": 2.0,
+      "1354": 2.0,
+      "1387": 2.0,
+      "1428": 2.0,
+      "1426": 2.0,
+      "1427": 2.0,
+      "1519": 2.0,
+      "1586": 2.0,
+      "1547": 2.0,
+      "170": 2.0,
+      "1713": 2.0,
+      "1929": 2.0,
+      "2101": 2.0
+    },
+    "scores": {
+      "tfidf": {
+        "ndcg": 0.7227265726449517,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.15,
+        "relevant_ids": [
+          1586,
+          1713,
+          496
+        ],
+        "returned": 5
+      },
+      "sbert": {
+        "ndcg": 0.8687949224876581,
+        "hits": 4,
+        "hit": 1.0,
+        "precision": 0.8,
+        "mrr": 1.0,
+        "recall": 0.2,
+        "relevant_ids": [
+          1713,
+          496,
+          1586,
+          1428
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert": {
+        "ndcg": 0.7227265726449517,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.15,
+        "relevant_ids": [
+          1586,
+          1713,
+          496
+        ],
+        "returned": 5
+      },
+      "tfidf_metadata": {
+        "ndcg": 0.7227265726449517,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.15,
+        "relevant_ids": [
+          1586,
+          1713,
+          496
+        ],
+        "returned": 5
+      },
+      "sbert_metadata": {
+        "ndcg": 1.0,
+        "hits": 5,
+        "hit": 1.0,
+        "precision": 1.0,
+        "mrr": 1.0,
+        "recall": 0.25,
+        "relevant_ids": [
+          1713,
+          496,
+          1586,
+          170,
+          2101
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert_metadata": {
+        "ndcg": 0.7227265726449517,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.15,
+        "relevant_ids": [
+          1586,
+          1713,
+          496
+        ],
+        "returned": 5
+      }
+    },
+    "ranking": [
+      "sbert_metadata",
+      "sbert",
+      "tfidf",
+      "tfidf_metadata",
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "leaders": [
+      "sbert_metadata"
+    ],
+    "leader": "sbert_metadata",
+    "margin": 0.1312050775123419,
+    "separated": true,
+    "nothing_relevant_found": false
+  },
+  "differences": {
+    "n_pipelines": 6,
+    "union": 11,
+    "shared_by_all": 3,
+    "contested_count": 8,
+    "contested": [
+      {
+        "paper_id": 1235,
+        "title": "Going deeper with convolutions",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 4,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 4,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 0,
+        "mean_rank": 4.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1595,
+        "title": "Best practices for convolutional neural networks applied to visual document analysis",
+        "year": 2005,
+        "in": [
+          "sbert",
+          "tfidf_sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 5,
+          "tfidf_sbert": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert"
+        }
+      },
+      {
+        "paper_id": 170,
+        "title": "ImageNet classification with deep convolutional neural networks",
+        "year": 2017,
+        "in": [
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert_metadata": 4
+        },
+        "spread": 0,
+        "mean_rank": 4.0,
+        "drivers": {
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1428,
+        "title": "Connectionist temporal classification",
+        "year": 2006,
+        "in": [
+          "sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 4
+        },
+        "spread": 0,
+        "mean_rank": 4.0,
+        "drivers": {
+          "sbert": "sbert"
+        }
+      },
+      {
+        "paper_id": 171,
+        "title": "Dropout: a simple way to prevent neural networks from overfitting",
+        "year": 2014,
+        "in": [
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 414,
+        "title": "Using Blended Learning to Enhance Student Learning in American Literature Courses",
+        "year": 2016,
+        "in": [
+          "tfidf_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf_metadata": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 2101,
+        "title": "Graph Attention Networks",
+        "year": 2017,
+        "in": [
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert_metadata": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2409,
+        "title": "Gradient-based learning applied to document recognition",
+        "year": 1998,
+        "in": [
+          "tfidf"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 5
+        },
+        "spread": 0,
+        "mean_rank": 5.0,
+        "drivers": {
+          "tfidf": "tfidf"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 1586,
+        "title": "Recurrent Models of Visual Attention",
+        "year": 2014,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 1,
+          "sbert": 3,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 1,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 2,
+        "mean_rank": 1.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1713,
+        "title": "Long Short-Term Memory-Networks for Machine Reading",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 2,
+          "sbert": 1,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 2,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 1,
+        "mean_rank": 1.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 496,
+        "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 3,
+          "sbert": 2,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 3,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 2.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 2409,
+            "title": "Gradient-based learning applied to document recognition",
+            "year": 1998,
+            "in": [
+              "tfidf"
+            ],
+            "out": [
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "tfidf": "tfidf"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 1428,
+            "title": "Connectionist temporal classification",
+            "year": 2006,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4766,
+          "sbert": 0.5234,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 414,
+            "title": "Using Blended Learning to Enhance Student Learning in American Literature Courses",
+            "year": 2016,
+            "in": [
+              "tfidf_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf_metadata": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "tfidf_metadata": "tfidf"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.8965,
+          "sbert": 0.0,
+          "metadata": 0.1035
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 2,
+        "unique": [
+          {
+            "paper_id": 170,
+            "title": "ImageNet classification with deep convolutional neural networks",
+            "year": 2017,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          },
+          {
+            "paper_id": 2101,
+            "title": "Graph Attention Networks",
+            "year": 2017,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8728,
+          "metadata": 0.1272
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 171,
+            "title": "Dropout: a simple way to prevent neural networks from overfitting",
+            "year": 2014,
+            "in": [
+              "tfidf_sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf_sbert_metadata": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "tfidf_sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.4585,
+          "sbert": 0.4905,
+          "metadata": 0.051
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

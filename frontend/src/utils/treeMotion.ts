@@ -6,17 +6,26 @@
  * trunk, vines and leaf tufts that sway in the wind, and a slow wave of
  * light through the leaves.
  *
- * Everything advances on a STEPPED clock (MOTION_HZ ticks a second) and
- * moves in WHOLE art pixels, so it reads as pixel-art animation and never
- * splits a pixel. Colors are chosen by the caller from the species' own
- * palettes; this module only decides indices, offsets and geometry.
+ * Everything advances on a STEPPED clock (MOTION_HZ time units a second,
+ * sampled MOTION_SAMPLE_HZ times) and moves in WHOLE art pixels, so it
+ * reads as pixel-art animation and never splits a pixel. Sampling the
+ * same clock twice as often makes the hops smaller in time without
+ * speeding up the wind. Colors are chosen by the caller from the
+ * species' own palettes; this module only decides indices, offsets and
+ * geometry.
  */
 
-/** Pixel-art cadence: ten steps a second. */
+/** The animation clock's time unit: ten growing/moving units a second. */
 export const MOTION_HZ = 10;
 
+/** How often the clock is sampled. The old code sampled at 10 Hz and
+ *  held each sway pose for six frames on a 60 Hz display; sampling the
+ *  same 10-unit clock twice as often halves the time between whole-pixel
+ *  hops without doubling the wind speed. */
+export const MOTION_SAMPLE_HZ = 20;
+
 export function motionTick(tm: number): number {
-  return Math.floor(tm * MOTION_HZ);
+  return Math.floor(tm * MOTION_SAMPLE_HZ) / (MOTION_SAMPLE_HZ / MOTION_HZ);
 }
 
 export function smoothstep(a: number, b: number, x: number): number {

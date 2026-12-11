@@ -100,7 +100,7 @@ def crossref_authors(message: dict) -> list[AuthorName]:
         given = (entry.get("given") or "").strip()
 
         if not family and not given:
-            # Organisations come as {"name": "..."}; keep them whole.
+            # Organizations come as {"name": "..."}; keep them whole.
             parsed = parse_author(entry.get("name"))
 
             if parsed:

@@ -71,6 +71,7 @@ import {
 import {
   SUBJECT_FILTERS,
   CATEGORY_FILTERS,
+  DOMAIN_FILTERS,
   DOCUMENT_TYPE_FILTERS,
 } from "../../data/catalog";
 import { useCatalog } from "../../hooks/useCatalog";
@@ -121,7 +122,8 @@ const WEB_INSPECTOR_TABS = INSPECTOR_TABS.filter(
 export default function Repository() {
   const catalog = useCatalog();
   const { prefs } = useLayoutPrefs();
-  const presenting = useSiteMode().mode === "presentation";
+  const { mode, canAccess } = useSiteMode();
+  const presenting = mode === "presentation";
   /* The advanced similar-papers layer (zones, edge-strength, topic
      edges, year gradient) unlocks with Pro; basic gets the plain graph. */
   const { proUnlocked } = useSun();
@@ -152,6 +154,10 @@ export default function Repository() {
   const categories: string[] = [
     "All Categories",
     ...(catalog?.categories ?? CATEGORY_FILTERS.slice(1)),
+  ];
+  const domains: string[] = [
+    "All Domains",
+    ...(catalog?.domains ?? DOMAIN_FILTERS.slice(1)),
   ];
   const documentTypes: string[] = [
     "All",
@@ -215,6 +221,7 @@ export default function Repository() {
   const [blendNotice, setBlendNotice] = useState<string | null>(null);
   const [subject, setSubject] = useState(subjects[0]);
   const [category, setCategory] = useState(categories[0]);
+  const [domain, setDomain] = useState(domains[0]);
   const [documentType, setDocumentType] = useState(documentTypes[0]);
   const [minYear, setMinYear] = useState(2008);
   const [maxYear, setMaxYear] = useState(2026);
@@ -280,7 +287,7 @@ export default function Repository() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   // ------------------------------------------------------------
-  // Mendeley-style library views + sortable table
+  // Library views + sortable table
   // ------------------------------------------------------------
   const [systemView, setSystemView] = useState<
     "all" | "recent" | "favorites" | "unsorted"
@@ -333,11 +340,12 @@ export default function Repository() {
     boolean
   >(() => {
     try {
-      /* Closed by default: the list gets the room until a paper is picked.
-         Only an explicit choice (the toggles) is remembered. */
-      return window.localStorage.getItem("paperrec_repo_inspector") !== "0";
+      /* Open by default: the reference-manager workspace shows the
+         selected record beside the table. Only an explicit collapse
+         (the toggles) is remembered. */
+      return window.localStorage.getItem("paperrec_repo_inspector") === "1";
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -661,6 +669,7 @@ export default function Repository() {
       search: search || undefined,
       subject,
       category,
+      domain,
       document_type: documentType,
       min_year: yearFilter(minYear),
       max_year: yearFilter(maxYear),
@@ -676,7 +685,7 @@ export default function Repository() {
     return () => {
       stale = true;
     };
-  }, [searchMode, search, subject, category, documentType, minYear, maxYear, sortBy, reloadToken]);
+  }, [searchMode, search, subject, category, domain, documentType, minYear, maxYear, sortBy, reloadToken]);
 
   // Context-menu messages fade after a beat.
   useEffect(() => {
@@ -1212,7 +1221,7 @@ export default function Repository() {
   const selectedSaved = selected ? savedIds.has(selected.id) : false;
 
   /** Web-result inspector tabs: Details (the record + Import) and
-   *  Similar (library neighbours + OpenAlex related works). */
+   *  Similar (library neighbors + OpenAlex related works). */
   function renderWebInspectorTab(tab: "details" | "similar") {
     const result = selectedWeb;
     if (!result) return null;
@@ -1406,7 +1415,7 @@ export default function Repository() {
       <HuntItem item={HUNT_ITEMS.find((item) => item.id === "hunt-orb")!} />
       <PageHeader
         eyebrow="Repository"
-        title="Repository"
+        title="All References"
         icon={<Database className="h-4 w-4" />}
         description={
           loading
@@ -1419,7 +1428,7 @@ export default function Repository() {
                 }`
               : searchMode === "recommend"
                 ? `Ranked recommendations · ${pipelineName(activePipelineConfig)}.`
-                : `${papers.length} papers. Pick one to open its record.`
+                : `${papers.length.toLocaleString()} references. Select one to open its record.`
         }
         action={
           <div className="flex flex-wrap items-center justify-end gap-3">
@@ -1432,7 +1441,7 @@ export default function Repository() {
               onClick={toggleStats}
               title="Toggle the live Stats for Nerds pane on the right"
               aria-label="Stats for Nerds"
-              className={`nerd-glitch-in inline-flex h-9 items-center justify-center rounded border-[3px] border-gray-900 px-3 text-sm font-semibold transition-colors ${
+              className={`nerd-glitch-in hidden h-9 items-center justify-center rounded border-[3px] border-gray-900 px-3 text-sm font-semibold transition-colors sm:inline-flex ${
                 statsOpen
                   ? "bg-accent text-onAccent"
                   : "bg-white text-ink hover:bg-accentSoft"
@@ -1441,11 +1450,15 @@ export default function Repository() {
               <ResponsiveLabel icon={Sigma}>Stats for Nerds</ResponsiveLabel>
             </button>
             )}
-            <LayoutOptions />
+            <div className="hidden sm:block">
+              <LayoutOptions />
+            </div>
             </>)}
-            <Button type="button" onClick={() => navigate("/upload")}>
-              Upload paper
-            </Button>
+            {canAccess("upload") && (
+              <Button type="button" onClick={() => navigate("/upload")}>
+                Upload paper
+              </Button>
+            )}
           </div>
         }
       />
@@ -1492,11 +1505,9 @@ export default function Repository() {
           }`}
           data-tips="repo-filters"
         >
-          <div className="cat-head flex items-center gap-1.5 border-b-[3px] border-gray-900 bg-canvas px-3 py-2">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-muted" />
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-muted">
-              Filter console
-            </p>
+          <div className="cat-head flex items-center gap-1.5 border-b border-[rgb(var(--gray-200))] px-3 py-2">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+            <p className="pane-title">Filters</p>
           </div>
 
           <div className="p-4">
@@ -1769,7 +1780,7 @@ export default function Repository() {
                           ["all", "All Documents"],
                           ["recent", "Recently Added"],
                           ["favorites", "Favorites"],
-                          ["unsorted", "Unsorted"],
+                          ["unsorted", "No MSC class"],
                         ] as const
                       ).map(([id, label]) => {
                         const count =
@@ -1879,8 +1890,9 @@ export default function Repository() {
                   </div>
                 )}
 
-              <FilterSelect label="Subject" value={subject} options={subjects} onChange={setSubject} />
-              <FilterSelect label="Category" value={category} options={categories} onChange={setCategory} />
+              <FilterSelect label="MSC2020 subject" value={subject} options={subjects} onChange={setSubject} />
+              <FilterSelect label="MSC2020 class" value={category} options={categories} onChange={setCategory} />
+              <FilterSelect label="Application domain" value={domain} options={domains} onChange={setDomain} />
               <FilterSelect label="Document type" value={documentType} options={documentTypes} onChange={setDocumentType} />
               </>
             )}
@@ -2250,9 +2262,18 @@ export default function Repository() {
                         return (
                           <tr
                             key={`web:${key}`}
+                            tabIndex={0}
+                            aria-current={webActive ? "true" : undefined}
                             onClick={() => {
                               setInspectorCollapsed(false);
                               setSelectedWeb(web);
+                            }}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                setInspectorCollapsed(false);
+                                setSelectedWeb(web);
+                              }
                             }}
                             className={`cat-row cursor-pointer border-b border-gray-200 last:border-b-0 transition-colors pixel-ease ${
                               webActive ? "bg-accentSoft/60" : "hover:bg-canvas"
@@ -2357,9 +2378,18 @@ export default function Repository() {
                       return (
                         <tr
                           key={paper.id}
+                          tabIndex={0}
+                          aria-current={active ? "true" : undefined}
                           onClick={() => {
                             setSelectedWeb(null);
                             selectPaper(paper);
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              setSelectedWeb(null);
+                              selectPaper(paper);
+                            }
                           }}
                           className={`cat-row cursor-pointer border-b border-gray-200 last:border-b-0 transition-colors pixel-ease ${
                             active
@@ -2583,8 +2613,16 @@ export default function Repository() {
                     return (
                       <tr
                         key={paper.id}
+                        tabIndex={0}
+                        aria-current={active ? "true" : undefined}
                         style={{ "--spine": spineColor(paperSubject) ?? "transparent" } as React.CSSProperties}
                         onClick={() => selectPaper(paper)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            selectPaper(paper);
+                          }
+                        }}
                         onPointerDown={(event) => {
                           if (event.pointerType !== "mouse") {
                             longPress.start(
@@ -2688,8 +2726,16 @@ export default function Repository() {
                               </span>
                             )}
                             {paperSubject && (
-                              <span className="rounded border-[2px] border-gray-900 bg-gray-900 px-1 py-0.5 text-[10px] font-bold text-white">
+                              <span
+                                className="max-w-[14rem] truncate rounded border-[2px] border-gray-900 bg-gray-900 px-1 py-0.5 text-[10px] font-bold text-white"
+                                title={paperSubject}
+                              >
                                 {paperSubject}
+                              </span>
+                            )}
+                            {!paperSubject && paper.application_domain && (
+                              <span className="max-w-[10rem] truncate rounded border border-[rgb(var(--gray-300))] bg-[rgb(var(--gray-100))] px-1 py-0.5 text-[10px] font-semibold text-ink">
+                                {paper.application_domain}
                               </span>
                             )}
                             {paperCategory && (
@@ -2724,8 +2770,16 @@ export default function Repository() {
                           <span className="cat-acc" aria-hidden="true">{accession(paper.id)}</span>
                           <div className="flex min-w-0 items-center gap-1.5">
                             {paperSubject && (
-                              <span className="shrink-0 rounded border-[2px] border-gray-900 bg-gray-900 px-1 py-0.5 text-xs font-bold text-white">
+                              <span
+                                className="max-w-[16rem] shrink-0 truncate rounded border-[2px] border-gray-900 bg-gray-900 px-1 py-0.5 text-xs font-bold text-white"
+                                title={paperSubject}
+                              >
                                 {paperSubject}
+                              </span>
+                            )}
+                            {!paperSubject && paper.application_domain && (
+                              <span className="max-w-[12rem] shrink-0 truncate rounded border border-[rgb(var(--gray-300))] bg-[rgb(var(--gray-100))] px-1 py-0.5 text-xs font-semibold text-ink">
+                                {paper.application_domain}
                               </span>
                             )}
                             <EditableCell
@@ -2906,10 +2960,8 @@ export default function Repository() {
 
         {statsOpen && (
         <aside className="cat-panel cat-card w-full shrink-0 overflow-hidden rounded border-[3px] border-gray-900 bg-white lg:w-[var(--pane-right)]">
-          <div className="cat-head sticky top-0 z-10 flex items-center justify-between border-b-[3px] border-gray-900 bg-canvas px-3 py-1.5">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
-              Inspector
-            </span>
+          <div className="cat-head sticky top-0 z-10 flex items-center justify-between border-b border-[rgb(var(--gray-200))] px-3 py-1.5">
+            <span className="pane-title">Details</span>
             <button
               type="button"
               onClick={toggleInspector}
@@ -2933,10 +2985,8 @@ export default function Repository() {
 
         {!statsOpen && (
         <aside className="cat-panel cat-card w-full shrink-0 overflow-y-auto rounded border-[3px] border-gray-900 bg-white lg:w-[var(--pane-right)]">
-          <div className="cat-head sticky top-0 z-10 flex items-center justify-between border-b-[3px] border-gray-900 bg-canvas px-3 py-1.5">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
-              Inspector
-            </span>
+          <div className="cat-head sticky top-0 z-10 flex items-center justify-between border-b border-[rgb(var(--gray-200))] px-3 py-1.5">
+            <span className="pane-title">Details</span>
             <button
               type="button"
               onClick={toggleInspector}
@@ -2953,8 +3003,8 @@ export default function Repository() {
                ------------------------------------------------ */
             !selectedWeb ? (
               <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-3 p-6 text-center">
-                <p className="font-mono text-sm font-bold tracking-[0.2em] text-ink">
-                  NO WEB RESULT SELECTED
+                <p className="text-sm font-semibold text-ink">
+                  No web result selected
                 </p>
                 <p className="max-w-xs text-sm leading-6 text-muted">
                   Click a web result to see its record here. Then
@@ -2963,28 +3013,31 @@ export default function Repository() {
               </div>
             ) : (
               <div className="flex h-full flex-col">
-                <div className="flex shrink-0 gap-0.5 border-b-[3px] border-gray-900 bg-canvas p-2">
-                  {WEB_INSPECTOR_TABS.map(({ id, label }) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setWebTab(id as "details" | "similar")}
-                      aria-pressed={webTab === id}
-                      className={`flex-1 rounded border-[3px] border-gray-900 px-2 py-1.5 text-sm font-semibold transition-colors pixel-ease ${
-                        webTab === id
-                          ? "bg-accent text-onAccent"
-                          : "bg-surface text-ink hover:bg-accentSoft"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                <div className="pane-tabs shrink-0">
+                  <div
+                    role="tablist"
+                    aria-label="Web result details"
+                    className="flex flex-1 items-stretch gap-2"
+                  >
+                    {WEB_INSPECTOR_TABS.map(({ id, label }) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={webTab === id}
+                        onClick={() => setWebTab(id as "details" | "similar")}
+                        className="pane-tab"
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                   <button
                     type="button"
                     onClick={() => setPopupOpen(true)}
                     title="Open in pop-up"
                     aria-label="Open in pop-up"
-                    className="inspector-popout-btn"
+                    className="inspector-popout-btn my-1.5 self-center"
                     >
                       <Maximize2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -2994,8 +3047,8 @@ export default function Repository() {
             )
           ) : !selected ? (
             <div className="flex h-full min-h-[240px] flex-col items-center justify-center gap-3 p-6 text-center">
-              <p className="font-mono text-sm font-bold tracking-[0.2em] text-ink">
-                NO PAPER SELECTED
+              <p className="text-sm font-semibold text-ink">
+                No paper selected
               </p>
               <p className="max-w-xs text-sm leading-6 text-muted">
                 Click a paper in the list to see its full record,
@@ -3005,34 +3058,37 @@ export default function Repository() {
           ) : (
             <div className="flex h-full flex-col">
               {/* Detail / Notes / PDF / Similar tabs */}
-              <div className="flex shrink-0 gap-0.5 border-b-[3px] border-gray-900 bg-canvas p-2">
-                {(["details", "notes", "pdf", "similar"] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setDetailTab(tab)}
-                    aria-pressed={detailTab === tab}
-                    className={`flex-1 rounded border-[3px] border-gray-900 px-2 py-1.5 text-sm font-semibold transition-colors pixel-ease ${
-                      detailTab === tab
-                        ? "bg-accent text-onAccent"
-                        : "bg-surface text-ink hover:bg-accentSoft"
-                    }`}
-                  >
-                    {tab === "details"
-                      ? "Details"
-                      : tab === "notes"
-                        ? "Notes"
-                        : tab === "pdf"
-                          ? "PDF"
-                          : "Similar"}
-                  </button>
-                ))}
+              <div className="pane-tabs shrink-0">
+                <div
+                  role="tablist"
+                  aria-label="Reference details"
+                  className="flex flex-1 items-stretch gap-2"
+                >
+                  {(["details", "notes", "pdf", "similar"] as const).map((tab) => (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={detailTab === tab}
+                      onClick={() => setDetailTab(tab)}
+                      className="pane-tab"
+                    >
+                      {tab === "details"
+                        ? "Info"
+                        : tab === "notes"
+                          ? "Notes"
+                          : tab === "pdf"
+                            ? "PDF"
+                            : "Similar"}
+                    </button>
+                  ))}
+                </div>
                 <button
                   type="button"
                   onClick={() => setPopupOpen(true)}
                   title="Open in pop-up"
                   aria-label="Open in pop-up"
-                  className="inspector-popout-btn"
+                  className="inspector-popout-btn my-1.5 self-center"
                   >
                     <Maximize2 className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -3068,7 +3124,7 @@ export default function Repository() {
             ? "scope: web"
             : searchMode === "recommend"
               ? `scope: ${pipelineName(activePipelineConfig)}`
-              : `scope: ${systemView === "all" ? "all" : systemView === "favorites" ? "favorites" : systemView === "unsorted" ? "unsorted" : "recently added"}`}
+              : `scope: ${systemView === "all" ? "all" : systemView === "favorites" ? "favorites" : systemView === "unsorted" ? "unclassified" : "recently added"}`}
         </span>
         {authorFilter && <span>author: {authorFilter}</span>}
         {search.trim() && <span>search: {search.trim()}</span>}
@@ -3171,10 +3227,12 @@ export default function Repository() {
 }
 
 function FilterSelect({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (value: string) => void }) {
+  const id = `repo-filter-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
   return (
     <div>
-      <label className="filter-label">{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className="min-h-10 w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2 text-sm font-medium text-ink">
+      <label className="filter-label" htmlFor={id}>{label}</label>
+      <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="ui-input min-h-10 pr-8">
         {options.map((option) => <option key={option}>{option}</option>)}
       </select>
     </div>

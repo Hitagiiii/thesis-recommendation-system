@@ -9,6 +9,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 import AnnouncementsPanel from "../../components/AnnouncementsPanel";
 import {
@@ -17,7 +18,6 @@ import {
 } from "../../data/siteFeatures";
 import { useSiteMode } from "../../state/siteMode";
 import StaggerIn from "../../components/retro/StaggerIn";
-import { ArrowRight } from "../../components/retro/PixelIcons";
 
 const HOME_LINK_KEYS = ["search", "repository", "library", "faq"];
 
@@ -48,24 +48,24 @@ export default function LibraryHome() {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       {/* ------------------------------------------------------
           HERO
           ------------------------------------------------------ */}
 
       <StaggerIn>
-        <section className="rounded border-[3px] border-gray-900 bg-white p-6 sm:p-8">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.15em] text-muted">
+        <section className="rounded-xl border border-[rgb(var(--gray-200))] bg-surface p-6 shadow-sm sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
             {mode === "library" ? "Library mode" : mode === "presentation" ? "Re:Search" : "Researcher mode"}
           </p>
 
-          <h1 className="font-pixelify mt-2 text-3xl font-bold leading-none text-ink">
-            Welcome to the library
+          <h1 className="mt-1.5 text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
+            Search the collection
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
-            Enter a topic, a title, or a paper. The system ranks
-            the collection for you. No pipeline setup is necessary.
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+            Enter a topic, a title, or a paper. The system ranks the
+            collection for you — no pipeline setup required.
           </p>
 
           <form
@@ -78,14 +78,14 @@ export default function LibraryHome() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="e.g. neural network text similarity"
               aria-label="Search the library"
-              className="ui-input min-w-0 flex-1"
+              className="ui-input h-11 min-w-0 flex-1"
             />
 
             <button
               type="submit"
-              className="ui-button ui-button-primary shrink-0"
+              className="ui-button ui-button-primary h-11 shrink-0 px-5"
             >
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
               Search
             </button>
           </form>
@@ -107,7 +107,7 @@ export default function LibraryHome() {
       {quickLinks.length > 0 && (
         <StaggerIn>
           <section>
-            <h2 className="font-pixelify mb-3 text-xl font-bold text-ink">
+            <h2 className="mb-3 text-lg font-semibold text-ink">
               Start here
             </h2>
 
@@ -126,7 +126,7 @@ export default function LibraryHome() {
 
       {mode === "library" && (
         <StaggerIn>
-          <section className="flex flex-col items-start justify-between gap-3 rounded border-[3px] border-dashed border-gray-900 bg-canvas p-4 sm:flex-row sm:items-center">
+          <section className="flex flex-col items-start justify-between gap-3 rounded-lg border border-dashed border-[rgb(var(--gray-300))] bg-surfaceAlt p-4 sm:flex-row sm:items-center">
             <p className="text-sm text-muted">
               Need the full toolkit — pipeline battles, weight
               tuning, uploads?
@@ -150,19 +150,19 @@ function QuickLink({ feature }: { feature: SiteFeatureMeta }) {
   return (
     <Link
       to={feature.path}
-      className="group flex items-start justify-between gap-3 rounded border-[3px] border-gray-900 bg-white p-4 transition-colors pixel-ease hover:bg-accentSoft"
+      className="group flex items-start justify-between gap-3 rounded-lg border border-[rgb(var(--gray-200))] bg-surface p-4 shadow-sm transition-colors hover:border-[rgb(var(--gray-300))] hover:bg-[rgb(var(--gray-50))]"
     >
       <span className="min-w-0">
-        <span className="font-pixelify block text-base font-bold text-ink">
+        <span className="block text-sm font-semibold text-ink">
           {feature.label}
         </span>
 
-        <span className="mt-1 block text-sm text-muted">
+        <span className="mt-1 block text-sm leading-5 text-muted">
           {feature.blurb}
         </span>
       </span>
 
-      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" />
+      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
     </Link>
   );
 }

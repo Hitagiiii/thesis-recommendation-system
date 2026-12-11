@@ -3,22 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Re:Search</title>
+    <title>Re:Search — Reference Library</title>
+    <meta
+      name="description"
+      content="Search, organise, and cite the BulSU BSMCS research collection. A reference manager for the thesis repository."
+    />
+    <meta name="theme-color" content="#16283a" />
 
-    <!-- Pixel/Inter combination: Pixelify Sans drives the retro
-         (mono) layer — ticker, badges, codenames, boot screen, pet.
-         Inter stays the body/UI sans. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Source Sans 3 is self-hosted (28 KB latin subset, OFL): no
+         third-party font round trip on first paint. The pixel face is
+         only fetched when the classic skin is switched on. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/source-sans-3-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
     <script>
-      // Apply the stored theme palette before first paint so the
-      // canvas, ink, and accent never flash from the default amber.
+      // Skin and palette before first paint. Modern is the default;
+      // classic restores the original arcade chrome.
+      (function () {
+        try {
+          var skin = localStorage.getItem("paperrec_skin");
+          document.documentElement.dataset.ui =
+            skin === "classic" ? "classic" : "modern";
+        } catch (e) {
+          document.documentElement.dataset.ui = "modern";
+        }
+      })();
+    </script>
+    <script>
       (function () {
         var palettes = {
+          reference: {
+            accent: "15 98 168", soft: "230 240 250",
+            canvas: "245 247 250", surface: "255 255 255",
+            surfaceAlt: "237 241 245", hairline: "222 228 234",
+            ink: "27 42 56", muted: "82 98 115", field: "255 255 255",
+            gray: { "50": "248 250 252", "100": "243 246 249", "200": "232 237 242", "300": "214 222 230", "400": "166 178 190", "500": "124 138 152", "600": "82 98 115", "700": "63 78 93", "800": "43 58 72", "900": "27 42 56", "950": "16 27 38" },
+            signals: { tfidf: "15 98 168", sbert: "20 132 116", meta: "178 106 20" },
+          },
           amber: {
             accent: "243 156 18", soft: "253 236 207",
             canvas: "255 250 240", surface: "254 247 236",
@@ -183,12 +208,13 @@
           var willBoot = false;
           try {
             willBoot =
+              document.documentElement.dataset.ui === "classic" &&
               sessionStorage.getItem("paperrec_booted") !== "1" &&
               !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           } catch (inner) {}
           document.documentElement.style.background = willBoot
             ? "#030712"
-            : "rgb(" + (palette ? palette.canvas : "255 250 240") + ")";
+            : "rgb(" + (palette ? palette.canvas : "245 247 250") + ")";
         } catch (e) {}
       })();
     </script>

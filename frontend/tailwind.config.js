@@ -65,10 +65,11 @@ export default {
         math: "rgb(var(--tag-math) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-body, Inter)", "system-ui", "sans-serif"],
-        // Pixel/Inter combination: the retro (mono) layer renders
-        // in Pixelify Sans; Inter handles the body/UI text.
-        mono: ["var(--font-display, Pixelify Sans)", "JetBrains Mono", "ui-monospace", "monospace"],
+        sans: ["var(--font-body, 'Source Sans 3')", "system-ui", "sans-serif"],
+        // The UI face carries headings and controls too. The classic
+        // skin remaps --font-display to Pixelify Sans in index.css.
+        display: ["var(--font-body, 'Source Sans 3')", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
     },
   },

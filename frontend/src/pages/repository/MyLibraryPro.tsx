@@ -125,9 +125,9 @@ function startPaperDrag(
 }
 
 /* The shared bordered-chip look across the page's controls. */
-const CHIP_CLASS = "rounded border-[3px] border-gray-900 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-colors pixel-ease";
-const CHIP_ACTIVE = "bg-accent text-onAccent";
-const CHIP_IDLE = "bg-white text-ink hover:bg-accentSoft";
+const CHIP_CLASS = "inline-flex min-h-8 items-center rounded-md border border-[rgb(var(--gray-300))] px-3 text-xs font-semibold transition-colors";
+const CHIP_ACTIVE = "border-accent bg-accent text-onAccent";
+const CHIP_IDLE = "bg-surface text-ink hover:bg-[rgb(var(--gray-50))]";
 
 /* ------------------------------------------------------------ */
 
@@ -163,7 +163,7 @@ function yearBins(papers: Paper[]): { label: string; count: number }[] {
     }));
 }
 
-/* Spine colour: a stable tone (0-5) per subject. */
+/* Spine color: a stable tone (0-5) per subject. */
 function toneOf(paper: Paper): number {
   const key = paper.subject_category?.split(":", 1)[0]?.trim() || "";
   let h = 0;
@@ -658,7 +658,8 @@ export default function MyLibraryPro({
   const shelves = useMemo(() => {
     const map = new Map<string, Paper[]>();
     for (const paper of paged) {
-      const key = categoryOf(paper).subject || "Unsorted";
+      const { subject } = categoryOf(paper);
+      const key = subject || paper.application_domain || "Other";
       map.set(key, [...(map.get(key) ?? []), paper]);
     }
     return [...map.entries()];
@@ -905,7 +906,7 @@ export default function MyLibraryPro({
     const counts = new Map<string, number>();
     for (const paper of papers) {
       const { subject } = categoryOf(paper);
-      const key = subject || "Uncategorized";
+      const key = subject || paper.application_domain || "Uncategorized";
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
@@ -988,7 +989,7 @@ export default function MyLibraryPro({
       <div
         role="tablist"
         aria-label="Collection views"
-        className="flex flex-wrap items-center gap-1 border-b-[3px] border-gray-900 pb-1"
+        className="pane-tabs flex-wrap"
       >
         {tabMeta.map((item) => {
           const active = tab === item.id;
@@ -1000,22 +1001,16 @@ export default function MyLibraryPro({
               role="tab"
               aria-selected={active}
               onClick={() => setTab(item.id)}
-              className={`${CHIP_CLASS} ${
-                active
-                  ? CHIP_ACTIVE
-                  : item.locked
-                    ? "text-muted hover:text-ink"
-                    : CHIP_IDLE
-              }`}
+              className={`pane-tab ${item.locked ? "text-muted" : ""}`}
             >
-              {item.locked && <Lock className="mr-1.5 inline h-3 w-3" />}
+              {item.locked && <Lock className="mr-1.5 h-3 w-3" aria-hidden="true" />}
               {item.label}
             </button>
           );
         })}
 
-        <span className="ml-auto pb-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
-          MY LIBRARY {locked ? "" : "· PRO"}
+        <span className="ml-auto self-center pr-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
+          My Library {locked ? "" : "· PRO"}
         </span>
       </div>
 
@@ -1079,6 +1074,7 @@ export default function MyLibraryPro({
             <div className="flex items-center gap-2">
               {locked && (
                 <span
+                  role="img"
                   title={
                     presenting
                       ? "Research chat is part of the PRO version"
@@ -1145,7 +1141,7 @@ export default function MyLibraryPro({
                   ["all", "All"],
                   ["pdf", "With PDF"],
                   ["recent", "Recent (2023+)"],
-                  ["unsorted", "Unsorted"],
+                  ["unsorted", "No MSC class"],
                 ] as const
               ).map(([id, label]) => (
                 <button
@@ -2364,7 +2360,9 @@ function PaperChips({ paper }: { paper: Paper }) {
   });
 
   if (subject) {
-    chips.push({ label: subject, dark: true, title: "Subject category" });
+    chips.push({ label: subject, dark: true, title: "MSC2020 subject" });
+  } else if (paper.application_domain) {
+    chips.push({ label: paper.application_domain, title: "Application domain" });
   }
 
   if (paper.document_type) {

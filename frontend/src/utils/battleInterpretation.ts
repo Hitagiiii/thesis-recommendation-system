@@ -163,7 +163,7 @@ function thesis(x: Facts): string {
 
   bits.push(
     x.judgedN
-      ? `Against relevance judgements (${plural(x.judgedN, "battle")}), ${x.name(x.qTop!.pipeline)} reached the highest mean nDCG (M = ${f3(x.qTop!.mean)}, 95% CI [${x.qTop!.lo.toFixed(2)}, ${x.qTop!.hi.toFixed(2)}]); ${
+      ? `Against relevance judgments (${plural(x.judgedN, "battle")}), ${x.name(x.qTop!.pipeline)} reached the highest mean nDCG (M = ${f3(x.qTop!.mean)}, 95% CI [${x.qTop!.lo.toFixed(2)}, ${x.qTop!.hi.toFixed(2)}]); ${
           x.verdictWinner
             ? `it was significantly better than every other pipeline after correction for multiple comparisons.`
             : x.hasVerdict

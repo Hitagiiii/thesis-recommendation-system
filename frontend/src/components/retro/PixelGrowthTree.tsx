@@ -1,10 +1,10 @@
 /**
  * PIXEL GROWTH TREE — the Tree of Knowledge's tree, grown like the
- * Crimson Tree reference: a 192x192 procedural pixel tree that
- * grows from the root up over a few seconds, with a per-species
- * five-tone foliage ramp, catmull-rom limbs, canopy clusters that
- * pop in at their birth time, and falling leaves once it is fully
- * grown.
+ * Crimson Tree reference: a procedural pixel tree that grows from the
+ * root up over a few seconds, then climbs toward the crown with a
+ * per-species five-tone foliage ramp, catmull-rom limbs, canopy
+ * clusters that pop in at their birth time, and falling leaves once it
+ * is fully grown.
  *
  * Controls: Pause/Play, a growth slider (0..1000 = 0%..100%), and
  * Replay. The tree's height in feet adds a few dark root pixels so
@@ -56,10 +56,15 @@ import {
    tree itself renders at the same size as before; the extra frame is
    only room: more sky above, more margin at the sides. The ground sits
    a fixed distance above the bottom edge. */
-const W = 256;
-const H = 144;
-const S = 128 / 800;
-const GROUND_ROW = H - 9;
+/* The garden tree renders on a doubled art raster (512x288) and is
+   displayed in the same 256x144 stage. The world geometry keeps its
+   proportions; the extra pixels go into bark, foliage and the close
+   camera moves, which used to magnify 256-wide pixels into blocks. */
+const RES = 2;
+const W = 256 * RES;
+const H = 144 * RES;
+const S = (128 / 800) * RES;
+const GROUND_ROW = H - 9 * RES;
 
 /* ---------- palette helpers ---------- */
 
@@ -1110,13 +1115,15 @@ function mixRgb(a: number[], b: number[], t: number): number[] {
 }
 
 /* The tree opens at the growth it was given (the player's real
-   progress) and follows later changes at this speed, in growth per
-   second. It is the same fast pace in both directions, so feeding
-   the tree and stepping back to an earlier stage move alike; callers
-   that want a visible tween animate the `growth` they pass. A whole
-   journey at this rate takes a quarter of a second to catch up, so it
-   never lags the caller's own animation. */
-const FOLLOW_RATE = 4;
+   progress) and follows later changes with an exponential approach:
+   fast at first, easing into the target, so a feed or a stage jump
+   never snaps at the end. It is symmetric in both directions. */
+const FOLLOW_RATE = 8;
+
+/* The doubled raster is four times the pixel work of the old tree.
+   Thirty frames a second matches the backdrop, keeps the 20 Hz pixel
+   motion readable, and avoids alternating 16/33 ms frames under load. */
+const TREE_MAX_FPS = 30;
 
 export default function PixelGrowthTree({
   speciesId,
@@ -1124,6 +1131,7 @@ export default function PixelGrowthTree({
   onTreeClick,
   cssScale,
   static: staticFrame = false,
+  smooth = false,
   variantId = "original",
   layersOff,
   charms,
@@ -1142,6 +1150,10 @@ export default function PixelGrowthTree({
   /** Paint ONE frame at `growth` and stop: no growth replay, no
    *  idle sway — used for the small card snapshots. */
   static?: boolean;
+  /** Smooth a miniature that is downscaled by a fractional CSS
+   *  factor; nearest-neighbour drops art pixels there. The full
+   *  stage stays crisp (`smooth` false). */
+  smooth?: boolean;
   /** A painted color variant of the species ("original" by default). */
   variantId?: string;
   /** Scenery the player has switched off (see SCENE_LAYERS). */
@@ -1396,14 +1408,14 @@ export default function PixelGrowthTree({
     const SP: [number, number, number[], number][] = [];
     for (let i = 0; i < 280; i++) {
       const x = Math.round(
-        art.BX + (R2() + R2() + R2() - 1.5) * 40,
+        art.BX + (R2() + R2() + R2() - 1.5) * 40 * RES,
       );
-      const yv = Math.round(GROUND_ROW + (R2() - 0.5) * 3.4);
+      const yv = Math.round(GROUND_ROW + (R2() - 0.5) * 3.4 * RES);
       SP.push([
         x,
         yv,
         CREAM[(R2() * 3) | 0],
-        Math.abs(x - art.BX) / 70 * 0.2,
+        Math.abs(x - art.BX) / (70 * RES) * 0.2,
       ]);
     }
 
@@ -1423,7 +1435,10 @@ export default function PixelGrowthTree({
       hi = 4.8,
     ) => {
       const la = (lo + hi) / 2;
-      const n = Math.ceil((rx * ry * S * S) / (la * la * 0.3));
+      /* The doubled raster already dedicates four times as many
+         pixels to a cluster; four times the leaves would double the
+         work for no extra silhouette. */
+      const n = Math.ceil((rx * ry * S * S) / (la * la * 0.3 * RES));
       for (let i = 0; i < n * 1.35; i++) {
         const edge = i >= n;
         const u = edge ? 0.95 + R2() * 0.15 : Math.sqrt(R2());
@@ -1805,15 +1820,15 @@ export default function PixelGrowthTree({
        crown, some pass in front, soft and translucent. */
     const SUMMIT_CLOUDS = Array.from({ length: 8 }, (_, i) => {
       const front = i >= 4;
-      const w = front ? 70 + AR2() * 50 : 70 + AR2() * 60;
-      const h = front ? 14 + AR2() * 8 : 16 + AR2() * 10;
+      const w = (front ? 70 + AR2() * 50 : 70 + AR2() * 60) * RES;
+      const h = (front ? 14 + AR2() * 8 : 16 + AR2() * 10) * RES;
 
       return {
-        x: AR2() * (W + 80) - 40,
-        y: front ? 48 + AR2() * 62 : 4 + AR2() * 34,
+        x: AR2() * (W + 80 * RES) - 40 * RES,
+        y: front ? (48 + AR2() * 62) * RES : (4 + AR2() * 34) * RES,
         w,
         h,
-        v: (front ? 3.2 : 1.6) * (0.7 + AR2() * 0.6),
+        v: (front ? 3.2 : 1.6) * (0.7 + AR2() * 0.6) * RES,
         front,
         /* a cumulus: tall in the middle, small low puffs at the sides */
         blobs: Array.from({ length: 6 }, (_, k) => {
@@ -1849,15 +1864,16 @@ export default function PixelGrowthTree({
         AY + (p[1] - YF) * S * sg,
       ];
     };
-    const AY = H - 9.3;
+    const AY = H - 9.3 * RES;
 
     /* ---- Mature-to-Ancient motion ----
        From the Mature stage the tree comes alive: buttress roots with a
        sap pulse rising toward the trunk (the root view lasts while the
        camera is still near the ground), and, higher in the climb, vines
        and leaf tufts that sway in the wind with a slow wave of light
-       through the leaves. Everything steps at the pixel-art cadence
-       (MOTION_HZ) and moves in whole art pixels. Colors come from the
+       through the leaves. Everything steps on the pixel-art clock
+       (MOTION_HZ), now sampled twice per tick, and moves in whole art
+       pixels. Colors come from the
        species' own tables: bark and moss for the roots, the resin ramp
        for the sap (birch's resin ramp is ash gray, so it takes its
        golden-cream ramp instead), the foliage ramp for the shimmer. */
@@ -1868,10 +1884,10 @@ export default function PixelGrowthTree({
     const skyRng = rng(31);
     const clouds = Array.from({ length: 3 }, () => ({
       x: skyRng() * W,
-      y: 6 + skyRng() * 30,
-      w: 22 + skyRng() * 16,
-      h: 5 + skyRng() * 3,
-      v: 1.5 + skyRng() * 2.5,
+      y: (6 + skyRng() * 30) * RES,
+      w: (22 + skyRng() * 16) * RES,
+      h: (5 + skyRng() * 3) * RES,
+      v: (1.5 + skyRng() * 2.5) * RES,
       ph: skyRng() * 6.283,
     }));
     /* The canopy's top leaves, once the crown is nearly whole — where the
@@ -1994,7 +2010,7 @@ export default function PixelGrowthTree({
                   dashes, black rugged fissures at the foot
          lattice  elm: flat-topped ridges between crossing furrows that
                   make diamonds, tight thin scales
-         fibres   redwood: thick stringy fibres in long vertical ridges
+         fibers   redwood: thick stringy fibers in long vertical ridges
                   with deep furrows between them ---- */
     const barkV = (
       style: Art["barkStyle"],
@@ -2345,6 +2361,7 @@ export default function PixelGrowthTree({
       tone: number,
       ramp: number[][],
       fade = 1,
+      scale = 1,
     ) => {
       const rq = Math.max(1, Math.round(r * 2) / 2);
       const pq = Math.round((((ph % 6.2832) + 6.2832) % 6.2832) / 0.5236) * 0.5236;
@@ -2360,16 +2377,18 @@ export default function PixelGrowthTree({
         leafSprites.set(key, sprite);
       }
 
-      const ox = Math.round(X);
-      const oy = Math.round(Y);
+      const ox = Math.round(X) * scale;
+      const oy = Math.round(Y) * scale;
 
-      if (fade >= 0.995) {
-        for (let i = 0; i < sprite.dx.length; i++) {
-          put(ox + sprite.dx[i], oy + sprite.dy[i], sprite.c[i]);
-        }
-      } else {
-        for (let i = 0; i < sprite.dx.length; i++) {
-          blendPut(ox + sprite.dx[i], oy + sprite.dy[i], sprite.c[i], fade);
+      for (let i = 0; i < sprite.dx.length; i++) {
+        for (let sy = 0; sy < scale; sy++) {
+          for (let sx = 0; sx < scale; sx++) {
+            const px = ox + sprite.dx[i] * scale + sx;
+            const py = oy + sprite.dy[i] * scale + sy;
+
+            if (fade >= 0.995) put(px, py, sprite.c[i]);
+            else blendPut(px, py, sprite.c[i], fade);
+          }
         }
       }
     };
@@ -2803,6 +2822,32 @@ export default function PixelGrowthTree({
     const drawAscentAccents = (asc: number, tm: number) => {
       if (asc <= 0.01) return;
 
+      /* The accent tables (sylphPose, vineSpecs, motePose, shaft
+         positions) live on the original 256x144 grid. Expand each of
+         their pixels to the doubled raster so the vines, sylphs and
+         motes still span the whole frame instead of gathering in one
+         quadrant. */
+      const A = RES;
+      const aput = (x: number, y: number, c: number[]) => {
+        for (let dy = 0; dy < A; dy++) {
+          for (let dx = 0; dx < A; dx++) {
+            put(x * A + dx, y * A + dy, c);
+          }
+        }
+      };
+      const ablend = (
+        x: number,
+        y: number,
+        c: number[],
+        alpha: number,
+      ) => {
+        for (let dy = 0; dy < A; dy++) {
+          for (let dx = 0; dx < A; dx++) {
+            blendPut(x * A + dx, y * A + dy, c, alpha);
+          }
+        }
+      };
+
       /* shafts of sun, slanting down from the upper left */
       for (let i = 0; i < (layersRef.current.has("shafts") ? 0 : 3); i++) {
         const x0 = 30 + i * 78 + Math.sin(i * 2.3) * 12;
@@ -2817,7 +2862,7 @@ export default function PixelGrowthTree({
             const edge = 1 - Math.abs(x - cx) / half;
 
             if (edge <= 0) continue;
-            blendPut(x, y, [255, 244, 205], fall * Math.min(1, edge * 1.6));
+            ablend(x, y, [255, 244, 205], fall * Math.min(1, edge * 1.6));
           }
         }
       }
@@ -2835,7 +2880,7 @@ export default function PixelGrowthTree({
           );
           const x = v.x + sway;
 
-          put(x, y, MS[(y + i) % 4 < 2 ? 1 : 0]);
+          aput(x, y, MS[(y + i) % 4 < 2 ? 1 : 0]);
           if (y % 7 === 3 && len > 6) {
             leafCached(
               x + ((i + y) % 2 === 0 ? -2 : 2),
@@ -2844,6 +2889,8 @@ export default function PixelGrowthTree({
               (i + y) * 0.9,
               0.55 + 0.2 * shimmerShift(MT, x, y, v.phase, 1),
               leafRampFor(i, y),
+              1,
+              RES,
             );
           }
         }
@@ -2852,8 +2899,8 @@ export default function PixelGrowthTree({
         if (len >= v.length * 0.9) {
           const x = v.x + Math.round(swayOffset(MT, v.phase + len * 0.07, 2.2));
 
-          put(x, len, i % 3 === 0 ? lighten(FOLI[Math.min(4, FOLI.length - 1)], 0.35) : MS[2]);
-          put(x, len + 1, MS[1]);
+          aput(x, len, i % 3 === 0 ? lighten(FOLI[Math.min(4, FOLI.length - 1)], 0.35) : MS[2]);
+          aput(x, len + 1, MS[1]);
         }
       });
 
@@ -2864,12 +2911,12 @@ export default function PixelGrowthTree({
         const m = motePose(k, reduced ? 0 : tm);
 
         if (m.glow < 0.25) continue;
-        blendPut(m.x, m.y, MOTE, 0.5 + 0.5 * m.glow);
+        ablend(m.x, m.y, MOTE, 0.5 + 0.5 * m.glow);
         if (m.glow > 0.7) {
-          blendPut(m.x + 1, m.y, MOTE, 0.25);
-          blendPut(m.x - 1, m.y, MOTE, 0.25);
-          blendPut(m.x, m.y + 1, MOTE, 0.25);
-          blendPut(m.x, m.y - 1, MOTE, 0.25);
+          ablend(m.x + 1, m.y, MOTE, 0.25);
+          ablend(m.x - 1, m.y, MOTE, 0.25);
+          ablend(m.x, m.y + 1, MOTE, 0.25);
+          ablend(m.x, m.y - 1, MOTE, 0.25);
         }
       }
 
@@ -2952,7 +2999,7 @@ export default function PixelGrowthTree({
         for (let k = 6; k >= 1; k--) {
           const old = sylphPose(i, t - k * 0.13);
 
-          blendPut(
+          ablend(
             old.x + ((k * 7 + i) % 3) - 1,
             old.y + 3 + ((k * 5 + i) % 3) - 1,
             dress,
@@ -2974,19 +3021,25 @@ export default function PixelGrowthTree({
           : pose;
         const a = Math.min(1, asc * 1.4) * (0.75 + 0.25 * p.glow);
 
-        hitsRef.current.push({ key: `sylph${i}`, x: p.x - 4, y: p.y - 6, w: 9, h: 12 });
+        hitsRef.current.push({
+          key: `sylph${i}`,
+          x: (p.x - 4) * RES,
+          y: (p.y - 6) * RES,
+          w: 9 * RES,
+          h: 12 * RES,
+        });
         if (hoverRef.current === `sylph${i}`) {
           for (let j = 0; j < 5; j++) {
-            if (j !== 3) put(p.x, p.y - 12 + j, [255, 246, 200]);
+            if (j !== 3) aput(p.x, p.y - 12 + j, [255, 246, 200]);
           }
-          put(p.x, p.y - 8, [255, 246, 200]);
+          aput(p.x, p.y - 8, [255, 246, 200]);
         }
         if (spin) {
           for (let k = 0; k < 12; k++) {
             const ang = (k / 12) * 6.283 + poked * 3;
             const r = 3 + poked * 16;
 
-            blendPut(
+            ablend(
               Math.round(p.x + Math.cos(ang) * r),
               Math.round(p.y + Math.sin(ang) * r * 0.8),
               k % 2 === 0 ? [255, 236, 170] : DRESS[i % DRESS.length],
@@ -3005,7 +3058,7 @@ export default function PixelGrowthTree({
             const d = Math.hypot(dx, dy);
 
             if (d > 5.2) continue;
-            blendPut(p.x + dx, p.y + dy, dress, 0.22 * (1 - d / 5.4) * a);
+            ablend(p.x + dx, p.y + dy, dress, 0.22 * (1 - d / 5.4) * a);
           }
         }
 
@@ -3013,14 +3066,14 @@ export default function PixelGrowthTree({
         for (const [wx, wy] of WINGS[p.flap]) {
           const [x, y] = at(wx, wy);
 
-          blendPut(x, y, SYLPH_WING, 0.88 * a);
+          ablend(x, y, SYLPH_WING, 0.88 * a);
         }
 
         /* hood, face, body, dress and legs */
         const part = (dx: number, dy: number, c: number[]) => {
           const [x, y] = at(dx, dy);
 
-          put(x, y, c);
+          aput(x, y, c);
         };
 
         part(0, -4, dress);
@@ -3038,8 +3091,8 @@ export default function PixelGrowthTree({
         part(-1, 3, [255, 232, 214]);
         part(1, -2, [255, 232, 214]);
         /* a small lantern in the hand */
-        blendPut(...at(2, -1), [255, 236, 150], a);
-        blendPut(...at(3, -1), [255, 236, 150], 0.5 * a);
+        ablend(...at(2, -1), [255, 236, 150], a);
+        ablend(...at(3, -1), [255, 236, 150], 0.5 * a);
       }
     };
 
@@ -3093,7 +3146,7 @@ export default function PixelGrowthTree({
 
         const cx0 = Math.round(cl.x);
         const cy0 = Math.round(cl.y) + (reduced ? 0 : Math.round(Math.sin(MT * 0.12 + cl.v) * 1));
-        const edge = clamp(Math.min(cl.x + cl.w, W - cl.x) / 24, 0, 1);
+        const edge = clamp(Math.min(cl.x + cl.w, W - cl.x) / (24 * RES), 0, 1);
 
         for (let py = 0; py < cl.h; py++) {
           for (let px = 0; px < cl.w; px++) {
@@ -3214,7 +3267,7 @@ export default function PixelGrowthTree({
 
     /* ---- the castle at the top of the climb ----
        A 128 x 128 castle sprite (utils/castleSprite) stands far behind the
-       tree: grey brick in staggered courses, round towers with scalloped
+       tree: gray brick in staggered courses, round towers with scalloped
        roofs and gold finials, a round window over an arched door, windows
        that glow amber. The sleeper's castle (the rose supervine) is
        overgrown by thorned canes and roses as the climb reaches the top,
@@ -3224,7 +3277,7 @@ export default function PixelGrowthTree({
        and a wreath of cloud round its foot. */
     const castleKind = speciesId === "rosevine" ? "rose" : isBean ? "bean" : null;
     /* to the right of the climbing trunk, so the door and the window are clear of it */
-    const CASTLE_X = 100;
+    const CASTLE_X = 100 * RES;
     const heartCache = new Map<string, { dx: number[]; dy: number[]; shade: number[] }>();
     const castlePainter: CastlePainter = {
       paint: (x, y, c, a) => paint(x, y, c, a),
@@ -3255,11 +3308,11 @@ export default function PixelGrowthTree({
     };
     const cloudWreath = (sm: number, ox: number, oy: number, rows: number) => {
       for (let k = 0; k < 11; k++) {
-        const drift = reduced ? 0 : Math.sin(MT * 0.05 + k * 1.3) * 3;
-        const cx = ox + 2 + k * 12 + drift;
-        const cy = oy + 118 + (k % 3) * 3 - rows;
-        const rx = 11 + (k % 3) * 3;
-        const ry = 5 + (k % 2);
+        const drift = reduced ? 0 : Math.sin(MT * 0.05 + k * 1.3) * 3 * RES;
+        const cx = ox + 2 * RES + k * 12 * RES + drift;
+        const cy = oy + 118 * RES + (k % 3) * 3 * RES - rows;
+        const rx = (11 + (k % 3) * 3) * RES;
+        const ry = (5 + (k % 2)) * RES;
 
         for (let j = -ry; j <= ry; j++) {
           for (let i = -rx; i <= rx; i++) {
@@ -3276,21 +3329,44 @@ export default function PixelGrowthTree({
 
       const c = castleSprite(castleKind);
       const ox = CASTLE_X;
-      const oy = 8;
+      const oy = 8 * RES;
       const g = castleGrowth(sm, castleKind === "rose" ? 0.14 : 0.1, castleKind === "rose" ? 0.46 : 0.3);
       const t = reduced ? 0 : MT;
 
-      /* a pale mist behind it so it stands apart from the foliage */
-      for (let j = -6; j <= 126; j++) {
-        for (let i = -20; i <= 148; i++) {
-          const d = Math.hypot((i - 64) / 82, (j - 62) / 72);
+      /* A pale mist behind it so it stands apart from the foliage.
+         Coordinates are doubled with the art raster, so the castle
+         keeps the old stage's scale. */
+      for (let j = -6 * RES; j <= 126 * RES; j++) {
+        for (let i = -20 * RES; i <= 148 * RES; i++) {
+          const d = Math.hypot(
+            (i - 64 * RES) / (82 * RES),
+            (j - 62 * RES) / (72 * RES),
+          );
 
           if (d > 1) continue;
           paint(ox + i, oy + j, [226, 218, 246], 0.34 * sm * (1 - d) ** 0.6);
         }
       }
-      if (castleKind === "rose") cloudWreath(sm, ox, oy, -8);
-      paintCastleSprite(c, castlePainter, ox, oy, sm, g, t);
+      if (castleKind === "rose") cloudWreath(sm, ox, oy, -8 * RES);
+
+      /* The sprite is authored at 128x128; expand each source pixel
+         to a RES x RES block so the higher-resolution stage does not
+         shrink the castle. */
+      const scaledPainter: CastlePainter = {
+        paint: (x, y, color, alpha) => {
+          const bx = ox + (x - ox) * RES;
+          const by = oy + (y - oy) * RES;
+
+          for (let dy = 0; dy < RES; dy++) {
+            for (let dx = 0; dx < RES; dx++) {
+              paint(bx + dx, by + dy, color, alpha);
+            }
+          }
+        },
+        leafPixels: castlePainter.leafPixels,
+      };
+
+      paintCastleSprite(c, scaledPainter, ox, oy, sm, g, t);
       if (castleKind === "bean") cloudWreath(sm, ox, oy, 0);
 
       /* the door answers a poke: z's from the sleeper's, gold sparks for the giant's */
@@ -3298,15 +3374,21 @@ export default function PixelGrowthTree({
       const poked = sinceKey(key, CLOCK);
       const flare = poked < 2.5;
 
-      hitsRef.current.push({ key, x: ox + c.door.x, y: oy + c.door.y, w: c.door.w, h: c.door.h });
+      hitsRef.current.push({
+        key,
+        x: ox + c.door.x * RES,
+        y: oy + c.door.y * RES,
+        w: c.door.w * RES,
+        h: c.door.h * RES,
+      });
       if (reduced) return;
       if (castleKind === "rose") {
         const n = flare ? 4 : 2;
 
         for (let k = 0; k < n; k++) {
           const ph = (MT * (flare ? 0.55 : 0.26) + k / n) % 1;
-          const zx = Math.round(ox + 74 + ph * 12 + Math.sin(ph * 6 + k) * 2);
-          const zy = Math.round(oy + 84 - ph * 22);
+          const zx = Math.round(ox + (74 + ph * 12 + Math.sin(ph * 6 + k) * 2) * RES);
+          const zy = Math.round(oy + 84 * RES - ph * 22 * RES);
           const za = (1 - ph) * Math.min(1, ph * 5) * sm;
 
           for (let i = 0; i < 3; i++) {
@@ -3320,7 +3402,7 @@ export default function PixelGrowthTree({
           const ph = (poked * 0.7 + k * 0.071) % 1;
           const a = k * 2.4;
 
-          blendPut(Math.round(ox + 64 + Math.cos(a) * 20 * ph), Math.round(oy + 96 - 24 * ph + Math.sin(a) * 6), [255, 224, 120], (1 - ph) * sm);
+          blendPut(Math.round(ox + (64 + Math.cos(a) * 20 * ph) * RES), Math.round(oy + (96 - 24 * ph + Math.sin(a) * 6) * RES), [255, 224, 120], (1 - ph) * sm);
         }
       }
     };
@@ -3967,10 +4049,14 @@ export default function PixelGrowthTree({
           const lx = AX + (spot.x + bendWorld(spot.y / S, sg) * S - XF * S) * sg * kx;
           const ly = AY + (spot.y - YF * S) * sg;
           const lr = spot.r * (0.55 + 0.45 * sg);
-          const bx = Math.round(lx + (i - 1) * 3 + air * (i % 2 ? 26 : -26));
-          const by = Math.round(ly - lr * 0.7 - 1 - air * 22);
+          const bx = Math.round(
+            lx + (i - 1) * 3 * RES + air * (i % 2 ? 26 : -26) * RES,
+          );
+          const by = Math.round(
+            ly - lr * 0.7 - 1 * RES - air * 22 * RES,
+          );
 
-          if (bx < 3 || bx > W - 8 || by < 3 || by > H - 4) continue;
+          if (bx < 3 * RES || bx > W - 8 * RES || by < 3 * RES || by > H - 4 * RES) continue;
 
           const wing = reduced || air > 0.02
             ? air > 0.02
@@ -3978,15 +4064,25 @@ export default function PixelGrowthTree({
               : 0
             : Math.floor(tm * 2.2 + i * 1.7) % 2;
 
-          fput(bx - 1, by - 1, body);
-          fput(bx, by - 1, body);
-          fput(bx + 1, by - 1, body);
-          if (wing) fput(bx + 1, by - 2, body);
-          if (air > 0.02 && wing) fput(bx - 1, by - 2, body);
-          fput(bx + 3, by - 1, head);
-          fput(bx + 4, by - 1, beak);
-          fput(bx, by, body);
-          if (air <= 0.02) blendPut(bx, by + 1, [20, 18, 14], 0.3 * bf);
+          const bput = (x: number, y: number, color: number[]) => {
+            for (let dy = 0; dy < RES; dy++) {
+              for (let dx = 0; dx < RES; dx++) {
+                fput(x + dx, y + dy, color);
+              }
+            }
+          };
+
+          bput(bx - 1, by - 1, body);
+          bput(bx, by - 1, body);
+          bput(bx + 1, by - 1, body);
+          if (wing) bput(bx + 1, by - 2, body);
+          if (air > 0.02 && wing) bput(bx - 1, by - 2, body);
+          bput(bx + 3, by - 1, head);
+          bput(bx + 4, by - 1, beak);
+          bput(bx, by, body);
+          if (air <= 0.02) {
+            blendPut(bx, by + 1, [20, 18, 14], 0.3 * bf);
+          }
         }
       }
 
@@ -4023,6 +4119,29 @@ export default function PixelGrowthTree({
           });
         }
 
+        /* Charms are authored as one-pixel sprites. Expand each pixel
+           to the doubled raster so they keep their old physical size
+           instead of shrinking into single device pixels. */
+        const charmPut = (x: number, y: number, c: number[]) => {
+          for (let sy = 0; sy < RES; sy++) {
+            for (let sx = 0; sx < RES; sx++) {
+              put(x + sx, y + sy, c);
+            }
+          }
+        };
+        const charmBlend = (
+          x: number,
+          y: number,
+          c: number[],
+          a: number,
+        ) => {
+          for (let sy = 0; sy < RES; sy++) {
+            for (let sx = 0; sx < RES; sx++) {
+              blendPut(x + sx, y + sy, c, a);
+            }
+          }
+        };
+
         const charmEnv: CharmEnv = {
           W,
           H,
@@ -4031,8 +4150,8 @@ export default function PixelGrowthTree({
           memo: memoRef.current,
           tick: MT,
           reduced,
-          put,
-          blend: blendPut,
+          put: charmPut,
+          blend: charmBlend,
           proj: (wx, wy) => [AX + (wx - XF) * pxu * kx, AY + (wy - YF) * pxu],
           scale: pxu,
           trunk: (wy) => {
@@ -4069,7 +4188,13 @@ export default function PixelGrowthTree({
           asc: smoothstep(0.04, 0.5, vx),
           since: (key) => sinceKey(key, tm),
           hit: (key, x, y, w, h) => {
-            hitsRef.current.push({ key, x, y, w, h });
+            hitsRef.current.push({
+              key,
+              x,
+              y,
+              w: w * RES,
+              h: h * RES,
+            });
           },
           hover: hoverRef.current,
           anchors,
@@ -4127,19 +4252,30 @@ export default function PixelGrowthTree({
     }
 
     let raf = 0;
+    const frameMs = 1000 / TREE_MAX_FPS;
     let last = performance.now();
     let broken = false;
     const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+
+      /* A couple of ms of slack: rAF timestamps jitter around the cap. */
+      if (now - last < frameMs - 2) return;
+
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
 
       const target = clamp(growthRef.current, 0, 1);
       if (!reduced) {
         const gap = target - dispRef.current;
-        const step = FOLLOW_RATE * dt;
 
-        dispRef.current =
-          Math.abs(gap) <= step ? target : dispRef.current + Math.sign(gap) * step;
+        dispRef.current +=
+          gap * (1 - Math.exp(-FOLLOW_RATE * dt));
+
+        /* Stop paying for denormal differences once the eye cannot
+           see them; the next input restarts the approach. */
+        if (Math.abs(target - dispRef.current) < 1e-4) {
+          dispRef.current = target;
+        }
       } else {
         dispRef.current = target;
       }
@@ -4157,7 +4293,6 @@ export default function PixelGrowthTree({
           }, 250);
         }
       }
-      raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
@@ -4171,8 +4306,8 @@ export default function PixelGrowthTree({
       <div
         className="relative"
         style={{
-          height: `${H * pxScale}px`,
-          width: `${W * pxScale}px`,
+          height: `${(H / RES) * pxScale}px`,
+          width: `${(W / RES) * pxScale}px`,
         }}
       >
       <canvas
@@ -4182,7 +4317,7 @@ export default function PixelGrowthTree({
         role="img"
         aria-label="Pixel art tree growing"
         className="block h-full w-full touch-none cursor-pointer"
-        style={{ imageRendering: "pixelated" }}
+        style={{ imageRendering: smooth ? "auto" : "pixelated" }}
         onClick={(event) => {
           const key = creatureAt(event.clientX, event.clientY);
 
@@ -4236,7 +4371,7 @@ export function PixelSprite({
   return (
     <div
       className={`pointer-events-none shrink-0 select-none overflow-hidden rounded-sm border-[2px] border-gray-900 bg-transparent ${className}`}
-      style={{ width: W * scale, height: H * scale }}
+      style={{ width: (W / RES) * scale, height: (H / RES) * scale }}
       aria-hidden="true"
     >
       <PixelGrowthTree
@@ -4244,6 +4379,7 @@ export function PixelSprite({
         growth={youngGrowth}
         cssScale={scale}
         static
+        smooth
       />
     </div>
   );

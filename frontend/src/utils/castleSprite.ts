@@ -1,19 +1,19 @@
 /**
  * The castles at the top of the Garden's climbs, built as 128 x 128 pixel
- * sprites in the manner of the "Briar Rose Castle" study: a keep of grey
+ * sprites in the manner of the "Briar Rose Castle" study: a keep of gray
  * brick laid in three-pixel courses with staggered six-pixel bricks, two
  * round towers with scalloped cone roofs and gold finials, arrow slits, a
  * rose window over an arched wooden door, and a thorned vine that climbs
  * the towers until the castle is overgrown.
  *
  * Two variants share the craft:
- *   rose  the sleeper's castle: warm grey stone, pink roofs, pink briars
+ *   rose  the sleeper's castle: warm gray stone, pink roofs, pink briars
  *         with cream thorns and roses, a door ajar on a bed
  *   bean  the giant's castle: cooler, paler stone and pale slate roofs, a
  *         huge door, a golden harp in the round window, green beanstalk
  *         tendrils with heart leaves in place of thorns, gold accents
  *
- * The stone is painted once into a colour buffer with a material mask; the
+ * The stone is painted once into a color buffer with a material mask; the
  * vines are lists of points that each carry the growth at which they
  * appear, so one number (0..1) says how far the castle is overgrown. Pure
  * and DOM-free, so it runs under `node --test`.

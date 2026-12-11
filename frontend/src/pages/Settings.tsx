@@ -21,6 +21,7 @@ import "./settings.css";
 import { getRecommendationIndexStatus } from "../api";
 import { useSiteMode } from "../state/siteMode";
 import { useLayoutPrefs } from "../state/layoutPrefs";
+import { useSkin } from "../state/skin";
 import {
   CITATION_STYLES,
   readSettings,
@@ -184,14 +185,15 @@ export default function Settings() {
     navigate("/");
   }
   const { prefs, setNavLabels } = useLayoutPrefs();
+  const { skin, setSkin } = useSkin();
 
   const [settings, setSettings] = useState(readSettings);
   const [scope, setScope] = useState<"local" | "web">(readScope);
   const [petVisible, setPetVisible] = useState(() => {
     try {
-      return window.localStorage.getItem("paperrec_pet_visible") !== "0";
+      return window.localStorage.getItem("paperrec_pet_visible") === "1";
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -463,6 +465,27 @@ export default function Settings() {
                     <span className="font-bold">Show menu labels in the top bar</span>
                   </label>
                 </SetRow>
+
+                <SetRow
+                  title="Classic skin"
+                  note="Brings back the pixel font, scanlines, garden backdrop, and boot splash. The reference-manager layout stays the same; this only changes the paint and the extras. The pixel pet is a separate setting below."
+                  lamp={skin === "classic" ? "changed" : "off"}
+                  value={skin === "classic" ? "Classic" : "Modern"}
+                  atDefault={skin === "modern"}
+                  onReset={() => setSkin("modern")}
+                >
+                  <label className="flex items-center gap-2 text-sm text-ink">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4"
+                      checked={skin === "classic"}
+                      onChange={(event) =>
+                        setSkin(event.target.checked ? "classic" : "modern")
+                      }
+                    />
+                    <span className="font-bold">Use the classic arcade skin</span>
+                  </label>
+                </SetRow>
               </SetPanel>
 
               <SetPanel
@@ -582,12 +605,12 @@ export default function Settings() {
               <SetPanel id="pet" title="Pixel pet">
                 <SetRow
                   title="Pixel pet companion"
-                  note="The pet sits in the corner, shows tips, and removes papers that you drag onto it. Turn it off for a distraction-free view."
+                  note="The pet sits in the corner, shows tips, and removes papers that you drag onto it. It is off by default for a distraction-free reference view; turn it on when you want it."
                   lamp={petVisible ? "on" : "off"}
                   value={petVisible ? "On" : "Off"}
-                  atDefault={petVisible}
+                  atDefault={!petVisible}
                   onReset={() => {
-                    if (!petVisible) togglePet();
+                    if (petVisible) togglePet();
                   }}
                 >
                   <label className="flex items-center gap-2 text-sm text-ink">

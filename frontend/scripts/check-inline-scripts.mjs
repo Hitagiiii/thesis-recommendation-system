@@ -48,7 +48,7 @@ let ran = 0;
  * Run one pre-paint scenario against a stub DOM and return the list of
  * problems found (empty when the script behaved).
  */
-function smoke(code, accent, booted) {
+function smoke(code, accent, booted, skin = "classic") {
   const problems = [];
   const properties = {};
   const html = {
@@ -57,7 +57,7 @@ function smoke(code, accent, booted) {
         properties[name] = value;
       },
     },
-    dataset: {},
+    dataset: { ui: skin },
   };
   const storage = (items) => ({ getItem: (key) => items[key] ?? null });
   const window = {
@@ -87,7 +87,8 @@ function smoke(code, accent, booted) {
     problems.push(`swallowed an exception: ${window.__swallowed}`);
   }
 
-  const expectedBackground = booted ? /^rgb\(/ : /^#030712$/;
+  const expectedBackground =
+    booted || skin === "modern" ? /^rgb\(/ : /^#030712$/;
   if (!expectedBackground.test(html.style.background ?? "")) {
     problems.push(
       `pre-paint background not applied (got ${JSON.stringify(html.style.background)})`,
@@ -130,15 +131,18 @@ for (const [, attrs, code] of blocks) {
       { accent, booted: false },
       { accent, booted: true },
     ]),
-  ];
+  ].flatMap((scenario) => [
+    { ...scenario, skin: "modern" },
+    { ...scenario, skin: "classic" },
+  ]);
 
-  for (const { accent, booted } of scenarios) {
+  for (const { accent, booted, skin } of scenarios) {
     ran += 1;
-    const problems = smoke(code, accent, booted);
+    const problems = smoke(code, accent, booted, skin);
     if (problems.length > 0) {
       failed += 1;
       console.error(
-        `${target}: pre-paint script, accent=${accent ?? "(none)"} booted=${booted}:`,
+        `${target}: pre-paint script, accent=${accent ?? "(none)"} booted=${booted} skin=${skin}:`,
       );
       problems.forEach((problem) => console.error(`  - ${problem}`));
     }

@@ -1,8 +1,8 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
+import { Check } from "lucide-react";
 
 import { Button } from "../../components/ui";
-import { Check } from "../../components/retro/PixelIcons";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -33,51 +33,50 @@ export default function ForgotPassword() {
   }
 
   return (
-    <div className="rounded border-[3px] border-gray-900 bg-white p-6">
+    <div className="rounded-xl border border-[rgb(var(--gray-200))] bg-surface p-6 shadow-sm sm:p-8">
       {submitted ? (
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded border-[3px] border-gray-900 bg-accent text-lg font-bold text-onAccent">
-            <Check className="h-6 w-6" />
+          <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[rgb(232_245_238)] text-[rgb(23_122_94)]">
+            <Check className="h-6 w-6" aria-hidden="true" />
           </div>
 
-          <h1 className="font-pixelify text-xl font-bold leading-snug text-ink">
+          <h1 className="text-xl font-bold leading-snug text-ink">
             Check your email
           </h1>
 
-          <p className="mt-2 text-sm leading-5 text-muted">
+          <p className="mt-2 text-sm leading-6 text-muted">
             If an account exists for that email address, you will receive
             instructions to reset your password.
           </p>
 
           <Link
             to="/"
-            className="mt-5 inline-flex rounded border-[3px] border-gray-900 bg-white px-4 py-2 text-sm font-bold text-ink hover:bg-accent hover:text-onAccent"
+            className="mt-5 inline-flex min-h-9 items-center rounded-md border border-[rgb(var(--gray-300))] bg-surface px-4 text-sm font-semibold text-ink hover:bg-[rgb(var(--gray-50))]"
           >
             Back to sign in
           </Link>
         </div>
       ) : (
         <>
-          <div className="mb-5">
-            <h1 className="font-pixelify text-2xl font-bold leading-none text-ink">
-              Forgot your password?
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-ink">
+              Reset your password
             </h1>
 
-            <p className="mt-2 text-sm leading-5 text-muted">
-              Enter your email address and we will send you instructions to
-              reset your password.
+            <p className="mt-1.5 text-sm leading-6 text-muted">
+              Enter your email address and we will send you a reset link.
             </p>
           </div>
 
           {error && (
-            <div role="alert" className="status-error mb-4">
+            <div role="alert" className="status-error mb-5">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <div>
-              <label htmlFor="forgot-email" className="field-label mb-1.5">
+              <label htmlFor="forgot-email" className="mb-1.5 block text-sm font-semibold text-ink">
                 Email address
               </label>
 
@@ -88,18 +87,21 @@ export default function ForgotPassword() {
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
                 autoComplete="email"
-                className="w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2.5 text-sm font-medium text-ink placeholder:text-muted"
+                className="ui-input h-10"
               />
             </div>
 
             <Button type="submit" variant="primary" fullWidth disabled={loading}>
-              {loading ? "Sending..." : "Send reset instructions"}
+              {loading ? "Sending…" : "Send reset instructions"}
             </Button>
           </form>
 
           <p className="mt-5 text-center text-sm text-muted">
             Remember your password?{" "}
-            <Link to="/" className="font-bold text-ink underline hover:decoration-2">
+            <Link
+              to="/"
+              className="font-semibold text-accent underline-offset-2 hover:underline"
+            >
               Sign in
             </Link>
           </p>

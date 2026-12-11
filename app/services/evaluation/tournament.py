@@ -186,7 +186,7 @@ def assemble_result(
     """The verdict and summaries for a set of per-query scores.
 
     Pure function of ``scores`` and the settings, so a stored run can be
-    re-analysed identically. Raises ``ValueError`` below two queries.
+    re-analyzed identically. Raises ``ValueError`` below two queries.
     """
 
     names = list(names)
@@ -476,7 +476,7 @@ def export_tournament(
     fmt: str,
 ) -> tuple[str, str, str]:
     """
-    Serialise one stored tournament (the ``/tournament/{id}`` payload).
+    Serialize one stored tournament (the ``/tournament/{id}`` payload).
 
     Returns ``(filename, media_type, text)``.
 

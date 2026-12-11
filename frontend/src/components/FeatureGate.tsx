@@ -38,13 +38,13 @@ export default function FeatureGate({
     <div
       data-feature-gate={feature}
       data-feature-state={state}
-      className="mx-auto mt-10 w-full max-w-xl rounded border-[3px] border-gray-900 bg-white p-8 text-center"
+      className="mx-auto mt-10 w-full max-w-xl rounded-xl border border-[rgb(var(--gray-200))] bg-surface p-8 text-center shadow-sm"
     >
-      <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded border-[3px] border-gray-900 bg-canvas shadow-[3px_3px_0_rgba(0,0,0,0.2)]">
-        <Lock className="h-7 w-7 text-ink" />
+      <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[rgb(var(--gray-100))]">
+        <Lock className="h-6 w-6 text-muted" aria-hidden="true" />
       </span>
 
-      <h1 className="font-pixelify text-xl font-bold leading-snug text-ink">
+      <h1 className="text-xl font-semibold leading-snug text-ink">
         {label} lives in Researcher mode
       </h1>
 

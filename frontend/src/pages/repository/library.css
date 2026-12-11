@@ -1,5 +1,5 @@
 /* My Library: "bookshelf and desk". Flat shelves, soft covers, roomy.
-   Colours come only from theme tokens. */
+   Colors come only from theme tokens. */
 .lib-page { --lib-gap: 1.75rem; }
 
 .lib-panel {
@@ -164,3 +164,48 @@
 }
 .lib-folder-hint { margin-top: 0.6rem; font-size: 0.75rem; line-height: 1.4; color: rgb(var(--muted)); }
 .lib-folder-sub { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; font-size: 0.78rem; color: rgb(var(--ink)); cursor: pointer; }
+
+/* ============================================================
+   MODERN WORKSPACE
+   The reference-manager skin keeps the bookshelf idea but straightens
+   it: flat cards, hairlines, no rotated covers, compact folder rail.
+   ============================================================ */
+[data-ui="modern"] .lib-desk {
+  border-radius: 10px;
+  border-color: rgb(var(--gray-200));
+  background: rgb(var(--surface));
+  padding: 1rem 1.1rem 0;
+}
+[data-ui="modern"] .lib-desk-edge { display: none; }
+[data-ui="modern"] .lib-desk-item,
+[data-ui="modern"] .lib-desk-item:nth-child(odd),
+[data-ui="modern"] .lib-desk-item:nth-child(even) {
+  transform: none;
+  border-left-width: 3px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+}
+[data-ui="modern"] .lib-desk-item:hover { transform: translateY(-2px); }
+[data-ui="modern"] .lib-shelf-plank { display: none; }
+[data-ui="modern"] .lib-cover {
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(16 27 38 / 0.04);
+  padding: 0.9rem 0.9rem 0.9rem 1.15rem;
+}
+[data-ui="modern"] .lib-cover::before { width: 4px; border-radius: 6px 0 0 6px; }
+[data-ui="modern"] .lib-cover:hover { transform: translateY(-2px); }
+[data-ui="modern"] .lib-cover[data-selected="true"] {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 1px;
+  background: rgb(var(--accent-soft));
+}
+[data-ui="modern"] .lib-row { border-left-width: 3px; border-radius: 6px; box-shadow: 0 1px 2px rgb(16 27 38 / 0.04); }
+[data-ui="modern"] .lib-folders { border: 1px solid rgb(var(--gray-200)); border-radius: 8px; box-shadow: 0 1px 2px rgb(16 27 38 / 0.04); }
+[data-ui="modern"] .lib-folder-icon-btn { border: 1px solid rgb(var(--gray-300)); border-radius: 5px; }
+[data-ui="modern"] .lib-folder-icon-btn:hover { background: rgb(var(--gray-100)); color: rgb(var(--ink)); }
+[data-ui="modern"] .lib-folder-row { border: 1px solid transparent; border-radius: 5px; font-size: 13px; min-height: 34px; }
+[data-ui="modern"] .lib-folder-row:hover { background: rgb(var(--gray-100)); }
+[data-ui="modern"] .lib-folder-row[data-active="true"] { background: rgb(var(--accent-soft)); color: rgb(var(--accent)); }
+[data-ui="modern"] .lib-folder-row[data-drop="true"] { border-color: rgb(var(--accent)); border-style: dashed; background: rgb(var(--accent-soft)); }
+[data-ui="modern"] .lib-folder-name { font-weight: 600; }
+[data-ui="modern"] .lib-folder-msg { border: 1px solid rgb(var(--gray-300)); border-radius: 5px; background: rgb(var(--accent-soft)); }

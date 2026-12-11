@@ -27,7 +27,7 @@ export function ArenaPage() {
           <WikiTable
             headers={["Tab", "What it reports"]}
             rows={[
-              [<Chip key="1">01 Winner</Chip>, "The pipeline that captured the largest share of independence-weighted consensus, with that share. A rival's agreement counts only as much as the rival is built from different signals, so no pipeline wins by confirmation from its own hybrids."],
+              [<Chip key="1">01 Winner</Chip>, "The pipeline that captured the largest share of independence-weighted consensus, with that share. A rival's agreement counts only as much as the rival is built from different signals, so a pipeline's own hybrids cannot confirm it at full weight."],
               [<Chip key="2">02 Consensus</Chip>, "Papers ordered by how many of the six pipelines ranked them, then by average rank, each with its vote count and best rank."],
               [<Chip key="3">03 Pairwise</Chip>, "For every pair of pipelines, the overlap at K (papers both ranked) and the mean rank gap (lower means more agreement)."],
               [<Chip key="4">04 Battle grid</Chip>, "Every paper's rank under every pipeline; an empty cell means the paper missed that pipeline's top K."],
@@ -57,7 +57,7 @@ export function ArenaPage() {
             The <Chip>Web</Chip> field runs the same six pipelines over live OpenAlex, Crossref and arXiv
             hits, vectorized on the fly with the stored TF-IDF vectorizer and the S-BERT model. It has
             source, peer-review and open-access toggles, and its results are exploratory: a web battle is
-            never recorded in the tally. The maths behind the numbers is in the Stats for Nerds
+            never recorded in the tally. The math behind the numbers is in the Stats for Nerds
             drawer that every page shares (it goes away with the NERD switch); the Arena has no tab of its own for it.
           </P>
         </WikiSub>

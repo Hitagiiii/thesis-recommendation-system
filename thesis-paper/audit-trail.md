@@ -888,3 +888,88 @@ PixelGrowthTree, newly added elements now fade in/out: leaves and
 pollen fade in over a short growth window after birth, clouds fade
 in at Mature and at the frame edges, birds fade in at Mature and
 around their perch hops. npm run check + build pass.
+
+## Proof check: Appendix B (2026-12-07)
+
+Appendix B was checked line by line against the implementing modules.
+B.1–B.7, B.9, B.10, B.11, B.12, B.14 and B.15 agree with the code:
+text preparation, smoothed IDF and L2 vectors, the 384-dimensional S-BERT
+cosine, the four fixed 0.25 metadata signals (with the year term zero for
+free-text queries), the degenerate min-max convention, the six weights and
+the normalized custom dial, the descending/year/title ranking rule, the FTS5
+BM25 weights and prefix sanitizer, the on-disk vector matrices, the MMR
+selection rule and its pool(pool − 1)/2 pair count, the coarse-to-fine
+learned-weight grid, and the P/R/MRR/MAP/NDCG conventions. B.8 and B.13 each
+needed a correction, recorded below.
+
+Three mismatches were found and fixed:
+
+1. The metadata term was computed per ranked position: for a pair (a, b)
+   the field vectorizers were fitted on a plus *every later* paper, so the
+   same pair received a different weight when the ranked list was reordered
+   (measured on papers 4 and 7: 0.1640 against 0.1652). B.8 defines
+   meta(a, b) as a function of the pair, and the graph is undirected.
+   `build_connected_graph` now fits the B.4 field vectorizers on the pair
+   alone, so meta(a, b) = meta(b, a) and the edge weights are independent of
+   the result order.
+2. B.8 states that every term is in [0, 1]. A raw S-BERT cosine can be
+   negative (measured among valid papers: −0.1158), so the S-BERT term could
+   lower an edge below its other signals even though the final weight was
+   clamped. `_pair_weight` now clips each cosine to [0, 1] before weighting,
+   matching the specification and MMR's treatment of negative similarity.
+3. B.13 defines R(d) and C(d) as key sets, one key per cached work, and
+   coupling as |R(a) ∩ R(b)| / max(1, min(|R(a)|, |R(b)|)). The
+   implementation stored *both* the OpenAlex id and local:<id> for a matched
+   work, so a shared matched work contributed two shared keys while unmatched
+   works contributed one. With one shared matched work and one unmatched work
+   on each side the old code returned 2/3 instead of the shared-work ratio
+   1/2 = 0.5; two local papers citing the same work under different OpenAlex
+   ids returned 0.5 instead of 1.0. `citation_maps` now emits exactly one
+   canonical key per work
+   (local:<id> where matched, directly or through another row for the same
+   external id; otherwise the OpenAlex id), and a new test pins the mixed
+   matched/unmatched case.
+
+The *Correctness* paragraph now records that the implementation's 10⁻⁹
+relaxation tolerance makes the settled distance final to that tolerance, and
+the *Verification* paragraph now says the Bellman–Ford paths agree to the
+four-decimal output precision (within 10⁻⁴), which is what the test asserts.
+The Engine page's complexity row and graph formula were updated to the
+per-pair metadata computation and the cosine clipping. Chapter III's graph
+paragraph was aligned with the same two facts. No other graph step was
+changed: the detour condition w₁ + w₂ > 1 + w_d, the bound d(v) ≤ 1, the
+Dijkstra invariant, the tie and edge-order rules, and the worked example
+all check out and remain pinned by `test/test_shortest_paths.py`.
+
+Three smaller specification corrections were made in the same pass.
+B.8's node count is now |V| ≤ k + 1, not |V| = k + 1, because a pipeline can
+return fewer than top_k positive-score papers. The Dijkstra complexity now
+includes the O(V²) predecessor-chain reconstruction alongside the
+O((V + E) log V) heap work. B.10 now says the rebuild stores the raw rows
+and `VectorIndex` normalizes them on load; the query-ready matrix still has
+unit rows, but the on-disk array is not promised to be normalized.
+
+One claim outside Appendix B was overstated. Chapters I–III, the
+`_independence_weight` docstring and three interface strings said that a
+pipeline "can never be confirmed" by, or "cannot win" through, its own
+hybrids. The metric down-weights such votes by 1 − Jaccard; it does not
+discard them. A rank-map counterexample on the six fixed pipelines makes
+`tfidf` the decisive leader (share 0.2955, margin 0.0246) with only
+`tfidf_sbert`, `tfidf_metadata` and `tfidf_sbert_metadata` among the
+pipelines that share its papers, so "cannot win" is false as a universal
+claim even at a decisive margin. The wording is now "cannot confirm it at
+full weight" in Chapters I–III, the service docstring, the Arena result
+note, the wiki and the tips. The metric itself was not changed; only the
+claim about what it guarantees was made exact.
+
+Verification: `python -m unittest test.test_connected_graph
+test.test_shortest_paths test.test_citations test.test_result_components
+test.test_compare_mmr test.test_mmr test.test_vector_index
+test.test_web_recommendation test.test_recipe_sweep test.test_tournament
+test.test_tournament_stats test.test_battle_series` ran 210 tests, OK,
+including the new `test/test_connected_graph.py` (6 tests) for pair
+symmetry, result-order independence, the negative-cosine clamp, the origin
+star and the path bound, and the new B.13 mixed matched/unmatched test;
+`cd frontend && npm run check` passed. (An
+unrelated, in-progress MSC2020 classifier change made the full suite red
+during this check; that work is outside this proof check.)

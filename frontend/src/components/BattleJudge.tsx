@@ -8,7 +8,7 @@
  *     references (and the papers citing it);
  *   - text battles are judged by the person: the union of every list is
  *     shown shuffled, with no pipeline names, and they tick what is
- *     relevant. Names are revealed only after the judgement is saved.
+ *     relevant. Names are revealed only after the judgment is saved.
  *
  * One battle is one sample, so a leader here is a data point. The board at
  * the bottom pools judged battles and only states a verdict once there are
@@ -28,7 +28,7 @@ import {
 interface Props {
   battle: CompareResponse;
   name: (id: string) => string;
-  /** Called after a judgement is saved, so the page can refresh its tallies. */
+  /** Called after a judgment is saved, so the page can refresh its tallies. */
   onJudged?: () => void;
 }
 
@@ -228,7 +228,7 @@ export default function BattleJudge({ battle, name, onJudged }: Props) {
       );
       onJudged?.();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not save the judgement.");
+      setError(cause instanceof Error ? cause.message : "Could not save the judgment.");
     } finally {
       setBusy(false);
     }
@@ -302,7 +302,7 @@ export default function BattleJudge({ battle, name, onJudged }: Props) {
                 disabled={busy}
                 onClick={() => void submit()}
               >
-                {busy ? "Saving…" : `Save judgement (${ticked.size} relevant)`}
+                {busy ? "Saving…" : `Save judgment (${ticked.size} relevant)`}
               </button>
               {ticked.size === 0 && (
                 <span className="text-xs text-muted">Saving with none ticked records “nothing relevant”.</span>
@@ -323,7 +323,7 @@ export default function BattleJudge({ battle, name, onJudged }: Props) {
         <Board board={board} name={name} />
       ) : (
         <p className="text-xs leading-5 text-muted">
-          This battle was not recorded, so its judgement is shown here but not added to the judged board.
+          This battle was not recorded, so its judgment is shown here but not added to the judged board.
         </p>
       )}
     </div>

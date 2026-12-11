@@ -27,7 +27,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Oct 10",
     title: "Folders for My Library, and a right-click menu that stays on screen",
     tag: "NEW",
-    body: "Organise saved papers into your own nested folders, like Zotero or Mendeley: create, rename, move and delete folders, drag papers onto them, or right-click a paper to file it. A paper can sit in several folders. Right-click menus now always open fully inside the window, flipping away from the edges.",
+    body: "Organize saved papers into your own nested folders: create, rename, move and delete folders, drag papers onto them, or right-click a paper to file it. A paper can sit in several folders. Right-click menus now always open fully inside the window, flipping away from the edges.",
     details: [
       "Backend: tables library_folders and library_folder_papers; rules in app/services/library_folders.py (six levels deep, sibling names unique ignoring case, no folder inside itself, only saved papers can be filed, removing a paper from the library clears its placements); routes under /api/library/folders, registered before the /api/library/{paper_id} routes.",
       "UI: components/LibraryFolderTree.tsx (sidebar, drag and drop, inline rename, delete confirmation) and state/libraryFolders.ts; tree and move rules in utils/folderTree.ts.",
@@ -65,7 +65,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     tag: "NEW",
     body: "A new Blend in web results option in the Recommend scope also fetches live web hits for the same query and ranks them with the corpus in one list. Web rows carry a WEB tag and an Import button. It is off by default.",
     details: [
-      "src/utils/blendRecommendations.ts: pure merge helper. Each list is rescaled by its own best score (both lists min-max normalise their signals inside their own candidate set, so raw scores are not directly comparable), then sorted together; ties go to the local paper. Web hits matching a local paper by DOI, or by normalised title plus year, are dropped (local wins). The result is cut to Top K.",
+      "src/utils/blendRecommendations.ts: pure merge helper. Each list is rescaled by its own best score (both lists min-max normalize their signals inside their own candidate set, so raw scores are not directly comparable), then sorted together; ties go to the local paper. Web hits matching a local paper by DOI, or by normalized title plus year, are dropped (local wins). The result is cut to Top K.",
       "src/pages/repository/Repository.tsx: the web half runs in parallel through getWebRecommendations with the same pipeline and weights; a seed run builds its query from the seed's title and first keywords. If the web half fails the local list still shows, with a Web results unavailable notice.",
       "The choice is remembered per browser (paperrec_repo_blend_web). scripts/blendRecommendations.test.mjs covers the merge.",
     ],
@@ -99,7 +99,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Oct 8",
     title: "Garden: a Beanstalk and a Rose Supervine, and creatures that follow the tree",
     tag: "NEW",
-    body: "Two new trees to plant: Jack's Beanstalk, a slim swaying stalk that climbs into the clouds to the giant's castle, and the Rose Supervine, a thorny rose shrub grown into a vine, with the sleeper's castle behind its summit: grey brick, a rose window, an arched door ajar on her bed, and briars that climb the towers. The squirrel and the other trunk creatures now follow the tree as it grows and shrinks, and the squirrel faces the tree.",
+    body: "Two new trees to plant: Jack's Beanstalk, a slim swaying stalk that climbs into the clouds to the giant's castle, and the Rose Supervine, a thorny rose shrub grown into a vine, with the sleeper's castle behind its summit: gray brick, a rose window, an arched door ajar on her bed, and briars that climb the towers. The squirrel and the other trunk creatures now follow the tree as it grows and shrinks, and the squirrel faces the tree.",
     details: [
       "Species: beanstalk (80 tokens) and rosevine (100 tokens) join the five older trees in data/knowledge.ts (stage ferts, dossier, idle lines, stage lines, charms) and in the Sun Shop, the shop's skin cards, the tree card, the variants (Golden Harvest, Moonvine, Magic Bean; Blue Rose, White Rose, Golden Rose) and the grumpy lines.",
       "Drawing: two new leaf designs in utils/leafShapes.ts (bean: a heart-shaped leaflet; rose: a scalloped bloom, with a second sprig design for the green leaves), bark styles twist (wound strands) and thorns (cream thorns pointing down), thorns on the limbs and the ascent branches, a stalk that sways a couple of pixels, banks of cloud up the beanstalk and the giant's cloud castle behind its summit (paler stone, a huge door, a golden harp in its window, tendrils and heart leaves), fireflies and winding sparks in place of sylphs on the climb, and the briar rose castle (utils/castleSprite.ts, after a 128 x 128 study) whose canes keep creeping up the towers.",
@@ -208,7 +208,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     tag: "ENHANCED",
     body: "Leaves follow each species' real shape, bark its real texture, and branches fork like a binary tree. The climb now ends in a crown with clouds, vines, sylphs and sun shafts, and every tree has painted color variants.",
     details: [
-      "Maple plates, oak furrows, birch peel and fissures, elm diamond ridges, redwood fibres; leaves are drawn once per size and stamped, so the summit still runs at 60 fps.",
+      "Maple plates, oak furrows, birch peel and fissures, elm diamond ridges, redwood fibers; leaves are drawn once per size and stamped, so the summit still runs at 60 fps.",
       "The stage bar is laid out in whole pixels; the tree loads at its real progress instead of replaying, and moving between stages takes about a second.",
     ],
   },
@@ -301,7 +301,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "Oct 7",
     title: "Stats for Nerds: traced once, checked, and tabbed",
     tag: "FIXED",
-    body: "The maths panel traces once per search, shows the Diversify (MMR) step and the displayed order, prints integer counts, and its metadata formula matches the code. It has its own tab on Search, Arena and Lab, and links to the Engine instead of reprinting pseudocode.",
+    body: "The math panel traces once per search, shows the Diversify (MMR) step and the displayed order, prints integer counts, and its metadata formula matches the code. It has its own tab on Search, Arena and Lab, and links to the Engine instead of reprinting pseudocode.",
     details: [
       "Trace requests: the panel no longer depends on an object rebuilt every render, so layout toggles stop firing extra full traces.",
       "MMR: POST /api/recommendations/trace accepts mmr_lambda and mmr_pool; the panel shows the rerank step and a step-6 formula block.",

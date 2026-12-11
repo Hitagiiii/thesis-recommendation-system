@@ -1,4 +1,4 @@
-"""Folders for the personal library (the Zotero / Mendeley way).
+"""Folders for the personal library (nested collections).
 
 Rules, all enforced here so the API and the tests share one source:
 

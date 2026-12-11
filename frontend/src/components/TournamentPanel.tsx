@@ -641,7 +641,7 @@ export default function TournamentPanel() {
         ? "Gathering"
         : result
           ? "Tournament complete"
-          : "Insert coin";
+          : "Ready to run";
 
   return (
     <div className="space-y-3">
@@ -650,6 +650,7 @@ export default function TournamentPanel() {
           ====================================================== */}
       <section
         aria-label="Tournament cabinet"
+        data-tournament-cabinet=""
         className="overflow-hidden rounded-lg border-[3px] border-gray-900 bg-gray-900 text-onInk shadow-[6px_6px_0_rgba(0,0,0,0.25)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-gray-900 bg-accent px-3 py-1.5 text-onAccent">
@@ -672,7 +673,7 @@ export default function TournamentPanel() {
           {/* THE SCREEN */}
           <div className="rounded border-[3px] border-black/60 bg-gray-950 p-3 shadow-[inset_0_0_0_2px_rgba(255,255,255,0.08),inset_0_0_36px_rgba(0,0,0,0.55)]">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-onInk">
-              Player one · set the rules
+              Run setup
             </p>
 
             <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 border-b-[3px] border-accent pb-3 sm:grid-cols-3 xl:grid-cols-6">
@@ -869,6 +870,7 @@ export default function TournamentPanel() {
 
               <button
                 type="button"
+                data-tournament-run=""
                 onClick={() => void start()}
                 disabled={
                   busy ||
@@ -886,7 +888,7 @@ export default function TournamentPanel() {
                     : ""
                 }`}
               >
-                {running ? "Running…" : runBusy ? "Starting…" : "Press start"}
+                {running ? "Running…" : runBusy ? "Starting…" : "Run tournament"}
               </button>
             </div>
 
@@ -944,14 +946,14 @@ export default function TournamentPanel() {
             </div>
           </div>
 
-          {/* HIGH SCORES */}
+          {/* WIN LEADERBOARD */}
           <aside
-            aria-label="High scores"
+            aria-label="Win leaderboard"
             className="flex flex-col rounded border-[3px] border-black/60 bg-gray-950 p-3 shadow-[inset_0_0_0_2px_rgba(255,255,255,0.08)]"
           >
             <p className="flex items-center gap-1.5 font-pixelify text-sm font-bold uppercase tracking-[0.2em] text-onInk">
               <Trophy className="h-4 w-4" aria-hidden="true" />
-              High scores
+              Win leaderboard
             </p>
             <ol className="mt-2 space-y-1.5">
               {board.rows.map((entry, index) => {
@@ -1019,12 +1021,13 @@ export default function TournamentPanel() {
           LOG
           ====================================================== */}
       <section
-        aria-label="Tournament log"
+        aria-label="Tournament history"
+        data-tournament-log=""
         className="rounded border-[3px] border-gray-900 bg-surface"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-gray-900 bg-canvas px-3 py-2">
           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
-            Tournament log · {historyTotal}{" "}
+            Tournament history · {historyTotal}{" "}
             {historyTotal === 1 ? "run" : "runs"}
           </p>
         </div>
@@ -1034,7 +1037,7 @@ export default function TournamentPanel() {
               No tournaments yet
             </p>
             <p className="mt-1 text-xs text-ink/70">
-              Press start above. Every tournament is logged here with its
+              Run one above. Every tournament is logged here with its
               verdict and every per-query score.
             </p>
           </div>
@@ -1104,7 +1107,7 @@ export default function TournamentPanel() {
             </li>
             <li>Papers you already have are linked, not duplicated.</li>
             <li>
-              The recommendation index is rebuilt afterwards, which can take
+              The recommendation index is rebuilt afterward, which can take
               a few minutes.
             </li>
           </ul>
@@ -1167,7 +1170,7 @@ function TournamentResults({
   const order = verdict.ranking.map((row) => row.pipeline);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3" data-tournament-results="">
       {/* RAIL */}
       <div className="overflow-x-auto rounded border-[3px] border-gray-900 bg-gray-900 p-1.5">
         <div

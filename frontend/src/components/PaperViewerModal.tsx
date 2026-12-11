@@ -33,6 +33,7 @@ interface PaperForm {
   publication_year: string;
   doi: string;
   subject_category: string;
+  application_domain: string;
   document_type: string;
   citation_count: string;
 }
@@ -80,7 +81,8 @@ const FIELDS: FieldConfig[] = [
   },
   { key: "keywords", label: "Keywords", control: "textarea", rows: 3 },
   { key: "doi", label: "DOI", control: "input", breakAll: true },
-  { key: "subject_category", label: "Subject category", control: "input" },
+  { key: "subject_category", label: "Subject category (MSC2020)", control: "input" },
+  { key: "application_domain", label: "Application domain", control: "input" },
   { key: "document_type", label: "Document type", control: "input" },
   { key: "citation_count", label: "Citation count", control: "input", type: "number" },
 ];
@@ -95,6 +97,7 @@ function formFromPaper(paper: Paper): PaperForm {
       paper.publication_year != null ? String(paper.publication_year) : "",
     doi: paper.doi ?? "",
     subject_category: paper.subject_category ?? "",
+    application_domain: paper.application_domain ?? "",
     document_type: paper.document_type ?? "",
     citation_count:
       paper.citation_count != null ? String(paper.citation_count) : "",
@@ -124,6 +127,7 @@ export default function PaperViewerModal({
     publication_year: "",
     doi: "",
     subject_category: "",
+    application_domain: "",
     document_type: "",
     citation_count: "",
   });
@@ -255,6 +259,7 @@ export default function PaperViewerModal({
           : undefined,
         doi: form.doi.trim() || undefined,
         subject_category: form.subject_category.trim() || undefined,
+        application_domain: form.application_domain.trim() || undefined,
         document_type: form.document_type.trim() || undefined,
         citation_count: form.citation_count.trim()
           ? Number(form.citation_count)

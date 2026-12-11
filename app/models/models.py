@@ -134,6 +134,15 @@ class Paper(Base):
         String(200),
         nullable=True,
     )
+    # Broad application area independent of MSC2020 (Education,
+    # Marketing and consumer research, Psychology, ...). MSC2020 stays
+    # in subject_category for the mathematical classification; this
+    # field makes every record filterable even when the paper has no
+    # honest MSC slot.
+    application_domain = Column(
+        String(100),
+        nullable=True,
+    )
 
     document_type = Column(
         String(100),
@@ -576,7 +585,7 @@ class BattleRun(Base):
     # The entire CompareResponse, JSON-encoded: per-pipeline ranked
     # lists with scores, the consensus entries with vote counts and
     # average ranks, and every pairwise overlap and mean rank gap.
-    # This is the column that makes a past run analysable; the winner
+    # This is the column that makes a past run analyzable; the winner
     # columns above are only its summary line.
 
     corpus_size = Column(
@@ -625,7 +634,7 @@ class BattleRun(Base):
 
 
 class TournamentRun(Base):
-    """One statistically analysed pipeline tournament.
+    """One statistically analyzed pipeline tournament.
 
     Unlike ``BattleRun`` (a single query, a consensus winner and no
     uncertainty), a tournament scores every pipeline on many queries
@@ -920,8 +929,8 @@ class SiteSetting(Base):
 class LibraryFolder(Base):
     """A folder in a user's library, optionally inside another folder.
 
-    A paper can sit in several folders (like Zotero collections); the
-    folder only organises the library, it never owns or deletes a paper.
+    A paper can sit in several folders (like nested collections); the
+    folder only organizes the library, it never owns or deletes a paper.
     Sibling names are unique ignoring case, enforced in
     ``app/services/library_folders.py`` (a UNIQUE constraint would not
     cover root folders, whose parent is NULL).

@@ -1,0 +1,1604 @@
+{
+  "query": null,
+  "seed_paper_id": 27,
+  "top_k": 10,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 21,
+          "title": "Online Low Rank Matrix Completion",
+          "year": 2020,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1634,
+          "title": "Recovering Low-Rank Matrices From Few Coefficients in Any Basis",
+          "year": 2011,
+          "score": 0.972993,
+          "components": {
+            "tfidf": 0.972993,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1275,
+          "title": "Low-rank matrix completion using alternating minimization",
+          "year": 2013,
+          "score": 0.936211,
+          "components": {
+            "tfidf": 0.936211,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2090,
+          "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+          "year": 2018,
+          "score": 0.929018,
+          "components": {
+            "tfidf": 0.929018,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 26,
+          "title": "]TS.htam[",
+          "year": 2010,
+          "score": 0.914773,
+          "components": {
+            "tfidf": 0.914773,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 881,
+          "title": "Matrix Completion with Queries",
+          "year": 2015,
+          "score": 0.874258,
+          "components": {
+            "tfidf": 0.874258,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 959,
+          "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+          "year": 2010,
+          "score": 0.831983,
+          "components": {
+            "tfidf": 0.831983,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1425,
+          "title": "A Simpler Approach to Matrix Completion",
+          "year": 2009,
+          "score": 0.745179,
+          "components": {
+            "tfidf": 0.745179,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 29,
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+          "year": 2010,
+          "score": 0.74014,
+          "components": {
+            "tfidf": 0.74014,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1607,
+          "title": "Depth Enhancement via Low-Rank Matrix Completion",
+          "year": 2014,
+          "score": 0.714306,
+          "components": {
+            "tfidf": 0.714306,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 20,
+          "title": "Disjunctive Branch-and-Bound for Certifiably Optimal Low-Rank Matrix Completion",
+          "year": 2022,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 29,
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+          "year": 2010,
+          "score": 0.995242,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.995242,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 959,
+          "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+          "year": 2010,
+          "score": 0.791798,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.791798,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1513,
+          "title": "Matrix Completion From a Few Entries",
+          "year": 2010,
+          "score": 0.791226,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.791226,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2090,
+          "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+          "year": 2018,
+          "score": 0.788311,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.788311,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 881,
+          "title": "Matrix Completion with Queries",
+          "year": 2015,
+          "score": 0.773145,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.773145,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1584,
+          "title": "Matrix Completion From any Given Set of Observations",
+          "year": 2013,
+          "score": 0.766258,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.766258,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 566,
+          "title": "A Characterization of Deterministic Sampling Patterns for Low-Rank Matrix Completion",
+          "year": 2016,
+          "score": 0.745029,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.745029,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 26,
+          "title": "]TS.htam[",
+          "year": 2010,
+          "score": 0.744257,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.744257,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1473,
+          "title": "The Power of Convex Relaxation: Near-Optimal Matrix Completion",
+          "year": 2010,
+          "score": 0.741766,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.741766,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 29,
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+          "year": 2010,
+          "score": 0.867691,
+          "components": {
+            "tfidf": 0.37007,
+            "sbert": 0.497621,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2090,
+          "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+          "year": 2018,
+          "score": 0.858664,
+          "components": {
+            "tfidf": 0.464509,
+            "sbert": 0.394155,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 21,
+          "title": "Online Low Rank Matrix Completion",
+          "year": 2020,
+          "score": 0.852209,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.352209,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1275,
+          "title": "Low-rank matrix completion using alternating minimization",
+          "year": 2013,
+          "score": 0.837316,
+          "components": {
+            "tfidf": 0.468106,
+            "sbert": 0.36921,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1634,
+          "title": "Recovering Low-Rank Matrices From Few Coefficients in Any Basis",
+          "year": 2011,
+          "score": 0.831364,
+          "components": {
+            "tfidf": 0.486497,
+            "sbert": 0.344868,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 26,
+          "title": "]TS.htam[",
+          "year": 2010,
+          "score": 0.829515,
+          "components": {
+            "tfidf": 0.457386,
+            "sbert": 0.372128,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 881,
+          "title": "Matrix Completion with Queries",
+          "year": 2015,
+          "score": 0.823702,
+          "components": {
+            "tfidf": 0.437129,
+            "sbert": 0.386573,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 959,
+          "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+          "year": 2010,
+          "score": 0.81189,
+          "components": {
+            "tfidf": 0.415991,
+            "sbert": 0.395899,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 20,
+          "title": "Disjunctive Branch-and-Bound for Certifiably Optimal Low-Rank Matrix Completion",
+          "year": 2022,
+          "score": 0.757766,
+          "components": {
+            "tfidf": 0.257766,
+            "sbert": 0.5,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1425,
+          "title": "A Simpler Approach to Matrix Completion",
+          "year": 2009,
+          "score": 0.731868,
+          "components": {
+            "tfidf": 0.37259,
+            "sbert": 0.359279,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 21,
+          "title": "Online Low Rank Matrix Completion",
+          "year": 2020,
+          "score": 0.794087,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.127087
+          }
+        },
+        {
+          "paper_id": 1634,
+          "title": "Recovering Low-Rank Matrices From Few Coefficients in Any Basis",
+          "year": 2011,
+          "score": 0.709453,
+          "components": {
+            "tfidf": 0.648986,
+            "sbert": 0.0,
+            "metadata": 0.060466
+          }
+        },
+        {
+          "paper_id": 1275,
+          "title": "Low-rank matrix completion using alternating minimization",
+          "year": 2013,
+          "score": 0.705895,
+          "components": {
+            "tfidf": 0.624453,
+            "sbert": 0.0,
+            "metadata": 0.081442
+          }
+        },
+        {
+          "paper_id": 2090,
+          "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+          "year": 2018,
+          "score": 0.694708,
+          "components": {
+            "tfidf": 0.619655,
+            "sbert": 0.0,
+            "metadata": 0.075052
+          }
+        },
+        {
+          "paper_id": 26,
+          "title": "]TS.htam[",
+          "year": 2010,
+          "score": 0.657933,
+          "components": {
+            "tfidf": 0.610153,
+            "sbert": 0.0,
+            "metadata": 0.04778
+          }
+        },
+        {
+          "paper_id": 881,
+          "title": "Matrix Completion with Queries",
+          "year": 2015,
+          "score": 0.652316,
+          "components": {
+            "tfidf": 0.58313,
+            "sbert": 0.0,
+            "metadata": 0.069186
+          }
+        },
+        {
+          "paper_id": 959,
+          "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+          "year": 2010,
+          "score": 0.629781,
+          "components": {
+            "tfidf": 0.554932,
+            "sbert": 0.0,
+            "metadata": 0.074848
+          }
+        },
+        {
+          "paper_id": 1425,
+          "title": "A Simpler Approach to Matrix Completion",
+          "year": 2009,
+          "score": 0.566542,
+          "components": {
+            "tfidf": 0.497035,
+            "sbert": 0.0,
+            "metadata": 0.069508
+          }
+        },
+        {
+          "paper_id": 29,
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+          "year": 2010,
+          "score": 0.562377,
+          "components": {
+            "tfidf": 0.493673,
+            "sbert": 0.0,
+            "metadata": 0.068704
+          }
+        },
+        {
+          "paper_id": 1607,
+          "title": "Depth Enhancement via Low-Rank Matrix Completion",
+          "year": 2014,
+          "score": 0.555376,
+          "components": {
+            "tfidf": 0.476442,
+            "sbert": 0.0,
+            "metadata": 0.078934
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 20,
+          "title": "Disjunctive Branch-and-Bound for Certifiably Optimal Low-Rank Matrix Completion",
+          "year": 2022,
+          "score": 0.744816,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.077816
+          }
+        },
+        {
+          "paper_id": 29,
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+          "year": 2010,
+          "score": 0.732531,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.663827,
+            "metadata": 0.068704
+          }
+        },
+        {
+          "paper_id": 959,
+          "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+          "year": 2010,
+          "score": 0.602978,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.528129,
+            "metadata": 0.074848
+          }
+        },
+        {
+          "paper_id": 2090,
+          "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+          "year": 2018,
+          "score": 0.600856,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.525803,
+            "metadata": 0.075052
+          }
+        },
+        {
+          "paper_id": 21,
+          "title": "Online Low Rank Matrix Completion",
+          "year": 2020,
+          "score": 0.596933,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.469846,
+            "metadata": 0.127087
+          }
+        },
+        {
+          "paper_id": 881,
+          "title": "Matrix Completion with Queries",
+          "year": 2015,
+          "score": 0.584874,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.515688,
+            "metadata": 0.069186
+          }
+        },
+        {
+          "paper_id": 19,
+          "title": "Low rank matrix completion and realization of graphs: results and problems",
+          "year": 2025,
+          "score": 0.579256,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.470565,
+            "metadata": 0.108692
+          }
+        },
+        {
+          "paper_id": 1275,
+          "title": "Low-rank matrix completion using alternating minimization",
+          "year": 2013,
+          "score": 0.573968,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.492526,
+            "metadata": 0.081442
+          }
+        },
+        {
+          "paper_id": 566,
+          "title": "A Characterization of Deterministic Sampling Patterns for Low-Rank Matrix Completion",
+          "year": 2016,
+          "score": 0.563459,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.496934,
+            "metadata": 0.066525
+          }
+        },
+        {
+          "paper_id": 1513,
+          "title": "Matrix Completion From a Few Entries",
+          "year": 2010,
+          "score": 0.562309,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.527748,
+            "metadata": 0.034561
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 21,
+          "title": "Online Low Rank Matrix Completion",
+          "year": 2020,
+          "score": 0.758095,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.281767,
+            "metadata": 0.076329
+          }
+        },
+        {
+          "paper_id": 29,
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+          "year": 2010,
+          "score": 0.735416,
+          "components": {
+            "tfidf": 0.296056,
+            "sbert": 0.398097,
+            "metadata": 0.041264
+          }
+        },
+        {
+          "paper_id": 2090,
+          "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+          "year": 2018,
+          "score": 0.732008,
+          "components": {
+            "tfidf": 0.371607,
+            "sbert": 0.315324,
+            "metadata": 0.045077
+          }
+        },
+        {
+          "paper_id": 1275,
+          "title": "Low-rank matrix completion using alternating minimization",
+          "year": 2013,
+          "score": 0.718767,
+          "components": {
+            "tfidf": 0.374484,
+            "sbert": 0.295368,
+            "metadata": 0.048914
+          }
+        },
+        {
+          "paper_id": 1634,
+          "title": "Recovering Low-Rank Matrices From Few Coefficients in Any Basis",
+          "year": 2011,
+          "score": 0.701407,
+          "components": {
+            "tfidf": 0.389197,
+            "sbert": 0.275894,
+            "metadata": 0.036316
+          }
+        },
+        {
+          "paper_id": 881,
+          "title": "Matrix Completion with Queries",
+          "year": 2015,
+          "score": 0.700514,
+          "components": {
+            "tfidf": 0.349703,
+            "sbert": 0.309258,
+            "metadata": 0.041553
+          }
+        },
+        {
+          "paper_id": 959,
+          "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+          "year": 2010,
+          "score": 0.694466,
+          "components": {
+            "tfidf": 0.332793,
+            "sbert": 0.316719,
+            "metadata": 0.044954
+          }
+        },
+        {
+          "paper_id": 26,
+          "title": "]TS.htam[",
+          "year": 2010,
+          "score": 0.692309,
+          "components": {
+            "tfidf": 0.365909,
+            "sbert": 0.297703,
+            "metadata": 0.028697
+          }
+        },
+        {
+          "paper_id": 20,
+          "title": "Disjunctive Branch-and-Bound for Certifiably Optimal Low-Rank Matrix Completion",
+          "year": 2022,
+          "score": 0.652949,
+          "components": {
+            "tfidf": 0.206212,
+            "sbert": 0.4,
+            "metadata": 0.046736
+          }
+        },
+        {
+          "paper_id": 1425,
+          "title": "A Simpler Approach to Matrix Completion",
+          "year": 2009,
+          "score": 0.627241,
+          "components": {
+            "tfidf": 0.298072,
+            "sbert": 0.287423,
+            "metadata": 0.041746
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 2090,
+      "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+      "year": 2018,
+      "votes": 6,
+      "avg_rank": 3.67,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 29,
+      "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+      "year": 2010,
+      "votes": 6,
+      "avg_rank": 4.17,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 959,
+      "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+      "year": 2010,
+      "votes": 6,
+      "avg_rank": 5.83,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 881,
+      "title": "Matrix Completion with Queries",
+      "year": 2015,
+      "votes": 6,
+      "avg_rank": 6.17,
+      "best_rank": 6
+    },
+    {
+      "paper_id": 21,
+      "title": "Online Low Rank Matrix Completion",
+      "year": 2020,
+      "votes": 5,
+      "avg_rank": 2.2,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1275,
+      "title": "Low-rank matrix completion using alternating minimization",
+      "year": 2013,
+      "votes": 5,
+      "avg_rank": 4.4,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 26,
+      "title": "]TS.htam[",
+      "year": 2010,
+      "votes": 5,
+      "avg_rank": 6.6,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 1634,
+      "title": "Recovering Low-Rank Matrices From Few Coefficients in Any Basis",
+      "year": 2011,
+      "votes": 4,
+      "avg_rank": 3.5,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 20,
+      "title": "Disjunctive Branch-and-Bound for Certifiably Optimal Low-Rank Matrix Completion",
+      "year": 2022,
+      "votes": 4,
+      "avg_rank": 5.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1425,
+      "title": "A Simpler Approach to Matrix Completion",
+      "year": 2009,
+      "votes": 4,
+      "avg_rank": 9.0,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 1513,
+      "title": "Matrix Completion From a Few Entries",
+      "year": 2010,
+      "votes": 2,
+      "avg_rank": 7.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 566,
+      "title": "A Characterization of Deterministic Sampling Patterns for Low-Rank Matrix Completion",
+      "year": 2016,
+      "votes": 2,
+      "avg_rank": 8.5,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 1607,
+      "title": "Depth Enhancement via Low-Rank Matrix Completion",
+      "year": 2014,
+      "votes": 2,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 19,
+      "title": "Low rank matrix completion and realization of graphs: results and problems",
+      "year": 2025,
+      "votes": 1,
+      "avg_rank": 7.0,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 1584,
+      "title": "Matrix Completion From any Given Set of Observations",
+      "year": 2013,
+      "votes": 1,
+      "avg_rank": 7.0,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 1473,
+      "title": "The Power of Convex Relaxation: Near-Optimal Matrix Completion",
+      "year": 2010,
+      "votes": 1,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 5,
+      "mean_rank_gap": 3.2
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 9,
+      "mean_rank_gap": 2.33
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 10,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 6,
+      "mean_rank_gap": 3.33
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 1.89
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 6,
+      "mean_rank_gap": 3.5
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 3.2
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 7,
+      "mean_rank_gap": 1.14
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 6,
+      "mean_rank_gap": 2.5
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 2.33
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 7,
+      "mean_rank_gap": 3.29
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 10,
+      "mean_rank_gap": 0.8
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 6,
+      "mean_rank_gap": 3.33
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 1.89
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 7,
+      "mean_rank_gap": 3.0
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert",
+    "metric": "independence_weighted_consensus",
+    "value": 0.8063,
+    "avg_consensus_rank": 5.5,
+    "margin": 0.0063,
+    "runner_up": "tfidf_sbert_metadata",
+    "decisive": false,
+    "contenders": [
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "shares": {
+      "tfidf": 0.7227,
+      "sbert": 0.5591,
+      "tfidf_sbert": 0.8063,
+      "tfidf_metadata": 0.7263,
+      "sbert_metadata": 0.6474,
+      "tfidf_sbert_metadata": 0.8
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 187,
+  "judgement": {
+    "basis": "references",
+    "k": 10,
+    "n_relevant": 26,
+    "relevance": {
+      "471": 2.0,
+      "472": 2.0,
+      "488": 2.0,
+      "497": 2.0,
+      "566": 2.0,
+      "572": 2.0,
+      "29": 2.0,
+      "881": 2.0,
+      "878": 2.0,
+      "959": 2.0,
+      "1275": 2.0,
+      "1312": 2.0,
+      "1425": 2.0,
+      "1487": 2.0,
+      "1473": 2.0,
+      "1513": 2.0,
+      "1584": 2.0,
+      "1607": 2.0,
+      "1634": 2.0,
+      "1676": 2.0,
+      "1746": 2.0,
+      "1785": 2.0,
+      "1868": 2.0,
+      "1979": 2.0,
+      "2044": 2.0,
+      "2090": 2.0
+    },
+    "scores": {
+      "tfidf": {
+        "ndcg": 0.6947651160602988,
+        "hits": 8,
+        "hit": 1.0,
+        "precision": 0.8,
+        "mrr": 0.5,
+        "recall": 0.3076923076923077,
+        "relevant_ids": [
+          1634,
+          1275,
+          2090,
+          881,
+          959,
+          1425,
+          29,
+          1607
+        ],
+        "returned": 10
+      },
+      "sbert": {
+        "ndcg": 0.7136540102475307,
+        "hits": 8,
+        "hit": 1.0,
+        "precision": 0.8,
+        "mrr": 0.5,
+        "recall": 0.3076923076923077,
+        "relevant_ids": [
+          29,
+          959,
+          1513,
+          2090,
+          881,
+          1584,
+          566,
+          1473
+        ],
+        "returned": 10
+      },
+      "tfidf_sbert": {
+        "ndcg": 0.7453016244178956,
+        "hits": 7,
+        "hit": 1.0,
+        "precision": 0.7,
+        "mrr": 1.0,
+        "recall": 0.2692307692307692,
+        "relevant_ids": [
+          29,
+          2090,
+          1275,
+          1634,
+          881,
+          959,
+          1425
+        ],
+        "returned": 10
+      },
+      "tfidf_metadata": {
+        "ndcg": 0.6947651160602988,
+        "hits": 8,
+        "hit": 1.0,
+        "precision": 0.8,
+        "mrr": 0.5,
+        "recall": 0.3076923076923077,
+        "relevant_ids": [
+          1634,
+          1275,
+          2090,
+          881,
+          959,
+          1425,
+          29,
+          1607
+        ],
+        "returned": 10
+      },
+      "sbert_metadata": {
+        "ndcg": 0.6214011939609387,
+        "hits": 7,
+        "hit": 1.0,
+        "precision": 0.7,
+        "mrr": 0.5,
+        "recall": 0.2692307692307692,
+        "relevant_ids": [
+          29,
+          959,
+          2090,
+          881,
+          1275,
+          566,
+          1513
+        ],
+        "returned": 10
+      },
+      "tfidf_sbert_metadata": {
+        "ndcg": 0.6442227883107534,
+        "hits": 7,
+        "hit": 1.0,
+        "precision": 0.7,
+        "mrr": 0.5,
+        "recall": 0.2692307692307692,
+        "relevant_ids": [
+          29,
+          2090,
+          1275,
+          1634,
+          881,
+          959,
+          1425
+        ],
+        "returned": 10
+      }
+    },
+    "ranking": [
+      "tfidf_sbert",
+      "sbert",
+      "tfidf",
+      "tfidf_metadata",
+      "tfidf_sbert_metadata",
+      "sbert_metadata"
+    ],
+    "leaders": [
+      "tfidf_sbert"
+    ],
+    "leader": "tfidf_sbert",
+    "margin": 0.03164761417036488,
+    "separated": false,
+    "nothing_relevant_found": false
+  },
+  "differences": {
+    "n_pipelines": 6,
+    "union": 16,
+    "shared_by_all": 4,
+    "contested_count": 12,
+    "contested": [
+      {
+        "paper_id": 20,
+        "title": "Disjunctive Branch-and-Bound for Certifiably Optimal Low-Rank Matrix Completion",
+        "year": 2022,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert": 1,
+          "tfidf_sbert": 9,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 9
+        },
+        "spread": 8,
+        "mean_rank": 5.0,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1513,
+        "title": "Matrix Completion From a Few Entries",
+        "year": 2010,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 4,
+          "sbert_metadata": 10
+        },
+        "spread": 6,
+        "mean_rank": 7.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1634,
+        "title": "Recovering Low-Rank Matrices From Few Coefficients in Any Basis",
+        "year": 2011,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 2,
+          "tfidf_sbert": 5,
+          "tfidf_metadata": 2,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 3,
+        "mean_rank": 3.5,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1425,
+        "title": "A Simpler Approach to Matrix Completion",
+        "year": 2009,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 8,
+          "tfidf_sbert": 10,
+          "tfidf_metadata": 8,
+          "tfidf_sbert_metadata": 10
+        },
+        "spread": 2,
+        "mean_rank": 9.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 566,
+        "title": "A Characterization of Deterministic Sampling Patterns for Low-Rank Matrix Completion",
+        "year": 2016,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 8,
+          "sbert_metadata": 9
+        },
+        "spread": 1,
+        "mean_rank": 8.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1607,
+        "title": "Depth Enhancement via Low-Rank Matrix Completion",
+        "year": 2014,
+        "in": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 10,
+          "tfidf_metadata": 10
+        },
+        "spread": 0,
+        "mean_rank": 10.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 1275,
+        "title": "Low-rank matrix completion using alternating minimization",
+        "year": 2013,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 3,
+          "sbert_metadata": 8,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 5,
+        "mean_rank": 4.4,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 21,
+        "title": "Online Low Rank Matrix Completion",
+        "year": 2020,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert"
+        ],
+        "ranks": {
+          "tfidf": 1,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 1,
+          "sbert_metadata": 5,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 4,
+        "mean_rank": 2.2,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 2090,
+        "title": "Matrix Completion With Deterministic Pattern: A Geometric Perspective",
+        "year": 2018,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 4,
+          "sbert": 5,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 4,
+          "sbert_metadata": 4,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 3,
+        "mean_rank": 3.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 29,
+        "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion",
+        "year": 2010,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 9,
+          "sbert": 2,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 9,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 8,
+        "mean_rank": 4.17,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 959,
+        "title": "Uniqueness of Low-Rank Matrix Completion by Rigidity Theory",
+        "year": 2010,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 7,
+          "sbert": 3,
+          "tfidf_sbert": 8,
+          "tfidf_metadata": 7,
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 7
+        },
+        "spread": 5,
+        "mean_rank": 5.83,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 881,
+        "title": "Matrix Completion with Queries",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 6,
+          "sbert": 6,
+          "tfidf_sbert": 7,
+          "tfidf_metadata": 6,
+          "sbert_metadata": 6,
+          "tfidf_sbert_metadata": 6
+        },
+        "spread": 1,
+        "mean_rank": 6.17,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 2,
+        "unique": [
+          {
+            "paper_id": 1584,
+            "title": "Matrix Completion From any Given Set of Observations",
+            "year": 2013,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 7
+            },
+            "spread": 0,
+            "mean_rank": 7.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 1473,
+            "title": "The Power of Convex Relaxation: Near-Optimal Matrix Completion",
+            "year": 2010,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 10
+            },
+            "spread": 0,
+            "mean_rank": 10.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.5157,
+          "sbert": 0.4843,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.8847,
+          "sbert": 0.0,
+          "metadata": 0.1153
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 19,
+            "title": "Low rank matrix completion and realization of graphs: results and problems",
+            "year": 2025,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 7
+            },
+            "spread": 0,
+            "mean_rank": 7.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8724,
+          "metadata": 0.1276
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4825,
+          "sbert": 0.4531,
+          "metadata": 0.0644
+        },
+        "dominant": "tfidf"
+      }
+    ]
+  }
+}

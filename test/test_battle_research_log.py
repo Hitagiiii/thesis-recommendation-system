@@ -1226,6 +1226,37 @@ class BattleLogApiTest(unittest.TestCase):
         self.assertEqual(rows[0]["run_label"], "campaign-0")
         self.assertEqual(rows[0]["consensus_size"], "3")
 
+    def test_label_prefix_filters_history_stats_and_export(self):
+        self._seed_runs(3)
+
+        client = self._client()
+
+        history = client.get(
+            "/api/evaluation/battles",
+            params={"page": 1, "page_size": 10, "label_prefix": "campaign-0"},
+        )
+        self.assertEqual(history.status_code, 200)
+        self.assertEqual(history.json()["total"], 1)
+
+        stats = client.get(
+            "/api/evaluation/battles/stats",
+            params={"label_prefix": "campaign-0"},
+        )
+        self.assertEqual(stats.status_code, 200)
+        self.assertEqual(stats.json()["total_runs"], 1)
+
+        exported = client.get(
+            "/api/evaluation/battles/export",
+            params={"format": "csv", "label_prefix": "campaign-0"},
+        )
+        rows = list(
+            csv.DictReader(
+                io.StringIO(exported.content.decode("utf-8"))
+            )
+        )
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["run_label"], "campaign-0")
+
     def test_jsonl_export_carries_the_full_response(self):
         self._seed_runs(2)
 

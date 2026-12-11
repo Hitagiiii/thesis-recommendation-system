@@ -22,6 +22,7 @@ export interface Paper {
   publication_year: number | null;
   doi: string | null;
   subject_category: string | null;
+  application_domain: string | null;
   document_type: string | null;
   citation_count: number | null;
   is_valid_for_recommendation: boolean;
@@ -97,6 +98,7 @@ export interface PaperFilters {
   search?: string;
   subject?: string;
   category?: string;
+  domain?: string;
   document_type?: string;
   min_year?: number;
   max_year?: number;
@@ -136,6 +138,7 @@ export function getRepositoryStats(): Promise<RepositoryStats> {
 export interface Catalog {
   subjects: string[];
   categories: string[];
+  domains: string[];
   document_types: string[];
   /**
    * Categories that co-occur with each subject in the imported
@@ -338,6 +341,7 @@ export interface ReviewedFields {
   author: string | null;
   doi: string | null;
   subject_category: string | null;
+  application_domain: string | null;
   document_type: string | null;
   citation_count: number | null;
 }
@@ -401,6 +405,7 @@ export interface PaperPreviewData {
   publication_year: number | null;
   doi: string | null;
   subject_category: string | null;
+  application_domain: string | null;
   document_type: string | null;
   citation_count: number | null;
   is_valid_for_recommendation: boolean;
@@ -488,6 +493,7 @@ export interface MetadataImportInput {
   publication_year?: number | null;
   doi?: string | null;
   subject_category?: string | null;
+  application_domain?: string | null;
   document_type?: string | null;
   citation_count?: number | null;
   source_filename?: string | null;
@@ -1119,11 +1125,13 @@ export interface BattleHistoryResponse {
 export function getBattleHistory(
   page = 1,
   pageSize = 20,
+  labelPrefix?: string,
 ): Promise<BattleHistoryResponse> {
   const search = new URLSearchParams({
     page: String(page),
     page_size: String(pageSize),
   });
+  if (labelPrefix) search.set("label_prefix", labelPrefix);
   return fetch(`${API_URL}/api/evaluation/battles?${search}`).then(
     handle<BattleHistoryResponse>,
   );
@@ -1157,9 +1165,12 @@ export interface BattleExportPayload {
  */
 export async function exportBattleHistory(
   format: BattleExportFormat,
+  labelPrefix?: string,
 ): Promise<BattleExportPayload> {
+  const search = new URLSearchParams({ format });
+  if (labelPrefix) search.set("label_prefix", labelPrefix);
   const response = await fetch(
-    `${API_URL}/api/evaluation/battles/export?format=${format}`,
+    `${API_URL}/api/evaluation/battles/export?${search}`,
   );
 
   // handle() parses JSON for the error detail and then throws, so a
@@ -1181,7 +1192,7 @@ export interface BattleArchiveResult {
   status: string;
   /** Rows written to the archive file. */
   archived: number;
-  /** Rows removed from the table afterwards. */
+  /** Rows removed from the table afterward. */
   deleted: number;
   filename: string;
   /** Repo-relative, e.g. "storage/exports/battle_runs-....jsonl". */
@@ -1244,10 +1255,15 @@ export interface BattleStats {
 }
 
 /** Win shares overall, and split by query kind and subject class. */
-export function getBattleStats(): Promise<BattleStats> {
-  return fetch(`${API_URL}/api/evaluation/battles/stats`).then(
-    handle<BattleStats>,
-  );
+export function getBattleStats(labelPrefix?: string): Promise<BattleStats> {
+  const search = new URLSearchParams();
+  if (labelPrefix) search.set("label_prefix", labelPrefix);
+
+  return fetch(
+    `${API_URL}/api/evaluation/battles/stats${
+      search.size ? `?${search}` : ""
+    }`,
+  ).then(handle<BattleStats>);
 }
 
 // ============================================================
@@ -2200,10 +2216,15 @@ export interface JudgedBoard {
   } | null;
 }
 
-export function getJudgedBattles(): Promise<JudgedBoard> {
-  return fetch(`${API_URL}/api/evaluation/battles/judged`).then(
-    handle<JudgedBoard>,
-  );
+export function getJudgedBattles(labelPrefix?: string): Promise<JudgedBoard> {
+  const search = new URLSearchParams();
+  if (labelPrefix) search.set("label_prefix", labelPrefix);
+
+  return fetch(
+    `${API_URL}/api/evaluation/battles/judged${
+      search.size ? `?${search}` : ""
+    }`,
+  ).then(handle<JudgedBoard>);
 }
 
 // ============================================================
@@ -2390,7 +2411,7 @@ export async function runRecipeSweep(
 }
 
 // ============================================================
-// LIBRARY FOLDERS — organise saved papers (Zotero / Mendeley style).
+// LIBRARY FOLDERS — organize saved papers into nested folders.
 
 export interface LibraryFolder {
   id: number;

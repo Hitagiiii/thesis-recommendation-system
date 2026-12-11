@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useNerdButtons } from "../../state/nerdButtons";
 import { useSiteMode } from "../../state/siteMode";
 import {
@@ -13,7 +14,7 @@ import BattleDifferencesPanel from "../../components/BattleDifferences";
 import RecipeSweep from "../../components/RecipeSweep";
 import { LabDial, MixBar, TriangleLocator } from "../../components/LabMix";
 import RepositoryPickerDialog from "../../components/RepositoryPickerDialog";
-import { pipelineConfigs, adjustDialAllocation, normalizeDialPositions } from "../../data/pipelineConfigs";
+import { pipelineConfigs, pipelineShortName, adjustDialAllocation, normalizeDialPositions } from "../../data/pipelineConfigs";
 import { usePipelineMode } from "../../state/pipelineMode";
 import PixelProgress from "../../components/retro/PixelProgress";
 import FreqBars from "../../components/retro/FreqBars";
@@ -187,9 +188,13 @@ export default function Lab() {
 
 
 
-  const [tab, setTab] = useState<"recipe" | "sweep" | "garden">(
-    "recipe",
-  );
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState<"recipe" | "sweep" | "garden">(() => {
+    const requested = searchParams.get("tab");
+    return requested === "sweep" || requested === "garden"
+      ? requested
+      : "recipe";
+  });
 
   /* The duel: a seed paper replaces the text query and is scored against
      its own references; progress is real (pipelines finished so far). */
@@ -449,7 +454,7 @@ export default function Lab() {
   function tallyLabel(key: string): string {
     if (key.startsWith("custom:")) return key.slice("custom:".length);
     const config = pipelineConfigs.find((c) => c.id === key);
-    return config?.codename ?? key;
+    return config ? pipelineShortName(config) : key;
   }
 
   const configById = new Map(
@@ -458,7 +463,8 @@ export default function Lab() {
 
   function pipelineLabel(id: string): string {
     if (id === "custom") return currentRecipeName;
-    return configById.get(id)?.codename ?? id;
+    const config = configById.get(id);
+    return config ? pipelineShortName(config) : id;
   }
 
   return (
@@ -483,7 +489,8 @@ export default function Lab() {
         </div>
       </div>
 
-      <div className="mt-5 flex" role="tablist" aria-label="Lab sections">
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        <div className="flex" role="tablist" aria-label="Lab sections">
         <button
           type="button"
           role="tab"
@@ -528,6 +535,7 @@ export default function Lab() {
         >
           <ResponsiveLabel icon={Sprout}>Garden</ResponsiveLabel>
         </button>
+        </div>
 
         {nerdOn && (
         <button
@@ -915,7 +923,7 @@ export default function Lab() {
                 A duel puts your recipe and the six presets side by side. Each takes a slot; the results fill them in.
               </p>
               <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {[...pipelineConfigs.map((config) => config.codename), "Your recipe"].map((name, index) => (
+                {[...pipelineConfigs.map((config) => pipelineShortName(config)), "Your recipe"].map((name, index) => (
                   <li
                     key={name}
                     className={`mx-auto flex aspect-square w-full max-w-[112px] flex-col items-center justify-center rounded-full border-2 border-dashed px-2 text-center font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${
@@ -1141,7 +1149,10 @@ export default function Lab() {
       {!beta && tab === "sweep" && (
         <div className="mt-6">
           <RecipeSweep
-            presetName={(id) => pipelineConfigs.find((c) => c.id === id)?.codename ?? id}
+            presetName={(id) => {
+              const config = pipelineConfigs.find((c) => c.id === id);
+              return config ? pipelineShortName(config) : id;
+            }}
             onLoad={(weights: SweepWeights) => {
               setRecipeName(`Sweep ${weights.tfidf}/${weights.sbert}/${weights.metadata}`);
               loadMix(weights);

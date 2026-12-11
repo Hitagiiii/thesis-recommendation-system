@@ -75,7 +75,7 @@ export const blueprintScene: SceneFactory = (w, h) => {
 
       ctx.fillRect(Math.round(cx + Math.cos(a) * R), Math.round(cy + Math.sin(a) * R), 1, 1);
     }
-    /* centre cross and radius */
+    /* center cross and radius */
     line(ctx, cx - 3, cy, cx + 3, cy, SOFT);
     line(ctx, cx, cy - 3, cx, cy + 3, SOFT);
     if (sweep < 1) {

@@ -16,7 +16,7 @@ const NAMES: Record<(typeof SIGNALS)[number], string> = {
   sbert: "S-BERT",
   metadata: "Metadata",
 };
-// Signal colours for the dial fill (RGB triplets the stylesheet reads).
+// Signal colors for the dial fill (RGB triplets the stylesheet reads).
 const FILL: Record<(typeof SIGNALS)[number], string> = {
   tfidf: "var(--gray-900)",
   sbert: "var(--accent)",

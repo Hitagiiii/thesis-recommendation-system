@@ -252,7 +252,7 @@ export default function LibraryFolderTree({
           else if (event.key === "Escape") cancelEdit();
         }}
         onBlur={() => {
-          // Leaving the field keeps what was typed, like Finder and Zotero.
+          // Leaving the field keeps what was typed, like a file manager.
           if (draft.trim()) void commit();
           else cancelEdit();
         }}

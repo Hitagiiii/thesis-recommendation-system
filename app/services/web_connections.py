@@ -348,7 +348,7 @@ def fetch_neighborhood(
 
     OpenAlex resolves the center and leads the lists; `sources` names the
     extra providers to union in ("semantic_scholar", "crossref").
-    Pass `sources=()` for the original OpenAlex-only behaviour.
+    Pass `sources=()` for the original OpenAlex-only behavior.
 
     Only well-formed provider URLs are ever built: the DOI goes through
     normalize_doi and is percent-quoted, an OpenAlex id must be

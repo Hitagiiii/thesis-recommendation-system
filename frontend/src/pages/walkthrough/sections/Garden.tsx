@@ -89,7 +89,7 @@ export function GardenPage() {
             into banks of cloud (at the very top of its climb stands the giant's cloud castle, paler than the sleeper's, with a huge door and a golden harp in its window, with fireflies and drifting sparks of magic instead of sylphs), and the rose
             supervine, a rose shrub thickened into a thorny vine, with scalloped crimson and pink
             blooms among sprigs of leaves and, at the top of its climb, the briar rose castle where the
-            sleeper lies (grey brick, a rose window, a door ajar on her bed, and canes that keep creeping up the towers).
+            sleeper lies (gray brick, a rose window, a door ajar on her bed, and canes that keep creeping up the towers).
             Branches fork like a binary tree, slightly outward, so every crown is different. Higher up the trunk the view
             shows hanging vines, sylphs and sun shafts, and at the summit clouds, twigs and many leaves.
           </P>

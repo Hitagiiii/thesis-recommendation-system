@@ -62,38 +62,31 @@ export default function Register() {
       localStorage.setItem("paperrec_user_name", name);
 
       setLoading(false);
-
-      /*
-       * Go directly into the existing application.
-       * Existing papers remain untouched.
-       */
-      navigate("/search");
+      navigate("/repository");
     }, 500);
   }
 
   return (
-    <div className="rounded border-[3px] border-gray-900 bg-white p-6">
-      <div className="mb-5">
-        <h1 className="font-pixelify text-2xl font-bold leading-none text-ink">
+    <div className="rounded-xl border border-[rgb(var(--gray-200))] bg-surface p-6 shadow-sm sm:p-8">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold leading-tight tracking-tight text-ink">
           Create your account
         </h1>
 
-        <p className="mt-2 text-sm leading-5 text-muted">
-          Create an account to save papers and use personalized
-          recommendations.
+        <p className="mt-1.5 text-sm leading-5 text-muted">
+          Save references and keep your recommendations in one place.
         </p>
       </div>
 
       {error && (
-        <div role="alert" className="status-error mb-4">
+        <div role="alert" className="status-error mb-5">
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Name */}
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <div>
-          <label htmlFor="name" className="field-label mb-1.5">
+          <label htmlFor="name" className="mb-1.5 block text-sm font-semibold text-ink">
             Full name
           </label>
 
@@ -104,13 +97,12 @@ export default function Register() {
             onChange={(event) => setName(event.target.value)}
             placeholder="Juan Dela Cruz"
             autoComplete="name"
-            className="w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2.5 text-sm font-medium text-ink placeholder:text-muted"
+            className="ui-input h-10"
           />
         </div>
 
-        {/* Email */}
         <div>
-          <label htmlFor="register-email" className="field-label mb-1.5">
+          <label htmlFor="register-email" className="mb-1.5 block text-sm font-semibold text-ink">
             Email address
           </label>
 
@@ -121,13 +113,12 @@ export default function Register() {
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
             autoComplete="email"
-            className="w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2.5 text-sm font-medium text-ink placeholder:text-muted"
+            className="ui-input h-10"
           />
         </div>
 
-        {/* Password */}
         <div>
-          <label htmlFor="register-password" className="field-label mb-1.5">
+          <label htmlFor="register-password" className="mb-1.5 block text-sm font-semibold text-ink">
             Password
           </label>
 
@@ -139,26 +130,28 @@ export default function Register() {
               onChange={(event) => setPassword(event.target.value)}
               placeholder="At least 8 characters"
               autoComplete="new-password"
-              className="w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2.5 pr-16 text-sm font-medium text-ink placeholder:text-muted"
+              aria-describedby="password-hint"
+              className="ui-input h-10 pr-16"
             />
 
             <button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-bold text-ink hover:bg-accentSoft"
+              onClick={() => setShowPassword((visible) => !visible)}
+              aria-pressed={showPassword}
+              className="absolute right-1.5 top-1/2 h-7 -translate-y-1/2 rounded px-2 text-xs font-semibold text-accent hover:bg-accentSoft"
             >
               {showPassword ? "Hide" : "Show"}
+              <span className="sr-only"> password</span>
             </button>
           </div>
 
-          <p className="mt-1.5 text-xs text-muted">
+          <p id="password-hint" className="mt-1.5 text-xs text-muted">
             Use at least 8 characters.
           </p>
         </div>
 
-        {/* Confirm Password */}
         <div>
-          <label htmlFor="confirm-password" className="field-label mb-1.5">
+          <label htmlFor="confirm-password" className="mb-1.5 block text-sm font-semibold text-ink">
             Confirm password
           </label>
 
@@ -170,26 +163,27 @@ export default function Register() {
               onChange={(event) => setConfirmPassword(event.target.value)}
               placeholder="Re-enter your password"
               autoComplete="new-password"
-              className="w-full rounded border-[3px] border-gray-900 bg-field px-3 py-2.5 pr-16 text-sm font-medium text-ink placeholder:text-muted"
+              className="ui-input h-10 pr-16"
             />
 
             <button
               type="button"
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-bold text-ink hover:bg-accentSoft"
+              onClick={() => setShowConfirmPassword((visible) => !visible)}
+              aria-pressed={showConfirmPassword}
+              className="absolute right-1.5 top-1/2 h-7 -translate-y-1/2 rounded px-2 text-xs font-semibold text-accent hover:bg-accentSoft"
             >
               {showConfirmPassword ? "Hide" : "Show"}
+              <span className="sr-only"> password</span>
             </button>
           </div>
         </div>
 
-        {/* Terms */}
-        <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-5 text-muted">
+        <label className="flex cursor-pointer items-start gap-2.5 py-1 text-xs leading-5 text-muted">
           <input
             type="checkbox"
             checked={acceptedTerms}
             onChange={(event) => setAcceptedTerms(event.target.checked)}
-            className="mt-1 h-4 w-4 shrink-0"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300"
           />
 
           <span>
@@ -198,15 +192,17 @@ export default function Register() {
           </span>
         </label>
 
-        {/* Create account */}
         <Button type="submit" variant="primary" fullWidth disabled={loading}>
-          {loading ? "Creating account..." : "Create account"}
+          {loading ? "Creating account…" : "Create account"}
         </Button>
       </form>
 
       <p className="mt-5 text-center text-sm text-muted">
         Already have an account?{" "}
-        <Link to="/" className="font-bold text-ink underline hover:decoration-2">
+        <Link
+          to="/"
+          className="font-semibold text-accent underline-offset-2 hover:underline"
+        >
           Sign in
         </Link>
       </p>

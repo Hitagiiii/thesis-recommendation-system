@@ -11,6 +11,7 @@
 import {
   customPipelineConfig,
   pipelineConfigs,
+  pipelineName,
 } from "../data/pipelineConfigs";
 import { usePipelineMode } from "../state/pipelineMode";
 import PipelineMath, {
@@ -47,7 +48,7 @@ export default function StatsForNerds({
           </p>
 
           <h2 className="font-pixelify mt-1 text-2xl font-bold leading-none text-ink">
-            The maths behind the numbers
+            The math behind the numbers
           </h2>
 
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
@@ -55,8 +56,8 @@ export default function StatsForNerds({
               "The active pipeline, its weights, and the live trace that produced the numbers on this page."}
           </p>
 
-          <p className="mt-3 inline-flex flex-wrap items-center gap-2 rounded border-[2px] border-gray-900 bg-canvas px-2 py-1 font-mono text-xs font-bold text-ink">
-            MODE: {activeConfig.codename}
+          <p className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-md border border-[rgb(var(--gray-300))] bg-[rgb(var(--gray-50))] px-2 py-1 text-xs font-semibold text-ink">
+            Mode: {pipelineName(activeConfig)}
             <span className="font-normal text-muted">{pipelineId}</span>
           </p>
         </header>

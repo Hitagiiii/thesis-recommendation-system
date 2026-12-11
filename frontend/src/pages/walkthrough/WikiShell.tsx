@@ -177,12 +177,12 @@ function Rail({
       {headings.length > 1 && (
         <nav
           aria-label="On this page"
-          className="mt-4 overflow-hidden rounded border-[3px] border-gray-900 bg-white"
+          className="mt-4 overflow-hidden rounded-lg border border-[rgb(var(--gray-200))] bg-surface shadow-sm"
         >
-          <p className="border-b-[3px] border-gray-900 bg-surface px-3 py-2 font-mono text-xs font-bold tracking-[0.2em] text-ink">
-            ON THIS PAGE
+          <p className="border-b border-[rgb(var(--gray-200))] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+            On this page
           </p>
-          <ol className="max-h-[40vh] space-y-0.5 overflow-y-auto p-3 font-mono text-xs">
+          <ol className="max-h-[40vh] space-y-0.5 overflow-y-auto p-2 text-sm">
             {headings.map((heading) => (
               <li key={heading.id} className={heading.level === 3 ? "pl-3" : `${prefix}-top`}>
                 <a
@@ -191,7 +191,7 @@ function Rail({
                     event.preventDefault();
                     document.getElementById(heading.id)?.scrollIntoView({ block: "start" });
                   }}
-                  className="block rounded px-1 py-0.5 text-ink transition-colors pixel-ease hover:bg-accentSoft hover:text-accent"
+                  className="block min-h-6 rounded px-1.5 py-1 text-ink transition-colors hover:bg-[rgb(var(--gray-100))] hover:text-accent"
                 >
                   {heading.text}
                 </a>

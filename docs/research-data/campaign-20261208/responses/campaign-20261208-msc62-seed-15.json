@@ -1,0 +1,2181 @@
+{
+  "query": null,
+  "seed_paper_id": 205,
+  "top_k": 15,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 1947,
+          "title": "The Analysis of Mechanisms and Their Contingencies: PROCESS versus Structural Equation Modeling",
+          "year": 2017,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 207,
+          "title": "Common Method Bias in PLS-SEM",
+          "year": 2015,
+          "score": 0.894537,
+          "components": {
+            "tfidf": 0.894537,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 849,
+          "title": "Inclusion of Other in the Self Scale and the structure of interpersonal closeness.",
+          "year": 1992,
+          "score": 0.890682,
+          "components": {
+            "tfidf": 0.890682,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1512,
+          "title": "A Comparison of Approaches for the Analysis of Interaction Effects Between Latent Variables Using Partial Least Squares Path Modeling",
+          "year": 2010,
+          "score": 0.851264,
+          "components": {
+            "tfidf": 0.851264,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2221,
+          "title": "Issues and opinion on structural equation modeling",
+          "year": 1998,
+          "score": 0.839476,
+          "components": {
+            "tfidf": 0.839476,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2160,
+          "title": "A Partial Least Squares Latent Variable Modeling Approach for Measuring Interaction Effects: Results from a Monte Carlo Simulation Study and an Electronic-Mail Emotion/Adoption Study",
+          "year": 2003,
+          "score": 0.805385,
+          "components": {
+            "tfidf": 0.805385,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 347,
+          "title": "Using PLS path modeling in new technology research: updated guidelines",
+          "year": 2016,
+          "score": 0.76972,
+          "components": {
+            "tfidf": 0.76972,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2154,
+          "title": "Convergent and discriminant validation by the multitrait-multimethod matrix.",
+          "year": 1959,
+          "score": 0.764097,
+          "components": {
+            "tfidf": 0.764097,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2252,
+          "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+          "year": 2000,
+          "score": 0.75081,
+          "components": {
+            "tfidf": 0.75081,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1674,
+          "title": "Structural Equation Modeling in Information Systems Research Using Partial Least Squares",
+          "year": 2010,
+          "score": 0.743904,
+          "components": {
+            "tfidf": 0.743904,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2185,
+          "title": "Scale Development : Theory and Applications",
+          "year": 1991,
+          "score": 0.742252,
+          "components": {
+            "tfidf": 0.742252,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 477,
+          "title": "On the Use, Usefulness, and Ease of Use of Structural Equation Modeling in MIS Research: A Note of Caution",
+          "year": 1995,
+          "score": 0.7396,
+          "components": {
+            "tfidf": 0.7396,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 548,
+          "title": "Structural Equation Modeling and Regression: Guidelines for Research Practice",
+          "year": 2000,
+          "score": 0.727672,
+          "components": {
+            "tfidf": 0.727672,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1385,
+          "title": "Structural equation modeling in practice: A review and recommended two-step approach.",
+          "year": 1988,
+          "score": 0.727503,
+          "components": {
+            "tfidf": 0.727503,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 357,
+          "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+          "year": 2016,
+          "score": 0.722799,
+          "components": {
+            "tfidf": 0.722799,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 207,
+          "title": "Common Method Bias in PLS-SEM",
+          "year": 2015,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1546,
+          "title": "Significance tests and goodness of fit in the analysis of covariance structures.",
+          "year": 1980,
+          "score": 0.905564,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.905564,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2351,
+          "title": "Testing Structural Equation Models.",
+          "year": 1995,
+          "score": 0.894669,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.894669,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2252,
+          "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+          "year": 2000,
+          "score": 0.88426,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.88426,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 357,
+          "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+          "year": 2016,
+          "score": 0.871086,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.871086,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1471,
+          "title": "Consistent Partial Least Squares Path Modeling1",
+          "year": 2015,
+          "score": 0.865711,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.865711,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 203,
+          "title": "Evaluating Structural Equation Models with Unobservable Variables and Measurement Error",
+          "year": 1981,
+          "score": 0.852138,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.852138,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 206,
+          "title": "Structural Equation Models with Unobservable Variables and Measurement Error: Algebra and Statistics",
+          "year": 1981,
+          "score": 0.837456,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.837456,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 347,
+          "title": "Using PLS path modeling in new technology research: updated guidelines",
+          "year": 2016,
+          "score": 0.836701,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.836701,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2325,
+          "title": "Multivariate data analysis : a global perspective",
+          "year": 2010,
+          "score": 0.819872,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.819872,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2149,
+          "title": "Using multivariate statistics",
+          "year": 1983,
+          "score": 0.818431,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.818431,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 823,
+          "title": "Intraclass Reliability Estimates: Testing Structural Assumptions",
+          "year": 1974,
+          "score": 0.81701,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.81701,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 701,
+          "title": "Accounting for common method variance in cross-sectional research designs.",
+          "year": 2001,
+          "score": 0.816962,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.816962,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2133,
+          "title": "Structural Equations with Latent Variables.",
+          "year": 1991,
+          "score": 0.813661,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.813661,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2221,
+          "title": "Issues and opinion on structural equation modeling",
+          "year": 1998,
+          "score": 0.800144,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.800144,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 207,
+          "title": "Common Method Bias in PLS-SEM",
+          "year": 2015,
+          "score": 0.947269,
+          "components": {
+            "tfidf": 0.447269,
+            "sbert": 0.5,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1947,
+          "title": "The Analysis of Mechanisms and Their Contingencies: PROCESS versus Structural Equation Modeling",
+          "year": 2017,
+          "score": 0.851055,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.351055,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2221,
+          "title": "Issues and opinion on structural equation modeling",
+          "year": 1998,
+          "score": 0.81981,
+          "components": {
+            "tfidf": 0.419738,
+            "sbert": 0.400072,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2252,
+          "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+          "year": 2000,
+          "score": 0.817535,
+          "components": {
+            "tfidf": 0.375405,
+            "sbert": 0.44213,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1512,
+          "title": "A Comparison of Approaches for the Analysis of Interaction Effects Between Latent Variables Using Partial Least Squares Path Modeling",
+          "year": 2010,
+          "score": 0.808218,
+          "components": {
+            "tfidf": 0.425632,
+            "sbert": 0.382586,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 347,
+          "title": "Using PLS path modeling in new technology research: updated guidelines",
+          "year": 2016,
+          "score": 0.80321,
+          "components": {
+            "tfidf": 0.38486,
+            "sbert": 0.41835,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 357,
+          "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+          "year": 2016,
+          "score": 0.796943,
+          "components": {
+            "tfidf": 0.3614,
+            "sbert": 0.435543,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 849,
+          "title": "Inclusion of Other in the Self Scale and the structure of interpersonal closeness.",
+          "year": 1992,
+          "score": 0.773397,
+          "components": {
+            "tfidf": 0.445341,
+            "sbert": 0.328056,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2160,
+          "title": "A Partial Least Squares Latent Variable Modeling Approach for Measuring Interaction Effects: Results from a Monte Carlo Simulation Study and an Electronic-Mail Emotion/Adoption Study",
+          "year": 2003,
+          "score": 0.771234,
+          "components": {
+            "tfidf": 0.402693,
+            "sbert": 0.368541,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2351,
+          "title": "Testing Structural Equation Models.",
+          "year": 1995,
+          "score": 0.764056,
+          "components": {
+            "tfidf": 0.316722,
+            "sbert": 0.447335,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 206,
+          "title": "Structural Equation Models with Unobservable Variables and Measurement Error: Algebra and Statistics",
+          "year": 1981,
+          "score": 0.754703,
+          "components": {
+            "tfidf": 0.335975,
+            "sbert": 0.418728,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1471,
+          "title": "Consistent Partial Least Squares Path Modeling1",
+          "year": 2015,
+          "score": 0.750018,
+          "components": {
+            "tfidf": 0.317162,
+            "sbert": 0.432855,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 1385,
+          "title": "Structural equation modeling in practice: A review and recommended two-step approach.",
+          "year": 1988,
+          "score": 0.748275,
+          "components": {
+            "tfidf": 0.363752,
+            "sbert": 0.384524,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 2325,
+          "title": "Multivariate data analysis : a global perspective",
+          "year": 2010,
+          "score": 0.748125,
+          "components": {
+            "tfidf": 0.338188,
+            "sbert": 0.409936,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 477,
+          "title": "On the Use, Usefulness, and Ease of Use of Structural Equation Modeling in MIS Research: A Note of Caution",
+          "year": 1995,
+          "score": 0.739428,
+          "components": {
+            "tfidf": 0.3698,
+            "sbert": 0.369628,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 1947,
+          "title": "The Analysis of Mechanisms and Their Contingencies: PROCESS versus Structural Equation Modeling",
+          "year": 2017,
+          "score": 0.751983,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.084983
+          }
+        },
+        {
+          "paper_id": 207,
+          "title": "Common Method Bias in PLS-SEM",
+          "year": 2015,
+          "score": 0.675365,
+          "components": {
+            "tfidf": 0.596656,
+            "sbert": 0.0,
+            "metadata": 0.078708
+          }
+        },
+        {
+          "paper_id": 849,
+          "title": "Inclusion of Other in the Self Scale and the structure of interpersonal closeness.",
+          "year": 1992,
+          "score": 0.637489,
+          "components": {
+            "tfidf": 0.594085,
+            "sbert": 0.0,
+            "metadata": 0.043405
+          }
+        },
+        {
+          "paper_id": 1512,
+          "title": "A Comparison of Approaches for the Analysis of Interaction Effects Between Latent Variables Using Partial Least Squares Path Modeling",
+          "year": 2010,
+          "score": 0.63487,
+          "components": {
+            "tfidf": 0.567793,
+            "sbert": 0.0,
+            "metadata": 0.067077
+          }
+        },
+        {
+          "paper_id": 2221,
+          "title": "Issues and opinion on structural equation modeling",
+          "year": 1998,
+          "score": 0.627018,
+          "components": {
+            "tfidf": 0.55993,
+            "sbert": 0.0,
+            "metadata": 0.067088
+          }
+        },
+        {
+          "paper_id": 347,
+          "title": "Using PLS path modeling in new technology research: updated guidelines",
+          "year": 2016,
+          "score": 0.588792,
+          "components": {
+            "tfidf": 0.513403,
+            "sbert": 0.0,
+            "metadata": 0.075389
+          }
+        },
+        {
+          "paper_id": 2160,
+          "title": "A Partial Least Squares Latent Variable Modeling Approach for Measuring Interaction Effects: Results from a Monte Carlo Simulation Study and an Electronic-Mail Emotion/Adoption Study",
+          "year": 2003,
+          "score": 0.582261,
+          "components": {
+            "tfidf": 0.537192,
+            "sbert": 0.0,
+            "metadata": 0.045069
+          }
+        },
+        {
+          "paper_id": 2154,
+          "title": "Convergent and discriminant validation by the multitrait-multimethod matrix.",
+          "year": 1959,
+          "score": 0.567739,
+          "components": {
+            "tfidf": 0.509653,
+            "sbert": 0.0,
+            "metadata": 0.058086
+          }
+        },
+        {
+          "paper_id": 1674,
+          "title": "Structural Equation Modeling in Information Systems Research Using Partial Least Squares",
+          "year": 2010,
+          "score": 0.565854,
+          "components": {
+            "tfidf": 0.496184,
+            "sbert": 0.0,
+            "metadata": 0.06967
+          }
+        },
+        {
+          "paper_id": 582,
+          "title": "lavaan : An R Package for Structural Equation Modeling",
+          "year": 2012,
+          "score": 0.563247,
+          "components": {
+            "tfidf": 0.474394,
+            "sbert": 0.0,
+            "metadata": 0.088853
+          }
+        },
+        {
+          "paper_id": 2252,
+          "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+          "year": 2000,
+          "score": 0.557244,
+          "components": {
+            "tfidf": 0.50079,
+            "sbert": 0.0,
+            "metadata": 0.056453
+          }
+        },
+        {
+          "paper_id": 548,
+          "title": "Structural Equation Modeling and Regression: Guidelines for Research Practice",
+          "year": 2000,
+          "score": 0.552712,
+          "components": {
+            "tfidf": 0.485357,
+            "sbert": 0.0,
+            "metadata": 0.067354
+          }
+        },
+        {
+          "paper_id": 477,
+          "title": "On the Use, Usefulness, and Ease of Use of Structural Equation Modeling in MIS Research: A Note of Caution",
+          "year": 1995,
+          "score": 0.546142,
+          "components": {
+            "tfidf": 0.493313,
+            "sbert": 0.0,
+            "metadata": 0.052829
+          }
+        },
+        {
+          "paper_id": 357,
+          "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+          "year": 2016,
+          "score": 0.542711,
+          "components": {
+            "tfidf": 0.482107,
+            "sbert": 0.0,
+            "metadata": 0.060604
+          }
+        },
+        {
+          "paper_id": 1385,
+          "title": "Structural equation modeling in practice: A review and recommended two-step approach.",
+          "year": 1988,
+          "score": 0.537911,
+          "components": {
+            "tfidf": 0.485245,
+            "sbert": 0.0,
+            "metadata": 0.052667
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 207,
+          "title": "Common Method Bias in PLS-SEM",
+          "year": 2015,
+          "score": 0.745708,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.078708
+          }
+        },
+        {
+          "paper_id": 2252,
+          "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+          "year": 2000,
+          "score": 0.646255,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.589802,
+            "metadata": 0.056453
+          }
+        },
+        {
+          "paper_id": 1557,
+          "title": "Consistent and asymptotically normal PLS estimators for linear structural equations",
+          "year": 2014,
+          "score": 0.645079,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.53215,
+            "metadata": 0.11293
+          }
+        },
+        {
+          "paper_id": 2351,
+          "title": "Testing Structural Equation Models.",
+          "year": 1995,
+          "score": 0.644826,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.596744,
+            "metadata": 0.048082
+          }
+        },
+        {
+          "paper_id": 357,
+          "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+          "year": 2016,
+          "score": 0.641619,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.581014,
+            "metadata": 0.060604
+          }
+        },
+        {
+          "paper_id": 1471,
+          "title": "Consistent Partial Least Squares Path Modeling1",
+          "year": 2015,
+          "score": 0.63497,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.577429,
+            "metadata": 0.057541
+          }
+        },
+        {
+          "paper_id": 347,
+          "title": "Using PLS path modeling in new technology research: updated guidelines",
+          "year": 2016,
+          "score": 0.633468,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.558079,
+            "metadata": 0.075389
+          }
+        },
+        {
+          "paper_id": 1546,
+          "title": "Significance tests and goodness of fit in the analysis of covariance structures.",
+          "year": 1980,
+          "score": 0.615198,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.604011,
+            "metadata": 0.011187
+          }
+        },
+        {
+          "paper_id": 203,
+          "title": "Evaluating Structural Equation Models with Unobservable Variables and Measurement Error",
+          "year": 1981,
+          "score": 0.607937,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.568376,
+            "metadata": 0.039561
+          }
+        },
+        {
+          "paper_id": 544,
+          "title": "Principles and Practice of Structural Equation Modeling",
+          "year": 1998,
+          "score": 0.605578,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.533684,
+            "metadata": 0.071894
+          }
+        },
+        {
+          "paper_id": 206,
+          "title": "Structural Equation Models with Unobservable Variables and Measurement Error: Algebra and Statistics",
+          "year": 1981,
+          "score": 0.602717,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.558583,
+            "metadata": 0.044133
+          }
+        },
+        {
+          "paper_id": 2221,
+          "title": "Issues and opinion on structural equation modeling",
+          "year": 1998,
+          "score": 0.600784,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.533696,
+            "metadata": 0.067088
+          }
+        },
+        {
+          "paper_id": 271,
+          "title": "Partial least squares structural equation modeling (PLS-SEM)",
+          "year": 2014,
+          "score": 0.59884,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.468217,
+            "metadata": 0.130623
+          }
+        },
+        {
+          "paper_id": 2325,
+          "title": "Multivariate data analysis : a global perspective",
+          "year": 2010,
+          "score": 0.592943,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.546855,
+            "metadata": 0.046088
+          }
+        },
+        {
+          "paper_id": 2348,
+          "title": "Applied Multiple Regression/Correlation Analysis for the Behavioral Sciences",
+          "year": 2014,
+          "score": 0.591996,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.500205,
+            "metadata": 0.091792
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 207,
+          "title": "Common Method Bias in PLS-SEM",
+          "year": 2015,
+          "score": 0.805087,
+          "components": {
+            "tfidf": 0.357815,
+            "sbert": 0.4,
+            "metadata": 0.047272
+          }
+        },
+        {
+          "paper_id": 1947,
+          "title": "The Analysis of Mechanisms and Their Contingencies: PROCESS versus Structural Equation Modeling",
+          "year": 2017,
+          "score": 0.731885,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.280844,
+            "metadata": 0.051041
+          }
+        },
+        {
+          "paper_id": 2221,
+          "title": "Issues and opinion on structural equation modeling",
+          "year": 1998,
+          "score": 0.696141,
+          "components": {
+            "tfidf": 0.33579,
+            "sbert": 0.320058,
+            "metadata": 0.040293
+          }
+        },
+        {
+          "paper_id": 2252,
+          "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+          "year": 2000,
+          "score": 0.687934,
+          "components": {
+            "tfidf": 0.300324,
+            "sbert": 0.353704,
+            "metadata": 0.033906
+          }
+        },
+        {
+          "paper_id": 347,
+          "title": "Using PLS path modeling in new technology research: updated guidelines",
+          "year": 2016,
+          "score": 0.687847,
+          "components": {
+            "tfidf": 0.307888,
+            "sbert": 0.33468,
+            "metadata": 0.045279
+          }
+        },
+        {
+          "paper_id": 1512,
+          "title": "A Comparison of Approaches for the Analysis of Interaction Effects Between Latent Variables Using Partial Least Squares Path Modeling",
+          "year": 2010,
+          "score": 0.686861,
+          "components": {
+            "tfidf": 0.340506,
+            "sbert": 0.306069,
+            "metadata": 0.040287
+          }
+        },
+        {
+          "paper_id": 357,
+          "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+          "year": 2016,
+          "score": 0.673953,
+          "components": {
+            "tfidf": 0.28912,
+            "sbert": 0.348434,
+            "metadata": 0.036399
+          }
+        },
+        {
+          "paper_id": 849,
+          "title": "Inclusion of Other in the Self Scale and the structure of interpersonal closeness.",
+          "year": 1992,
+          "score": 0.644787,
+          "components": {
+            "tfidf": 0.356273,
+            "sbert": 0.262445,
+            "metadata": 0.026069
+          }
+        },
+        {
+          "paper_id": 2160,
+          "title": "A Partial Least Squares Latent Variable Modeling Approach for Measuring Interaction Effects: Results from a Monte Carlo Simulation Study and an Electronic-Mail Emotion/Adoption Study",
+          "year": 2003,
+          "score": 0.644056,
+          "components": {
+            "tfidf": 0.322154,
+            "sbert": 0.294833,
+            "metadata": 0.027069
+          }
+        },
+        {
+          "paper_id": 2351,
+          "title": "Testing Structural Equation Models.",
+          "year": 1995,
+          "score": 0.640123,
+          "components": {
+            "tfidf": 0.253377,
+            "sbert": 0.357868,
+            "metadata": 0.028878
+          }
+        },
+        {
+          "paper_id": 1471,
+          "title": "Consistent Partial Least Squares Path Modeling1",
+          "year": 2015,
+          "score": 0.634573,
+          "components": {
+            "tfidf": 0.25373,
+            "sbert": 0.346284,
+            "metadata": 0.034559
+          }
+        },
+        {
+          "paper_id": 548,
+          "title": "Structural Equation Modeling and Regression: Guidelines for Research Practice",
+          "year": 2000,
+          "score": 0.630557,
+          "components": {
+            "tfidf": 0.291069,
+            "sbert": 0.299035,
+            "metadata": 0.040453
+          }
+        },
+        {
+          "paper_id": 206,
+          "title": "Structural Equation Models with Unobservable Variables and Measurement Error: Algebra and Statistics",
+          "year": 1981,
+          "score": 0.630269,
+          "components": {
+            "tfidf": 0.26878,
+            "sbert": 0.334982,
+            "metadata": 0.026507
+          }
+        },
+        {
+          "paper_id": 1385,
+          "title": "Structural equation modeling in practice: A review and recommended two-step approach.",
+          "year": 1988,
+          "score": 0.630252,
+          "components": {
+            "tfidf": 0.291001,
+            "sbert": 0.307619,
+            "metadata": 0.031632
+          }
+        },
+        {
+          "paper_id": 1557,
+          "title": "Consistent and asymptotically normal PLS estimators for linear structural equations",
+          "year": 2014,
+          "score": 0.629375,
+          "components": {
+            "tfidf": 0.242419,
+            "sbert": 0.31913,
+            "metadata": 0.067826
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 207,
+      "title": "Common Method Bias in PLS-SEM",
+      "year": 2015,
+      "votes": 6,
+      "avg_rank": 1.33,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 2252,
+      "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+      "year": 2000,
+      "votes": 6,
+      "avg_rank": 5.67,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 347,
+      "title": "Using PLS path modeling in new technology research: updated guidelines",
+      "year": 2016,
+      "votes": 6,
+      "avg_rank": 6.67,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 2221,
+      "title": "Issues and opinion on structural equation modeling",
+      "year": 1998,
+      "votes": 6,
+      "avg_rank": 7.17,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 357,
+      "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+      "year": 2016,
+      "votes": 6,
+      "avg_rank": 8.83,
+      "best_rank": 5
+    },
+    {
+      "paper_id": 1947,
+      "title": "The Analysis of Mechanisms and Their Contingencies: PROCESS versus Structural Equation Modeling",
+      "year": 2017,
+      "votes": 4,
+      "avg_rank": 1.5,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 1512,
+      "title": "A Comparison of Approaches for the Analysis of Interaction Effects Between Latent Variables Using Partial Least Squares Path Modeling",
+      "year": 2010,
+      "votes": 4,
+      "avg_rank": 4.75,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 849,
+      "title": "Inclusion of Other in the Self Scale and the structure of interpersonal closeness.",
+      "year": 1992,
+      "votes": 4,
+      "avg_rank": 5.5,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 2351,
+      "title": "Testing Structural Equation Models.",
+      "year": 1995,
+      "votes": 4,
+      "avg_rank": 6.75,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 2160,
+      "title": "A Partial Least Squares Latent Variable Modeling Approach for Measuring Interaction Effects: Results from a Monte Carlo Simulation Study and an Electronic-Mail Emotion/Adoption Study",
+      "year": 2003,
+      "votes": 4,
+      "avg_rank": 7.75,
+      "best_rank": 6
+    },
+    {
+      "paper_id": 1471,
+      "title": "Consistent Partial Least Squares Path Modeling1",
+      "year": 2015,
+      "votes": 4,
+      "avg_rank": 8.75,
+      "best_rank": 6
+    },
+    {
+      "paper_id": 206,
+      "title": "Structural Equation Models with Unobservable Variables and Measurement Error: Algebra and Statistics",
+      "year": 1981,
+      "votes": 4,
+      "avg_rank": 10.75,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 1385,
+      "title": "Structural equation modeling in practice: A review and recommended two-step approach.",
+      "year": 1988,
+      "votes": 4,
+      "avg_rank": 14.0,
+      "best_rank": 13
+    },
+    {
+      "paper_id": 548,
+      "title": "Structural Equation Modeling and Regression: Guidelines for Research Practice",
+      "year": 2000,
+      "votes": 3,
+      "avg_rank": 12.33,
+      "best_rank": 12
+    },
+    {
+      "paper_id": 2325,
+      "title": "Multivariate data analysis : a global perspective",
+      "year": 2010,
+      "votes": 3,
+      "avg_rank": 12.67,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 477,
+      "title": "On the Use, Usefulness, and Ease of Use of Structural Equation Modeling in MIS Research: A Note of Caution",
+      "year": 1995,
+      "votes": 3,
+      "avg_rank": 13.33,
+      "best_rank": 12
+    },
+    {
+      "paper_id": 1546,
+      "title": "Significance tests and goodness of fit in the analysis of covariance structures.",
+      "year": 1980,
+      "votes": 2,
+      "avg_rank": 5.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 203,
+      "title": "Evaluating Structural Equation Models with Unobservable Variables and Measurement Error",
+      "year": 1981,
+      "votes": 2,
+      "avg_rank": 8.0,
+      "best_rank": 7
+    },
+    {
+      "paper_id": 2154,
+      "title": "Convergent and discriminant validation by the multitrait-multimethod matrix.",
+      "year": 1959,
+      "votes": 2,
+      "avg_rank": 8.0,
+      "best_rank": 8
+    },
+    {
+      "paper_id": 1557,
+      "title": "Consistent and asymptotically normal PLS estimators for linear structural equations",
+      "year": 2014,
+      "votes": 2,
+      "avg_rank": 9.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 1674,
+      "title": "Structural Equation Modeling in Information Systems Research Using Partial Least Squares",
+      "year": 2010,
+      "votes": 2,
+      "avg_rank": 9.5,
+      "best_rank": 9
+    },
+    {
+      "paper_id": 544,
+      "title": "Principles and Practice of Structural Equation Modeling",
+      "year": 1998,
+      "votes": 1,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 582,
+      "title": "lavaan : An R Package for Structural Equation Modeling",
+      "year": 2012,
+      "votes": 1,
+      "avg_rank": 10.0,
+      "best_rank": 10
+    },
+    {
+      "paper_id": 2149,
+      "title": "Using multivariate statistics",
+      "year": 1983,
+      "votes": 1,
+      "avg_rank": 11.0,
+      "best_rank": 11
+    },
+    {
+      "paper_id": 2185,
+      "title": "Scale Development : Theory and Applications",
+      "year": 1991,
+      "votes": 1,
+      "avg_rank": 11.0,
+      "best_rank": 11
+    },
+    {
+      "paper_id": 823,
+      "title": "Intraclass Reliability Estimates: Testing Structural Assumptions",
+      "year": 1974,
+      "votes": 1,
+      "avg_rank": 12.0,
+      "best_rank": 12
+    },
+    {
+      "paper_id": 271,
+      "title": "Partial least squares structural equation modeling (PLS-SEM)",
+      "year": 2014,
+      "votes": 1,
+      "avg_rank": 13.0,
+      "best_rank": 13
+    },
+    {
+      "paper_id": 701,
+      "title": "Accounting for common method variance in cross-sectional research designs.",
+      "year": 2001,
+      "votes": 1,
+      "avg_rank": 13.0,
+      "best_rank": 13
+    },
+    {
+      "paper_id": 2133,
+      "title": "Structural Equations with Latent Variables.",
+      "year": 1991,
+      "votes": 1,
+      "avg_rank": 14.0,
+      "best_rank": 14
+    },
+    {
+      "paper_id": 2348,
+      "title": "Applied Multiple Regression/Correlation Analysis for the Behavioral Sciences",
+      "year": 2014,
+      "votes": 1,
+      "avg_rank": 15.0,
+      "best_rank": 15
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 5,
+      "mean_rank_gap": 5.6
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 11,
+      "mean_rank_gap": 2.82
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 14,
+      "mean_rank_gap": 0.64
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 5.0
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 11,
+      "mean_rank_gap": 2.73
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 9,
+      "mean_rank_gap": 4.11
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 6.0
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 11,
+      "mean_rank_gap": 2.09
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 8,
+      "mean_rank_gap": 4.38
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 11,
+      "mean_rank_gap": 2.73
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 2.89
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 13,
+      "mean_rank_gap": 0.46
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 5.4
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 11,
+      "mean_rank_gap": 2.64
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 9,
+      "mean_rank_gap": 4.44
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert",
+    "metric": "independence_weighted_consensus",
+    "value": 0.6917,
+    "avg_consensus_rank": 8.13,
+    "margin": 0.0155,
+    "runner_up": "tfidf_sbert_metadata",
+    "decisive": false,
+    "contenders": [
+      "tfidf_sbert",
+      "tfidf_sbert_metadata"
+    ],
+    "shares": {
+      "tfidf": 0.5424,
+      "sbert": 0.4606,
+      "tfidf_sbert": 0.6917,
+      "tfidf_metadata": 0.5544,
+      "sbert_metadata": 0.4807,
+      "tfidf_sbert_metadata": 0.6762
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 176,
+  "judgement": {
+    "basis": "references",
+    "k": 15,
+    "n_relevant": 23,
+    "relevance": {
+      "2387": 2.0,
+      "2272": 2.0,
+      "271": 2.0,
+      "544": 2.0,
+      "204": 2.0,
+      "2259": 2.0,
+      "203": 2.0,
+      "730": 2.0,
+      "2386": 2.0,
+      "2190": 2.0,
+      "2154": 2.0,
+      "2346": 2.0,
+      "2196": 2.0,
+      "2133": 2.0,
+      "2358": 2.0,
+      "1237": 2.0,
+      "1268": 2.0,
+      "2422": 2.0,
+      "1315": 2.0,
+      "1385": 2.0,
+      "1471": 2.0,
+      "1557": 2.0,
+      "470": 2.0
+    },
+    "scores": {
+      "tfidf": {
+        "ndcg": 0.09749001454770787,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.13333333333333333,
+        "mrr": 0.125,
+        "recall": 0.08695652173913043,
+        "relevant_ids": [
+          2154,
+          1385
+        ],
+        "returned": 15
+      },
+      "sbert": {
+        "ndcg": 0.16131076768886024,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.2,
+        "mrr": 0.16666666666666666,
+        "recall": 0.13043478260869565,
+        "relevant_ids": [
+          1471,
+          203,
+          2133
+        ],
+        "returned": 15
+      },
+      "tfidf_sbert": {
+        "ndcg": 0.09091555212983247,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.13333333333333333,
+        "mrr": 0.08333333333333333,
+        "recall": 0.08695652173913043,
+        "relevant_ids": [
+          1471,
+          1385
+        ],
+        "returned": 15
+      },
+      "tfidf_metadata": {
+        "ndcg": 0.0964735205924207,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.13333333333333333,
+        "mrr": 0.125,
+        "recall": 0.08695652173913043,
+        "relevant_ids": [
+          2154,
+          1385
+        ],
+        "returned": 15
+      },
+      "sbert_metadata": {
+        "ndcg": 0.29156288701953637,
+        "hits": 5,
+        "hit": 1.0,
+        "precision": 0.3333333333333333,
+        "mrr": 0.3333333333333333,
+        "recall": 0.21739130434782608,
+        "relevant_ids": [
+          1557,
+          1471,
+          203,
+          544,
+          271
+        ],
+        "returned": 15
+      },
+      "tfidf_sbert_metadata": {
+        "ndcg": 0.13391134099646007,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.2,
+        "mrr": 0.09090909090909091,
+        "recall": 0.13043478260869565,
+        "relevant_ids": [
+          1471,
+          1385,
+          1557
+        ],
+        "returned": 15
+      }
+    },
+    "ranking": [
+      "sbert_metadata",
+      "sbert",
+      "tfidf_sbert_metadata",
+      "tfidf",
+      "tfidf_metadata",
+      "tfidf_sbert"
+    ],
+    "leaders": [
+      "sbert_metadata"
+    ],
+    "leader": "sbert_metadata",
+    "margin": 0.13025211933067612,
+    "separated": true,
+    "nothing_relevant_found": false
+  },
+  "differences": {
+    "n_pipelines": 6,
+    "union": 30,
+    "shared_by_all": 5,
+    "contested_count": 25,
+    "contested": [
+      {
+        "paper_id": 2325,
+        "title": "Multivariate data analysis : a global perspective",
+        "year": 2010,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 10,
+          "tfidf_sbert": 14,
+          "sbert_metadata": 14
+        },
+        "spread": 4,
+        "mean_rank": 12.67,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 477,
+        "title": "On the Use, Usefulness, and Ease of Use of Structural Equation Modeling in MIS Research: A Note of Caution",
+        "year": 1995,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 12,
+          "tfidf_sbert": 15,
+          "tfidf_metadata": 13
+        },
+        "spread": 3,
+        "mean_rank": 13.33,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 548,
+        "title": "Structural Equation Modeling and Regression: Guidelines for Research Practice",
+        "year": 2000,
+        "in": [
+          "tfidf",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 13,
+          "tfidf_metadata": 12,
+          "tfidf_sbert_metadata": 12
+        },
+        "spread": 1,
+        "mean_rank": 12.33,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1557,
+        "title": "Consistent and asymptotically normal PLS estimators for linear structural equations",
+        "year": 2014,
+        "in": [
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert_metadata": 3,
+          "tfidf_sbert_metadata": 15
+        },
+        "spread": 12,
+        "mean_rank": 9.0,
+        "drivers": {
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2351,
+        "title": "Testing Structural Equation Models.",
+        "year": 1995,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert": 3,
+          "tfidf_sbert": 10,
+          "sbert_metadata": 4,
+          "tfidf_sbert_metadata": 10
+        },
+        "spread": 7,
+        "mean_rank": 6.75,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1546,
+        "title": "Significance tests and goodness of fit in the analysis of covariance structures.",
+        "year": 1980,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 2,
+          "sbert_metadata": 8
+        },
+        "spread": 6,
+        "mean_rank": 5.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 1471,
+        "title": "Consistent Partial Least Squares Path Modeling1",
+        "year": 2015,
+        "in": [
+          "sbert",
+          "tfidf_sbert",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata"
+        ],
+        "ranks": {
+          "sbert": 6,
+          "tfidf_sbert": 12,
+          "sbert_metadata": 6,
+          "tfidf_sbert_metadata": 11
+        },
+        "spread": 6,
+        "mean_rank": 8.75,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 849,
+        "title": "Inclusion of Other in the Self Scale and the structure of interpersonal closeness.",
+        "year": 1992,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 8,
+          "tfidf_metadata": 3,
+          "tfidf_sbert_metadata": 8
+        },
+        "spread": 5,
+        "mean_rank": 5.5,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 207,
+        "title": "Common Method Bias in PLS-SEM",
+        "year": 2015,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 2,
+          "sbert": 1,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 2,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 1,
+        "mean_rank": 1.33,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2252,
+        "title": "Structural equation modeling with AMOS: basic concepts, applications, and programming",
+        "year": 2000,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 9,
+          "sbert": 4,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 11,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 9,
+        "mean_rank": 5.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 347,
+        "title": "Using PLS path modeling in new technology research: updated guidelines",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 7,
+          "sbert": 9,
+          "tfidf_sbert": 6,
+          "tfidf_metadata": 6,
+          "sbert_metadata": 7,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 4,
+        "mean_rank": 6.67,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 2221,
+        "title": "Issues and opinion on structural equation modeling",
+        "year": 1998,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 5,
+          "sbert": 15,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 5,
+          "sbert_metadata": 12,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 12,
+        "mean_rank": 7.17,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 357,
+        "title": "Estimation issues with PLS and CBSEM: Where the bias lies!",
+        "year": 2016,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 15,
+          "sbert": 5,
+          "tfidf_sbert": 7,
+          "tfidf_metadata": 14,
+          "sbert_metadata": 5,
+          "tfidf_sbert_metadata": 7
+        },
+        "spread": 10,
+        "mean_rank": 8.83,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 2185,
+            "title": "Scale Development : Theory and Applications",
+            "year": 1991,
+            "in": [
+              "tfidf"
+            ],
+            "out": [
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf": 11
+            },
+            "spread": 0,
+            "mean_rank": 11.0,
+            "drivers": {
+              "tfidf": "tfidf"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 4,
+        "unique": [
+          {
+            "paper_id": 2149,
+            "title": "Using multivariate statistics",
+            "year": 1983,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 11
+            },
+            "spread": 0,
+            "mean_rank": 11.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 823,
+            "title": "Intraclass Reliability Estimates: Testing Structural Assumptions",
+            "year": 1974,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 12
+            },
+            "spread": 0,
+            "mean_rank": 12.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 701,
+            "title": "Accounting for common method variance in cross-sectional research designs.",
+            "year": 2001,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 13
+            },
+            "spread": 0,
+            "mean_rank": 13.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          },
+          {
+            "paper_id": 2133,
+            "title": "Structural Equations with Latent Variables.",
+            "year": 1991,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 14
+            },
+            "spread": 0,
+            "mean_rank": 14.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.488,
+          "sbert": 0.512,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 582,
+            "title": "lavaan : An R Package for Structural Equation Modeling",
+            "year": 2012,
+            "in": [
+              "tfidf_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf_metadata": 10
+            },
+            "spread": 0,
+            "mean_rank": 10.0,
+            "drivers": {
+              "tfidf_metadata": "tfidf"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.8916,
+          "sbert": 0.0,
+          "metadata": 0.1084
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 3,
+        "unique": [
+          {
+            "paper_id": 544,
+            "title": "Principles and Practice of Structural Equation Modeling",
+            "year": 1998,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 10
+            },
+            "spread": 0,
+            "mean_rank": 10.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          },
+          {
+            "paper_id": 271,
+            "title": "Partial least squares structural equation modeling (PLS-SEM)",
+            "year": 2014,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 13
+            },
+            "spread": 0,
+            "mean_rank": 13.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          },
+          {
+            "paper_id": 2348,
+            "title": "Applied Multiple Regression/Correlation Analysis for the Behavioral Sciences",
+            "year": 2014,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 15
+            },
+            "spread": 0,
+            "mean_rank": 15.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8945,
+          "metadata": 0.1055
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4586,
+          "sbert": 0.484,
+          "metadata": 0.0574
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

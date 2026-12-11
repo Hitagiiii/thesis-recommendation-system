@@ -1,0 +1,1134 @@
+{
+  "query": null,
+  "seed_paper_id": 145,
+  "top_k": 5,
+  "pipelines": [
+    {
+      "id": "tfidf",
+      "results": [
+        {
+          "paper_id": 157,
+          "title": "Influencers' “organic” persuasion through electronic word of mouth: A case of sincerity over brains and beauty",
+          "year": 2023,
+          "score": 1.0,
+          "components": {
+            "tfidf": 1.0,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.855831,
+          "components": {
+            "tfidf": 0.855831,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 142,
+          "title": "Social media influencer marketing: the moderating role of materialism",
+          "year": 2022,
+          "score": 0.844716,
+          "components": {
+            "tfidf": 0.844716,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 426,
+          "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+          "year": 2020,
+          "score": 0.786624,
+          "components": {
+            "tfidf": 0.786624,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 332,
+          "title": "The Effect of Celebrity Endorsers' Perceived Credibility on Product Purchase Intention",
+          "year": 2004,
+          "score": 0.772713,
+          "components": {
+            "tfidf": 0.772713,
+            "sbert": 0.0,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert",
+      "results": [
+        {
+          "paper_id": 212,
+          "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+          "year": 2018,
+          "score": 1.0,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 1.0,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 257,
+          "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+          "year": 2019,
+          "score": 0.979226,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.979226,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 135,
+          "title": "The Impact of Social Media Influencers on Purchase Intention and the Mediation Effect of Customer Attitude",
+          "year": 2017,
+          "score": 0.975715,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.975715,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 420,
+          "title": "When less is more: the impact of macro and micro social media influencers’ disclosure",
+          "year": 2020,
+          "score": 0.967618,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.967618,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 426,
+          "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+          "year": 2020,
+          "score": 0.964486,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.964486,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert",
+      "results": [
+        {
+          "paper_id": 157,
+          "title": "Influencers' “organic” persuasion through electronic word of mouth: A case of sincerity over brains and beauty",
+          "year": 2023,
+          "score": 0.975002,
+          "components": {
+            "tfidf": 0.5,
+            "sbert": 0.475002,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 142,
+          "title": "Social media influencer marketing: the moderating role of materialism",
+          "year": 2022,
+          "score": 0.903522,
+          "components": {
+            "tfidf": 0.422358,
+            "sbert": 0.481164,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.899673,
+          "components": {
+            "tfidf": 0.427915,
+            "sbert": 0.471758,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 426,
+          "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+          "year": 2020,
+          "score": 0.875555,
+          "components": {
+            "tfidf": 0.393312,
+            "sbert": 0.482243,
+            "metadata": 0.0
+          }
+        },
+        {
+          "paper_id": 135,
+          "title": "The Impact of Social Media Influencers on Purchase Intention and the Mediation Effect of Customer Attitude",
+          "year": 2017,
+          "score": 0.852238,
+          "components": {
+            "tfidf": 0.364381,
+            "sbert": 0.487858,
+            "metadata": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_metadata",
+      "results": [
+        {
+          "paper_id": 157,
+          "title": "Influencers' “organic” persuasion through electronic word of mouth: A case of sincerity over brains and beauty",
+          "year": 2023,
+          "score": 0.760159,
+          "components": {
+            "tfidf": 0.667,
+            "sbert": 0.0,
+            "metadata": 0.093159
+          }
+        },
+        {
+          "paper_id": 426,
+          "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+          "year": 2020,
+          "score": 0.701569,
+          "components": {
+            "tfidf": 0.524678,
+            "sbert": 0.0,
+            "metadata": 0.176891
+          }
+        },
+        {
+          "paper_id": 142,
+          "title": "Social media influencer marketing: the moderating role of materialism",
+          "year": 2022,
+          "score": 0.679946,
+          "components": {
+            "tfidf": 0.563426,
+            "sbert": 0.0,
+            "metadata": 0.11652
+          }
+        },
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.67798,
+          "components": {
+            "tfidf": 0.570839,
+            "sbert": 0.0,
+            "metadata": 0.107141
+          }
+        },
+        {
+          "paper_id": 263,
+          "title": "Psychological ownership in social media influencer marketing",
+          "year": 2020,
+          "score": 0.617045,
+          "components": {
+            "tfidf": 0.463973,
+            "sbert": 0.0,
+            "metadata": 0.153071
+          }
+        }
+      ]
+    },
+    {
+      "id": "sbert_metadata",
+      "results": [
+        {
+          "paper_id": 426,
+          "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+          "year": 2020,
+          "score": 0.820203,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.643312,
+            "metadata": 0.176891
+          }
+        },
+        {
+          "paper_id": 263,
+          "title": "Psychological ownership in social media influencer marketing",
+          "year": 2020,
+          "score": 0.779912,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.626841,
+            "metadata": 0.153071
+          }
+        },
+        {
+          "paper_id": 420,
+          "title": "When less is more: the impact of macro and micro social media influencers’ disclosure",
+          "year": 2020,
+          "score": 0.777976,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.645401,
+            "metadata": 0.132575
+          }
+        },
+        {
+          "paper_id": 126,
+          "title": "Celebrity vs. Influencer endorsements in advertising: the role of identification, credibility, and Product-Endorser fit",
+          "year": 2020,
+          "score": 0.776755,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.630539,
+            "metadata": 0.146215
+          }
+        },
+        {
+          "paper_id": 212,
+          "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+          "year": 2018,
+          "score": 0.775026,
+          "components": {
+            "tfidf": 0.0,
+            "sbert": 0.667,
+            "metadata": 0.108026
+          }
+        }
+      ]
+    },
+    {
+      "id": "tfidf_sbert_metadata",
+      "results": [
+        {
+          "paper_id": 157,
+          "title": "Influencers' “organic” persuasion through electronic word of mouth: A case of sincerity over brains and beauty",
+          "year": 2023,
+          "score": 0.835953,
+          "components": {
+            "tfidf": 0.4,
+            "sbert": 0.380001,
+            "metadata": 0.055951
+          }
+        },
+        {
+          "paper_id": 426,
+          "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+          "year": 2020,
+          "score": 0.806685,
+          "components": {
+            "tfidf": 0.31465,
+            "sbert": 0.385794,
+            "metadata": 0.106241
+          }
+        },
+        {
+          "paper_id": 142,
+          "title": "Social media influencer marketing: the moderating role of materialism",
+          "year": 2022,
+          "score": 0.7928,
+          "components": {
+            "tfidf": 0.337887,
+            "sbert": 0.384931,
+            "metadata": 0.069982
+          }
+        },
+        {
+          "paper_id": 225,
+          "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+          "year": 2017,
+          "score": 0.784088,
+          "components": {
+            "tfidf": 0.342332,
+            "sbert": 0.377407,
+            "metadata": 0.064349
+          }
+        },
+        {
+          "paper_id": 263,
+          "title": "Psychological ownership in social media influencer marketing",
+          "year": 2020,
+          "score": 0.746096,
+          "components": {
+            "tfidf": 0.278245,
+            "sbert": 0.375916,
+            "metadata": 0.091935
+          }
+        }
+      ]
+    }
+  ],
+  "consensus": [
+    {
+      "paper_id": 426,
+      "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+      "year": 2020,
+      "votes": 6,
+      "avg_rank": 3.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 157,
+      "title": "Influencers' “organic” persuasion through electronic word of mouth: A case of sincerity over brains and beauty",
+      "year": 2023,
+      "votes": 4,
+      "avg_rank": 1.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 142,
+      "title": "Social media influencer marketing: the moderating role of materialism",
+      "year": 2022,
+      "votes": 4,
+      "avg_rank": 2.75,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 225,
+      "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+      "year": 2017,
+      "votes": 4,
+      "avg_rank": 3.25,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 263,
+      "title": "Psychological ownership in social media influencer marketing",
+      "year": 2020,
+      "votes": 3,
+      "avg_rank": 4.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 212,
+      "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+      "year": 2018,
+      "votes": 2,
+      "avg_rank": 3.0,
+      "best_rank": 1
+    },
+    {
+      "paper_id": 420,
+      "title": "When less is more: the impact of macro and micro social media influencers’ disclosure",
+      "year": 2020,
+      "votes": 2,
+      "avg_rank": 3.5,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 135,
+      "title": "The Impact of Social Media Influencers on Purchase Intention and the Mediation Effect of Customer Attitude",
+      "year": 2017,
+      "votes": 2,
+      "avg_rank": 4.0,
+      "best_rank": 3
+    },
+    {
+      "paper_id": 257,
+      "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+      "year": 2019,
+      "votes": 1,
+      "avg_rank": 2.0,
+      "best_rank": 2
+    },
+    {
+      "paper_id": 126,
+      "title": "Celebrity vs. Influencer endorsements in advertising: the role of identification, credibility, and Product-Endorser fit",
+      "year": 2020,
+      "votes": 1,
+      "avg_rank": 4.0,
+      "best_rank": 4
+    },
+    {
+      "paper_id": 332,
+      "title": "The Effect of Celebrity Endorsers' Perceived Credibility on Product Purchase Intention",
+      "year": 2004,
+      "votes": 1,
+      "avg_rank": 5.0,
+      "best_rank": 5
+    }
+  ],
+  "pairwise": [
+    {
+      "a": "tfidf",
+      "b": "sbert",
+      "overlap": 1,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert",
+      "overlap": 4,
+      "mean_rank_gap": 0.5
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf",
+      "b": "sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 3.0
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert",
+      "overlap": 2,
+      "mean_rank_gap": 1.5
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 3.0
+    },
+    {
+      "a": "sbert",
+      "b": "sbert_metadata",
+      "overlap": 3,
+      "mean_rank_gap": 3.0
+    },
+    {
+      "a": "sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 3.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "sbert_metadata",
+      "overlap": 1,
+      "mean_rank_gap": 3.0
+    },
+    {
+      "a": "tfidf_sbert",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 4,
+      "mean_rank_gap": 1.0
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 2.0
+    },
+    {
+      "a": "tfidf_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 5,
+      "mean_rank_gap": 0.0
+    },
+    {
+      "a": "sbert_metadata",
+      "b": "tfidf_sbert_metadata",
+      "overlap": 2,
+      "mean_rank_gap": 2.0
+    }
+  ],
+  "winner": {
+    "pipeline_id": "tfidf_sbert_metadata",
+    "metric": "independence_weighted_consensus",
+    "value": 0.6,
+    "avg_consensus_rank": 3.0,
+    "margin": 0.025,
+    "runner_up": "tfidf_sbert",
+    "decisive": true,
+    "contenders": [
+      "tfidf_sbert_metadata"
+    ],
+    "shares": {
+      "tfidf": 0.4727,
+      "sbert": 0.2818,
+      "tfidf_sbert": 0.575,
+      "tfidf_metadata": 0.5474,
+      "sbert_metadata": 0.3263,
+      "tfidf_sbert_metadata": 0.6
+    },
+    "min_margin": 0.02
+  },
+  "battle_id": 162,
+  "judgement": {
+    "basis": "references",
+    "k": 5,
+    "n_relevant": 64,
+    "relevance": {
+      "461": 2.0,
+      "207": 2.0,
+      "244": 2.0,
+      "483": 2.0,
+      "481": 2.0,
+      "511": 2.0,
+      "271": 2.0,
+      "300": 2.0,
+      "549": 2.0,
+      "220": 2.0,
+      "696": 2.0,
+      "209": 2.0,
+      "242": 2.0,
+      "701": 2.0,
+      "749": 2.0,
+      "203": 2.0,
+      "416": 2.0,
+      "799": 2.0,
+      "223": 2.0,
+      "822": 2.0,
+      "847": 2.0,
+      "865": 2.0,
+      "852": 2.0,
+      "937": 2.0,
+      "993": 2.0,
+      "988": 2.0,
+      "984": 2.0,
+      "325": 2.0,
+      "247": 2.0,
+      "1080": 2.0,
+      "215": 2.0,
+      "1149": 2.0,
+      "339": 2.0,
+      "337": 2.0,
+      "321": 2.0,
+      "1230": 2.0,
+      "1257": 2.0,
+      "205": 2.0,
+      "226": 2.0,
+      "254": 2.0,
+      "237": 2.0,
+      "1495": 2.0,
+      "356": 2.0,
+      "1561": 2.0,
+      "1587": 2.0,
+      "1635": 2.0,
+      "365": 2.0,
+      "248": 2.0,
+      "1748": 2.0,
+      "1841": 2.0,
+      "213": 2.0,
+      "1858": 2.0,
+      "389": 2.0,
+      "1947": 2.0,
+      "1962": 2.0,
+      "379": 2.0,
+      "225": 2.0,
+      "408": 2.0,
+      "390": 2.0,
+      "257": 2.0,
+      "212": 2.0,
+      "470": 2.0,
+      "142": 1.0,
+      "157": 1.0
+    },
+    "scores": {
+      "tfidf": {
+        "ndcg": 0.3835663673713356,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.046875,
+        "relevant_ids": [
+          157,
+          225,
+          142
+        ],
+        "returned": 5
+      },
+      "sbert": {
+        "ndcg": 0.5531464700081437,
+        "hits": 2,
+        "hit": 1.0,
+        "precision": 0.4,
+        "mrr": 1.0,
+        "recall": 0.03125,
+        "relevant_ids": [
+          212,
+          257
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert": {
+        "ndcg": 0.3539622593061893,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.046875,
+        "relevant_ids": [
+          157,
+          142,
+          225
+        ],
+        "returned": 5
+      },
+      "tfidf_metadata": {
+        "ndcg": 0.3156484524795145,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.046875,
+        "relevant_ids": [
+          157,
+          142,
+          225
+        ],
+        "returned": 5
+      },
+      "sbert_metadata": {
+        "ndcg": 0.13120507751234178,
+        "hits": 1,
+        "hit": 1.0,
+        "precision": 0.2,
+        "mrr": 0.2,
+        "recall": 0.015625,
+        "relevant_ids": [
+          212
+        ],
+        "returned": 5
+      },
+      "tfidf_sbert_metadata": {
+        "ndcg": 0.3156484524795145,
+        "hits": 3,
+        "hit": 1.0,
+        "precision": 0.6,
+        "mrr": 1.0,
+        "recall": 0.046875,
+        "relevant_ids": [
+          157,
+          142,
+          225
+        ],
+        "returned": 5
+      }
+    },
+    "ranking": [
+      "sbert",
+      "tfidf",
+      "tfidf_sbert",
+      "tfidf_metadata",
+      "tfidf_sbert_metadata",
+      "sbert_metadata"
+    ],
+    "leaders": [
+      "sbert"
+    ],
+    "leader": "sbert",
+    "margin": 0.16958010263680806,
+    "separated": true,
+    "nothing_relevant_found": false
+  },
+  "differences": {
+    "n_pipelines": 6,
+    "union": 11,
+    "shared_by_all": 1,
+    "contested_count": 10,
+    "contested": [
+      {
+        "paper_id": 263,
+        "title": "Psychological ownership in social media influencer marketing",
+        "year": 2020,
+        "in": [
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert"
+        ],
+        "ranks": {
+          "tfidf_metadata": 5,
+          "sbert_metadata": 2,
+          "tfidf_sbert_metadata": 5
+        },
+        "spread": 3,
+        "mean_rank": 4.0,
+        "drivers": {
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 212,
+        "title": "Influencer Marketing: How Message Value and Credibility Affect Consumer Trust of Branded Content on Social Media",
+        "year": 2018,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 1,
+          "sbert_metadata": 5
+        },
+        "spread": 4,
+        "mean_rank": 3.0,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 225,
+        "title": "Disclosing Instagram Influencer Advertising: The Effects of Disclosure Language on Advertising Recognition, Attitudes, and Behavioral Intent",
+        "year": 2017,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 2,
+          "tfidf_sbert": 3,
+          "tfidf_metadata": 4,
+          "tfidf_sbert_metadata": 4
+        },
+        "spread": 2,
+        "mean_rank": 3.25,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 135,
+        "title": "The Impact of Social Media Influencers on Purchase Intention and the Mediation Effect of Customer Attitude",
+        "year": 2017,
+        "in": [
+          "sbert",
+          "tfidf_sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 3,
+          "tfidf_sbert": 5
+        },
+        "spread": 2,
+        "mean_rank": 4.0,
+        "drivers": {
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert"
+        }
+      },
+      {
+        "paper_id": 142,
+        "title": "Social media influencer marketing: the moderating role of materialism",
+        "year": 2022,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 3,
+          "tfidf_sbert": 2,
+          "tfidf_metadata": 3,
+          "tfidf_sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 2.75,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 420,
+        "title": "When less is more: the impact of macro and micro social media influencers’ disclosure",
+        "year": 2020,
+        "in": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 4,
+          "sbert_metadata": 3
+        },
+        "spread": 1,
+        "mean_rank": 3.5,
+        "drivers": {
+          "sbert": "sbert",
+          "sbert_metadata": "sbert"
+        }
+      },
+      {
+        "paper_id": 157,
+        "title": "Influencers' “organic” persuasion through electronic word of mouth: A case of sincerity over brains and beauty",
+        "year": 2023,
+        "in": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [
+          "sbert",
+          "sbert_metadata"
+        ],
+        "ranks": {
+          "tfidf": 1,
+          "tfidf_sbert": 1,
+          "tfidf_metadata": 1,
+          "tfidf_sbert_metadata": 1
+        },
+        "spread": 0,
+        "mean_rank": 1.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "tfidf_sbert": "tfidf",
+          "tfidf_metadata": "tfidf",
+          "tfidf_sbert_metadata": "tfidf"
+        }
+      },
+      {
+        "paper_id": 257,
+        "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+        "year": 2019,
+        "in": [
+          "sbert"
+        ],
+        "out": [
+          "tfidf",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "ranks": {
+          "sbert": 2
+        },
+        "spread": 0,
+        "mean_rank": 2.0,
+        "drivers": {
+          "sbert": "sbert"
+        }
+      }
+    ],
+    "unanimous": [
+      {
+        "paper_id": 426,
+        "title": "Effect of Social Media Influencer Marketing on Consumers’ Purchase Intention and the Mediating Role of Credibility",
+        "year": 2020,
+        "in": [
+          "tfidf",
+          "sbert",
+          "tfidf_sbert",
+          "tfidf_metadata",
+          "sbert_metadata",
+          "tfidf_sbert_metadata"
+        ],
+        "out": [],
+        "ranks": {
+          "tfidf": 4,
+          "sbert": 5,
+          "tfidf_sbert": 4,
+          "tfidf_metadata": 2,
+          "sbert_metadata": 1,
+          "tfidf_sbert_metadata": 2
+        },
+        "spread": 4,
+        "mean_rank": 3.0,
+        "drivers": {
+          "tfidf": "tfidf",
+          "sbert": "sbert",
+          "tfidf_sbert": "sbert",
+          "tfidf_metadata": "tfidf",
+          "sbert_metadata": "sbert",
+          "tfidf_sbert_metadata": "sbert"
+        }
+      }
+    ],
+    "pipelines": [
+      {
+        "id": "tfidf",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 332,
+            "title": "The Effect of Celebrity Endorsers' Perceived Credibility on Product Purchase Intention",
+            "year": 2004,
+            "in": [
+              "tfidf"
+            ],
+            "out": [
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "tfidf": 5
+            },
+            "spread": 0,
+            "mean_rank": 5.0,
+            "drivers": {
+              "tfidf": "tfidf"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 1.0,
+          "sbert": 0.0,
+          "metadata": 0.0
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 257,
+            "title": "Disclosing sponsored Instagram posts: the role of material connection with the brand and message-sidedness when disclosing covert advertising",
+            "year": 2019,
+            "in": [
+              "sbert"
+            ],
+            "out": [
+              "tfidf",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "sbert_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert": 2
+            },
+            "spread": 0,
+            "mean_rank": 2.0,
+            "drivers": {
+              "sbert": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 1.0,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4678,
+          "sbert": 0.5322,
+          "metadata": 0.0
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.8118,
+          "sbert": 0.0,
+          "metadata": 0.1882
+        },
+        "dominant": "tfidf"
+      },
+      {
+        "id": "sbert_metadata",
+        "unique_count": 1,
+        "unique": [
+          {
+            "paper_id": 126,
+            "title": "Celebrity vs. Influencer endorsements in advertising: the role of identification, credibility, and Product-Endorser fit",
+            "year": 2020,
+            "in": [
+              "sbert_metadata"
+            ],
+            "out": [
+              "tfidf",
+              "sbert",
+              "tfidf_sbert",
+              "tfidf_metadata",
+              "tfidf_sbert_metadata"
+            ],
+            "ranks": {
+              "sbert_metadata": 4
+            },
+            "spread": 0,
+            "mean_rank": 4.0,
+            "drivers": {
+              "sbert_metadata": "sbert"
+            }
+          }
+        ],
+        "signal_mix": {
+          "tfidf": 0.0,
+          "sbert": 0.8176,
+          "metadata": 0.1824
+        },
+        "dominant": "sbert"
+      },
+      {
+        "id": "tfidf_sbert_metadata",
+        "unique_count": 0,
+        "unique": [],
+        "signal_mix": {
+          "tfidf": 0.4219,
+          "sbert": 0.4801,
+          "metadata": 0.098
+        },
+        "dominant": "sbert"
+      }
+    ]
+  }
+}

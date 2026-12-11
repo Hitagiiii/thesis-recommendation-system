@@ -1,0 +1,96 @@
+{
+  "campaign": "campaign-20261208",
+  "started_at": "2026-12-07T17:00:46.872435+00:00",
+  "api": "http://127.0.0.1:8000",
+  "corpus": {
+    "corpus_size": 2391,
+    "corpus_version": "v1-n2391-f0c4c6395420"
+  },
+  "top_ks": [
+    5,
+    10,
+    15
+  ],
+  "classes": [
+    {
+      "id": "msc90",
+      "label": "Operations research, mathematical programming (MSC 90)",
+      "query": "influencer marketing advertising disclosure brand loyalty",
+      "seed_id": 145,
+      "seed": {
+        "id": 145,
+        "title": "Influencer endorsements: How advertising disclosure and source credibility affect consumer purchase intention on social media",
+        "year": 2020,
+        "citation_count": null,
+        "resolved_refs": 64
+      }
+    },
+    {
+      "id": "msc91",
+      "label": "Game theory, economics, finance, and other social and behavioral sciences (MSC 91)",
+      "query": "consumer purchase intention brand experience social networks",
+      "seed_id": 130,
+      "seed": {
+        "id": 130,
+        "title": "Testing model of purchase intention for fast food in Mexico: How do consumers react to food values, positive anticipated emotions, attitude toward the brand, and attitude toward eating hamburgers?",
+        "year": 2019,
+        "citation_count": null,
+        "resolved_refs": 52
+      }
+    },
+    {
+      "id": "msc62",
+      "label": "Statistics (MSC 62)",
+      "query": "structural equation modeling partial least squares discriminant validity",
+      "seed_id": 205,
+      "seed": {
+        "id": 205,
+        "title": "A new criterion for assessing discriminant validity in variance-based structural equation modeling",
+        "year": 2014,
+        "citation_count": 37530,
+        "resolved_refs": 23
+      }
+    },
+    {
+      "id": "msc68",
+      "label": "Computer science (MSC 68)",
+      "query": "deep learning neural networks information retrieval",
+      "seed_id": 180,
+      "seed": {
+        "id": 180,
+        "title": "Attention Is All You Need",
+        "year": 2017,
+        "citation_count": null,
+        "resolved_refs": 20
+      }
+    },
+    {
+      "id": "msc15",
+      "label": "Linear and multilinear algebra; matrix theory (MSC 15)",
+      "query": "low-rank matrix completion eigenvalues",
+      "seed_id": 27,
+      "seed": {
+        "id": 27,
+        "title": "Low-Rank Matrix Completion Theory via Plu¨cker Coordinates",
+        "year": 2023,
+        "citation_count": 16,
+        "resolved_refs": 27
+      }
+    },
+    {
+      "id": "msc05",
+      "label": "Combinatorics (MSC 05)",
+      "query": "graph coloring hamiltonian cycles",
+      "seed_id": 5,
+      "seed": {
+        "id": 5,
+        "title": "Common graphs with arbitrary chromatic number",
+        "year": 2012,
+        "citation_count": null,
+        "resolved_refs": 10
+      }
+    }
+  ],
+  "tournament": false,
+  "sweep": true
+}
